@@ -1,6 +1,6 @@
 import {
   BRAND, BRANDS, BY_SLUG, CAT, CATEGORIES, CITIES, MAX_PAY_DAYS, MIN_CASES, PAYID_MAX, PAYPAL_MAX, PRODUCTS, SITE, STATES,
-  aud, countByCat, unitText, type Product,
+  aud, countByCat, isThinProduct, unitText, type Product,
 } from "./catalog";
 import { esc, label, productRow, productTile, shown, stepper, type Ctx, type Page } from "./html";
 import { GUIDE_BY, guidesNewestFirst, renderMd } from "./guides";
@@ -231,11 +231,11 @@ export function product(ctx: Ctx, slug: string): Page | null {
   const path = `/p/${p.slug}`;
   return {
     path, title: `${p.name}${p.size ? ` ${p.size}` : ""} Wholesale Australia`, image: p.img ? `${SITE.url}/products/${p.slug}.webp` : undefined, description: `${desc[0]} ${desc[1]}`.slice(0, 160),
-    jsonLd: [{
-      "@context": "https://schema.org", "@type": "Product", name: p.name, sku: p.slug, category: c.name, description: desc.join(" "),
-      ...(p.img ? { image: `${SITE.url}/products/${p.slug}.webp` } : {}),
-      ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}), ...(p.size ? { size: p.size } : {}),
-    }, crumbs([["Home", "/"], [c.name, `/c/${c.slug}`], [p.name]])],
+    // No Product JSON-LD: prices are trade-only (shown after ABN signup), and Product markup without
+    // offers/review/aggregateRating is reported as invalid by Google. Breadcrumbs only.
+    // Junk catalogue rows with no real product name (e.g. "Z", "C") are kept out of the index.
+    noindex: isThinProduct(p),
+    jsonLd: [crumbs([["Home", "/"], [c.name, `/c/${c.slug}`], [p.name]])],
     body: `<section class="wrap pdp">
 <div class="pdp-media" data-reveal="left">${label(p, "l")}${p.img.slice(1).startsWith("f:") ? `<p class="credit">Photo: <a href="https://world.openfoodfacts.org/product/${esc(p.img.slice(3))}" rel="nofollow">Open Food Facts</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>. Packaging may differ from the photo.</p>` : ""}</div>
 <div class="pdp-info" data-reveal="right"><nav class="crumbs"><a href="/shop">Shop</a> / <a href="/c/${c.slug}">${esc(c.name)}</a>${p.brand && BRAND.has(brandSlugOf(p)) ? ` / <a href="/brand/${brandSlugOf(p)}">${esc(p.brand)}</a>` : ""}</nav>

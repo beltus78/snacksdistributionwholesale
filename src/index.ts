@@ -1,4 +1,4 @@
-import { BRAND_REDIRECTS, BRANDS, BY_SLUG, CATEGORIES, CITIES, MAX_PAY_DAYS, MIN_CASES, PAYID_MAX, PAYPAL_MAX, PAY_NAMES, PAYMENT_METHODS, PRODUCTS, SITE, STATES, STATE_CODES, allowedPayments, aud, type PaymentMethod } from "./catalog";
+import { BRAND_REDIRECTS, BRANDS, BY_SLUG, CATEGORIES, CITIES, MAX_PAY_DAYS, MIN_CASES, PAYID_MAX, PAYPAL_MAX, PAY_NAMES, PAYMENT_METHODS, PRODUCTS, SITE, STATES, STATE_CODES, allowedPayments, isThinProduct, aud, type PaymentMethod } from "./catalog";
 import { checkPassword, clearCookie, createSession, currentBuyer, endSession, formatAbn, hashPassword, validAbn, type Buyer } from "./auth";
 import { esc, layout, type Ctx, type Page } from "./html";
 import * as P from "./pages";
@@ -23,7 +23,13 @@ const json = (data: unknown, status = 200, headers: Record<string, string> = {})
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
-    if (url.hostname.startsWith("www.")) { url.hostname = url.hostname.slice(4); return Response.redirect(url.toString(), 301); }
+    // One 301 to the canonical https apex (http:// and/or www.); local dev (127.0.0.1/localhost) is left alone.
+    const live = url.hostname.endsWith(new URL(SITE.url).hostname);
+    if (url.hostname.startsWith("www.") || (live && url.protocol === "http:")) {
+      if (url.hostname.startsWith("www.")) url.hostname = url.hostname.slice(4);
+      if (live) url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
     const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : "/";
     const oldBrand = path.match(/^\/brand\/([a-z0-9-]+)$/)?.[1];
     if (oldBrand && BRAND_REDIRECTS[oldBrand]) return Response.redirect(new URL(BRAND_REDIRECTS[oldBrand]!, url).toString(), 301);
@@ -51,6 +57,7 @@ export default {
         // Pages differ for logged-in buyers (prices), so they are never cached publicly.
         "cache-control": "private, no-cache", vary: "Cookie",
         "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000", "x-frame-options": "SAMEORIGIN", "content-security-policy": "frame-ancestors 'self'",
       },
     });
   },
@@ -85,14 +92,18 @@ function route(ctx: Ctx, path: string): Page | null {
 
 // Bump when site-wide page content changes (lastmod must be truthful or Google ignores it).
 const CONTENT_UPDATED = "2026-11-25";
+// Product pages only (/p/…): bump when product page markup or copy changes.
+const PRODUCTS_UPDATED = "2026-12-05";
 function sitemap() {
   const today = CONTENT_UPDATED;
   const paths = ["/", "/shop", "/brands", "/delivery", "/compliance", "/about", "/how-to-order", "/contact", "/signup",
     ...CATEGORIES.map((c) => `/c/${c.slug}`), ...BRANDS.map((b) => `/brand/${b.slug}`),
-    ...STATES.map((s) => `/wholesale/${s.slug}`), ...CITIES.map((c) => `/wholesale/${c.slug}`), ...PRODUCTS.map((p) => `/p/${p.slug}`)];
+    ...STATES.map((s) => `/wholesale/${s.slug}`), ...CITIES.map((c) => `/wholesale/${c.slug}`)];
+  const productMod = PRODUCTS_UPDATED > today ? PRODUCTS_UPDATED : today;
+  const products = PRODUCTS.filter((p) => !isThinProduct(p)).map((p) => `/p/${p.slug}`);
   // The guides index changes whenever a guide is added or updated.
   const guidesMod = GUIDES.map((g) => g.updated ?? g.published).reduce((a, b) => (b > a ? b : a), today);
-  const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${today}</lastmod></url>`).join("")}<url><loc>${SITE.url}/guides</loc><lastmod>${guidesMod}</lastmod></url>${GUIDES.map((g) => `<url><loc>${SITE.url}/guides/${g.slug}</loc><lastmod>${g.updated ?? g.published}</lastmod></url>`).join("")}</urlset>`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${today}</lastmod></url>`).join("")}${products.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${productMod}</lastmod></url>`).join("")}<url><loc>${SITE.url}/guides</loc><lastmod>${guidesMod}</lastmod></url>${GUIDES.map((g) => `<url><loc>${SITE.url}/guides/${g.slug}</loc><lastmod>${g.updated ?? g.published}</lastmod></url>`).join("")}</urlset>`;
   return new Response(xml, { headers: { "content-type": "application/xml", "cache-control": "public, max-age=3600" } });
 }
 

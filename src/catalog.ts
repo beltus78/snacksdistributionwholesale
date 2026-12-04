@@ -43,6 +43,8 @@ export const PRODUCTS: Product[] = (DATA as unknown as Row[]).map((r, i) => ({
   .sort((a, b) => CATEGORIES.findIndex((c) => c.slug === a.cat) - CATEGORIES.findIndex((c) => c.slug === b.cat) || a.name.localeCompare(b.name))
   .map((p, i) => ({ ...p, i }));
 export const BY_SLUG = new Map(PRODUCTS.map((p) => [p.slug, p]));
+/** Catalogue rows with no real product name (e.g. "Z", "C" from the supplier sheet): page stays up but is noindex and left out of the sitemap. */
+export const isThinProduct = (p: Product) => p.name.trim().length < 3;
 export const countByCat = (slug: string) => PRODUCTS.filter((p) => p.cat === slug).length;
 
 /** Brands with enough lines for their own page. */
