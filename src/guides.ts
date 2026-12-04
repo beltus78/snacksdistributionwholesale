@@ -233,6 +233,88 @@ Food sold in Australia must meet the Australia New Zealand Food Standards Code, 
 
 *General information only — not legal or food-safety advice.*`,
   },
+  {
+    slug: "imported-drinks-wholesale-australia-summer-fridge-guide",
+    title: "Imported Drinks Wholesale in Australia: Stocking Your Fridge for Summer",
+    seoTitle: "Imported Drinks Wholesale Australia: Summer Fridge Guide",
+    description: "How Australian servos, milk bars and convenience stores can stock imported drinks for summer: range, fridge layout, caffeine rules and container refunds.",
+    excerpt: "From Boxing Day to the end of the school holidays, the drinks fridge does the heavy lifting. Here is how to plan an imported drinks range that keeps it full and selling.",
+    published: "2026-12-04",
+    body: `When the temperature climbs, the drinks fridge becomes the busiest part of most Australian convenience stores. Servos on holiday routes, milk bars near the beach, lolly shops in tourist strips and corner stores in the suburbs all see the same pattern over summer: customers come in hot and thirsty, head straight for the fridge and decide in seconds.
+
+Imported drinks give that fridge something the supermarket down the road doesn't have. American sodas, Mexican fruit sodas, Asian iced teas and limited flavours customers have seen online are often what brings a younger crowd through the door. This guide covers how to choose an imported drinks range for an Australian summer, how to lay out the fridge, the rules that apply to energy drinks and containers, and how to time your wholesale orders around the Christmas break and the summer school holidays.
+
+## Why imported drinks work in summer
+
+A cold drink is an impulse buy. Customers rarely compare prices on a single can when it's hot; they pick whatever looks interesting and is cold right now. That makes summer the best time of year to give imported lines a real place in the fridge:
+
+- **Novelty sells.** Unusual flavours and bright cans stand out against familiar local brands, and customers share them on social media.
+- **Drinks build the basket.** A customer who comes in for a cold can often adds a bag of chips or a pack of lollies at the counter.
+- **The season is long.** In Australia, summer trade runs from the lead-up to Christmas, through New Year and the January school holidays, into Australia Day and beyond in northern states.
+
+## What to range
+
+Our [drinks category](/c/drinks) covers sodas, iced teas, juice drinks, drink mixes and energy drinks by the carton. A balanced summer range usually mixes a few types.
+
+### Sodas customers already know
+
+American-style sodas are the anchor of most imported fridges. Brands such as Dr Pepper and Faygo have strong recognition with younger shoppers, and flavour variants within a familiar brand are an easy way to add interest without much risk.
+
+### Fruit sodas and iced teas
+
+Mexican fruit sodas like Jarritos and large-can iced teas and juice drinks like Arizona suit hot days, appeal to customers who don't want cola and look striking in a fridge door. Sparkling and still lines from Asia add variety for stores near universities and multicultural shopping strips.
+
+### Energy drinks — within the rules
+
+Energy drinks are one of the strongest sellers in servos and convenience stores, but they're also the category with the most compliance risk. Under Standard 2.6.4 of the Australia New Zealand Food Standards Code, formulated caffeinated beverages must contain between 145 and 320 mg of caffeine per litre, and their labels carry required advisory statements. Many energy drinks made for the US market exceed that limit and can't legally be sold in Australia. Only buy energy drinks from a supplier who lists lines within the limit — our [compliance page](/compliance) explains what we check.
+
+### Drink mixes
+
+Powdered and liquid drink mixes are light, don't need fridge space and sell well to families stocking up for road trips and holiday houses. They're a useful way to add drinks sales in shops where fridge space is already full.
+
+## Lay out the fridge to sell
+
+Fridge space is your most valuable real estate in summer, so plan it rather than filling gaps as stock arrives:
+
+- **Give imports their own door.** A dedicated imported drinks door tells customers "this shop has the different stuff" and becomes a reason to come back.
+- **Put the best sellers at eye level** and new flavours right beside them, so customers see the familiar line and notice the new one.
+- **Face up often.** On busy days, gaps appear fast. A full, neatly faced fridge sells more than a half-empty one.
+- **Keep back-up stock cool.** Don't leave cartons in a hot back room or near the fridge exhaust. Cans and bottles stored cool chill faster when they go into the fridge.
+- **Price clearly.** Imported drinks are often premium lines. A clear shelf ticket makes customers more comfortable picking one up.
+- **Pair with the counter.** Place imported lollies and chips near the register so a drink purchase turns into a snack purchase.
+
+## Container deposit schemes
+
+Every Australian state and territory now runs a container deposit (refund) scheme, with Tasmania's Recycle Rewards the most recent to start in May 2025. Drink containers covered by these schemes generally need the approved refund marking, and the product needs to be registered with the scheme by the business that first supplies it in that state. Rules on which containers are included and how marking works differ slightly between schemes.
+
+As a retailer, it's worth checking that the drinks you buy carry the right marking for your state, and asking your supplier if you're unsure. Your state scheme's website is the best place to confirm the current rules.
+
+## Timing your orders over the break
+
+Summer drinks demand overlaps with the slowest freight period of the year. Many carriers run reduced services between Christmas and New Year, and deliveries to regional and remote areas take longer at the best of times.
+
+1. **Order your summer drinks before Christmas.** Plan to have stock on hand to cover the holiday weeks rather than relying on a delivery in early January.
+2. **Allow extra time outside capital cities.** Stores in Queensland, Western Australia and the Northern Territory, as well as Tasmania and regional areas, should build in more lead time. See [delivery and freight](/delivery) for how delivery works to each area.
+3. **Watch best-before dates.** Drinks generally have long dates, but rotate stock first in, first out, especially in shops that hold extra over the break.
+4. **Track sell-through weekly.** Note which flavours empty first and reorder those, rather than repeating the same order every time.
+
+## Building a mixed order
+
+Our minimum order is five pallets of mixed cartons, and drinks are heavy, so balance matters. A summer order that works well usually combines drinks with lighter categories:
+
+- drinks for the fridge — sodas, iced teas and energy drinks within the caffeine limit;
+- chips and savoury snacks, which are light and pair naturally with drinks;
+- lollies for the counter and holiday grazing;
+- a smaller share of chocolate, sized to what you can sell and store cool in the heat.
+
+If a full order is more than your shop can hold, some businesses split one with a neighbouring store. Agree in advance who receives the delivery and how the stock is shared. For more on seasonal ranging beyond drinks, see our [Christmas and summer holiday stock guide](/guides/christmas-summer-stock-imported-snacks-australian-retailers).
+
+## Stock your fridge for summer
+
+[Sign up free with your ABN](/signup) to see trade prices, then browse the full [order sheet](/shop) and start with drinks. Read how to order for the step-by-step process, or contact us if you have a question about a line.
+
+*General information only — not legal or food-safety advice. Check current rules with FSANZ and your state's container deposit scheme.*`,
+  },
 ];
 
 export const GUIDE_BY = new Map(GUIDES.map((g) => [g.slug, g]));

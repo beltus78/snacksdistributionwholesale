@@ -89,8 +89,10 @@ function sitemap() {
   const today = CONTENT_UPDATED;
   const paths = ["/", "/shop", "/brands", "/delivery", "/compliance", "/about", "/how-to-order", "/contact", "/signup",
     ...CATEGORIES.map((c) => `/c/${c.slug}`), ...BRANDS.map((b) => `/brand/${b.slug}`),
-    ...STATES.map((s) => `/wholesale/${s.slug}`), ...CITIES.map((c) => `/wholesale/${c.slug}`), ...PRODUCTS.map((p) => `/p/${p.slug}`), "/guides"];
-  const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${today}</lastmod></url>`).join("")}${GUIDES.map((g) => `<url><loc>${SITE.url}/guides/${g.slug}</loc><lastmod>${g.updated ?? g.published}</lastmod></url>`).join("")}</urlset>`;
+    ...STATES.map((s) => `/wholesale/${s.slug}`), ...CITIES.map((c) => `/wholesale/${c.slug}`), ...PRODUCTS.map((p) => `/p/${p.slug}`)];
+  // The guides index changes whenever a guide is added or updated.
+  const guidesMod = GUIDES.map((g) => g.updated ?? g.published).reduce((a, b) => (b > a ? b : a), today);
+  const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${today}</lastmod></url>`).join("")}<url><loc>${SITE.url}/guides</loc><lastmod>${guidesMod}</lastmod></url>${GUIDES.map((g) => `<url><loc>${SITE.url}/guides/${g.slug}</loc><lastmod>${g.updated ?? g.published}</lastmod></url>`).join("")}</urlset>`;
   return new Response(xml, { headers: { "content-type": "application/xml", "cache-control": "public, max-age=3600" } });
 }
 
