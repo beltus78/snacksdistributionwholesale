@@ -11,6 +11,7 @@ const fmtN = (n: number) => n.toLocaleString("en-AU");
 const org = () => ({
   "@context": "https://schema.org", "@type": "WholesaleStore", name: SITE.name, url: SITE.url, email: SITE.email,
   logo: `${SITE.url}/favicon.svg`, image: `${SITE.url}/og-default.jpg`, areaServed: { "@type": "Country", name: "Australia" },
+  address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: SITE.locality, addressRegion: SITE.region, postalCode: SITE.postcode, addressCountry: "AU" },
   currenciesAccepted: "AUD", paymentAccepted: "PayID, PayPal, Bank transfer", ...(SITE.phone ? { telephone: SITE.phone } : {}),
 });
 const crumbs = (items: [string, string?][]) => ({

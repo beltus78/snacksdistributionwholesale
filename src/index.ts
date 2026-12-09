@@ -1,6 +1,6 @@
 import { BRAND_REDIRECTS, BRANDS, BY_SLUG, CATEGORIES, CITIES, MAX_PAY_DAYS, MIN_CASES, PAYID_MAX, PAYPAL_MAX, PAY_NAMES, PAYMENT_METHODS, PRODUCTS, SITE, STATES, STATE_CODES, allowedPayments, isThinProduct, DUPLICATE_OF, aud, type PaymentMethod } from "./catalog";
 import { checkPassword, clearCookie, createSession, currentBuyer, endSession, formatAbn, hashPassword, validAbn, type Buyer } from "./auth";
-import { esc, layout, type Ctx, type Page } from "./html";
+import { esc, layout, shown, type Ctx, type Page } from "./html";
 import * as P from "./pages";
 import { GUIDES } from "./guides";
 
@@ -243,7 +243,7 @@ const fields = (rows: [string, unknown][]) => rows.filter(([, v]) => v != null &
 const mail = (title: string, body: string) => `<!doctype html><html lang="en-AU"><body style="margin:0;background:#F4EBDD;font-family:Arial,sans-serif;color:#1D1A16">
 <div style="max-width:620px;margin:0 auto;padding:28px 24px;background:#fff;border-top:6px solid #C4501E"><p style="font-weight:800;font-size:18px;margin:0">Snacks Distribution <span style="color:#C4501E">Wholesale</span></p>
 <h1 style="font-size:21px">${esc(title)}</h1>${body}<hr style="border:none;border-top:1px solid #eee;margin:20px 0">
-<p style="font-size:12px;color:#6b6358">${esc(SITE.company)} · ${esc(SITE.abn)} · ${esc(SITE.address1)}, ${esc(SITE.address2)} · ${SITE.email}</p></div></body></html>`;
+<p style="font-size:12px;color:#6b6358">${[SITE.company, SITE.abn, `${SITE.address1}, ${SITE.address2}`].map(shown).filter(Boolean).map(esc).join(" · ")} · ${SITE.email}</p></div></body></html>`;
 
 async function sendEmail(env: Env, to: string, subject: string, htmlBody: string, replyTo?: string) {
   if (!env.RESEND_API_KEY) { console.warn(`Email not sent (no RESEND_API_KEY): ${subject}`); return false; }

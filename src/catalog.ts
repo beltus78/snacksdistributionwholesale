@@ -8,8 +8,9 @@ export const SITE = {
   url: "https://snacksdistributionwholesale.com",
   company: "[Company name] Pty Ltd",
   abn: "[ABN 00 000 000 000]",
-  address1: "[Warehouse street address]",
-  address2: "[Suburb STATE Postcode], Australia",
+  address1: "Auburn Street",
+  address2: "Wollongong NSW 2500, Australia",
+  street: "Auburn Street", locality: "Wollongong", region: "NSW", postcode: "2500",
   email: "sales@snacksdistributionwholesale.com",
   phone: "", // e.g. "+61 2 1234 5678" — phone/WhatsApp links appear once filled in
   warehouse: "our Australian warehouse", // e.g. "our Western Sydney warehouse" once the location is final
