@@ -1,4 +1,4 @@
-import { CAT, CATEGORIES, MIN_CASES, SITE, STATES, aud, unitText, type Product } from "./catalog";
+import { BRANDS, CAT, CATEGORIES, CITIES, MIN_CASES, SITE, STATES, aud, unitText, type Product } from "./catalog";
 import { adsHead } from "./ads";
 import type { Buyer } from "./auth";
 
@@ -9,7 +9,7 @@ export type Ctx = { buyer: Buyer | null; url: URL; turnstile?: string; beacon?: 
 export type Page = {
   path: string; title: string; description: string; body: string;
   image?: string; jsonLd?: object[]; noindex?: boolean; scriptData?: Record<string, unknown>; hideBar?: boolean; status?: number;
-  ogType?: string; /** Use title as-is (no " | site name" suffix). */ rawTitle?: boolean;
+  ogType?: string; /** Use title as-is (no " | site name" suffix). */ rawTitle?: boolean; /** Canonical path when it differs from path (duplicate pages). */ canonical?: string;
 };
 
 /** Hides "[placeholder]" company details on public pages until the real ones are filled in. */
@@ -41,6 +41,9 @@ export function productTile(ctx: Ctx, p: Product) {
   return `<a class="tile" href="/p/${p.slug}">${label(p, "m")}<span class="tile-name">${esc(p.name)}</span><span class="tile-meta">${esc(unitText(p))}</span>${ctx.buyer ? `<span class="tile-price">${esc(aud(p.price))} <small>ex GST</small></span>` : `<span class="tile-lock">Price after free signup</span>`}</a>`;
 }
 
+// Biggest metro and regional centres, linked from every page so their /wholesale/<city> pages get crawled.
+const FT_CITIES = ["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide", "Gold Coast", "Canberra", "Newcastle", "Hobart", "Darwin", "Geelong", "Sunshine Coast"]
+  .map((n) => CITIES.find((c) => c.name === n)!).filter(Boolean);
 const fitTitle = (s: string) => (s.length <= 65 ? s : s.slice(0, 66).replace(/\s+\S*$/, "").replace(/[\s—–|,:-]+$/, ""));
 export function layout(ctx: Ctx, pg: Page) {
   const url = SITE.url + pg.path;
@@ -53,14 +56,14 @@ export function layout(ctx: Ctx, pg: Page) {
   return `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${adsHead()}
 <title>${esc(title)}</title><meta name="description" content="${esc(pg.description)}">
-${pg.noindex ? `<meta name="robots" content="noindex">` : `<link rel="canonical" href="${url}"><link rel="alternate" hreflang="en-AU" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">`}
+${pg.noindex ? `<meta name="robots" content="noindex">` : pg.canonical ? `<link rel="canonical" href="${SITE.url + pg.canonical}">` : `<link rel="canonical" href="${url}"><link rel="alternate" hreflang="en-AU" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">`}
 <meta name="geo.region" content="AU"><meta property="og:site_name" content="${SITE.name}"><meta property="og:type" content="${pg.ogType ?? "website"}"><meta property="og:locale" content="en_AU">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(pg.description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${esc(image)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#F4EBDD"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${ctx.gsc ? `<meta name="google-site-verification" content="${esc(ctx.gsc)}">` : ""}${ctx.bing ? `<meta name="msvalidate.01" content="${esc(ctx.bing)}">` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="/styles.css?v=4">
+<link rel="stylesheet" href="/styles.css?v=5">
 ${(pg.jsonLd ?? []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("")}
 </head><body>
 <div class="util"><div class="wrap util-in"><span>Trade only · ABN required · Prices in AUD ex GST</span><span class="util-r">Delivering to every state &amp; territory · Min. ${MIN_CASES / 50} pallets</span></div></div>
@@ -79,7 +82,10 @@ ${pg.hideBar || !b ? "" : `<div class="bar" data-bar hidden><div class="wrap bar
 <div><h4>Shop</h4>${CATEGORIES.map((c) => `<a href="/c/${c.slug}">${esc(c.name)}</a>`).join("")}</div>
 <div><h4>We deliver to</h4>${STATES.map((s) => `<a href="/wholesale/${s.slug}">${esc(s.name)}</a>`).join("")}</div>
 <div><h4>Company</h4><a href="/about">About</a><a href="/delivery">Delivery &amp; freight</a><a href="/compliance">Food compliance</a><a href="/how-to-order">How to order</a><a href="/guides">Buyer guides</a><a href="/contact">Contact</a><a href="/terms">Terms of trade</a><a href="/privacy">Privacy</a></div>
-</div><p class="small ft-copy">© ${new Date().getUTCFullYear()} ${SITE.name}. Wholesale to registered Australian businesses only. All prices AUD excluding GST. Some product photos: <a href="https://world.openfoodfacts.org" rel="nofollow">Open Food Facts</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>. Brand names and packaging belong to their owners.</p></div></footer>
+</div>
+<div class="ft-more"><p><b>Wholesale by city</b>${FT_CITIES.map((c) => `<a href="/wholesale/${c.slug}">${esc(c.name)}</a>`).join("")}</p>
+<p><b>Top brands</b>${BRANDS.slice(0, 14).map((b) => `<a href="/brand/${b.slug}">${esc(b.name)}</a>`).join("")}<a href="/brands">All brands →</a></p></div>
+<p class="small ft-copy">© ${new Date().getUTCFullYear()} ${SITE.name}. Wholesale to registered Australian businesses only. All prices AUD excluding GST. Some product photos: <a href="https://world.openfoodfacts.org" rel="nofollow">Open Food Facts</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>. Brand names and packaging belong to their owners.</p></div></footer>
 <script>window.__MIN=${MIN_CASES};window.__IN=${b ? 1 : 0};${pg.scriptData ? `window.__D=${JSON.stringify(pg.scriptData).replace(/</g, "\\u003c")};` : ""}</script>
 <script src="/app.js?v=2" defer></script><script src="/motion.js?v=1" defer></script>
 ${ctx.turnstile && /signup|contact|cart/.test(pg.path) ? `<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>` : ""}

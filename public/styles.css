@@ -216,3 +216,5 @@ translate:calc(var(--p) * -34cqw) calc((var(--p) - .5) * (var(--p) - .5) * 4 * 3
 .prose h3{font-size:1.25rem;margin:1.5em 0 .4em}.prose a:not(.btn){color:var(--ochre2);text-decoration:underline;text-underline-offset:3px}
 .prose .lead{font-size:1.2rem;color:var(--ink)}.guide-item{padding:22px 0;border-bottom:1px solid var(--line)}.guide-item h2{margin:.2em 0 .4em}.guide-item h2 a{color:var(--ink)!important;text-decoration:none!important}
 .pagehead .kicker a{color:inherit}
+.ft-more{margin-top:36px;border-top:1px solid #3A342C;padding-top:24px;display:grid;gap:10px;font-size:.88rem}.ft-more b{display:inline-block;margin-right:12px;color:var(--sun);font:700 .74rem var(--sans);letter-spacing:.16em;text-transform:uppercase}.ft-more a{display:inline-block;margin:2px 14px 2px 0}
+.city-links{margin-top:28px;max-width:80ch;line-height:1.8}.city-links a{color:inherit}

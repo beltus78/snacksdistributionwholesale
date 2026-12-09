@@ -1,6 +1,6 @@
 import {
   BRAND, BRANDS, BY_SLUG, CAT, CATEGORIES, CITIES, MAX_PAY_DAYS, MIN_CASES, PAYID_MAX, PAYPAL_MAX, PRODUCTS, SITE, STATES,
-  aud, countByCat, isThinProduct, unitText, type Product,
+  aud, countByCat, isThinProduct, unitText, DUPLICATE_OF, PACK_VARIANT, type Product,
 } from "./catalog";
 import { esc, label, productRow, productTile, shown, stepper, type Ctx, type Page } from "./html";
 import { GUIDE_BY, guidesNewestFirst, renderMd } from "./guides";
@@ -87,7 +87,8 @@ function process() {
 
 function stateStrip() {
   return `<section class="wrap sec states-sec"><p class="kicker">Every state &amp; territory</p><h2 class="h-xl" data-split>Wherever your shop is, the truck gets there.</h2>
-<ul class="states" data-stagger>${STATES.map((s) => `<li><a href="/wholesale/${s.slug}"><b>${s.code}</b><span>${esc(s.name)}</span><small>${esc(s.cities.slice(0, 3).join(" · "))}</small></a></li>`).join("")}</ul></section>`;
+<ul class="states" data-stagger>${STATES.map((s) => `<li><a href="/wholesale/${s.slug}"><b>${s.code}</b><span>${esc(s.name)}</span><small>${esc(s.cities.slice(0, 3).join(" · "))}</small></a></li>`).join("")}</ul>
+<p class="city-links">Wholesale delivery to ${CITIES.map((c) => `<a href="/wholesale/${c.slug}">${esc(c.name)}</a>`).join(", ")}.</p></section>`;
 }
 
 const signupBand = (ctx: Ctx) => ctx.buyer ? "" : `<section class="band"><div class="wrap band-in" data-reveal><div><p class="kicker">Trade prices</p><h2 class="h-xl">See every price in under a minute.</h2><p class="lead">Free account for Australian businesses with an ABN — servos, milk bars, convenience and discount stores, cafés, vending and party shops.</p></div><a class="btn btn-l" href="/signup">Sign up free →</a></div></section>`;
@@ -152,7 +153,7 @@ function listing(ctx: Ctx, base: string, h1: string, all: Product[], o: { intro?
 <nav class="side-nav"><a href="/shop"${!o.cat && base === "/shop" ? ' aria-current="page"' : ""}>All products <span>${fmtN(N)}</span></a>${CATEGORIES.map((c) => `<a href="/c/${c.slug}"${o.cat === c.slug ? ' aria-current="page"' : ""}><i class="dot dot-${c.hue}"></i>${esc(c.name)} <span>${countByCat(c.slug)}</span></a>`).join("")}<a href="/brands"${base === "/brands" ? ' aria-current="page"' : ""}>Shop by brand <span>${BRANDS.length}</span></a></nav>
 <div class="side-note small"><b>Minimum order</b> 5 pallets = ${MIN_CASES} mixed cartons.<br>Prices AUD ex GST. Freight quoted to your door.</div></aside>
 <div class="sheet-main"><header class="sheet-head">${o.cat && !q ? `<div class="head-collage">${collage(o.cat, 5)}</div>` : ""}<h1 class="h-xl">${esc(q ? `“${q}”` : h1)}</h1>${o.intro && !q ? `<p class="muted">${esc(o.intro)}</p>` : ""}<p class="small muted">${fmtN(items.length)} products${pages > 1 ? ` · page ${page} of ${pages}` : ""}</p></header>
-${ctx.buyer ? "" : `<div class="unlock"><span>Prices are for trade customers.</span><a class="btn btn-s" href="/signup?next=${encodeURIComponent(path)}">Sign up free — instant access</a><a class="ul" href="/login?next=${encodeURIComponent(path)}">Log in</a></div>`}
+${ctx.buyer ? "" : `<div class="unlock"><span>Prices are for trade customers.</span><a class="btn btn-s" href="/signup?next=${encodeURIComponent(path)}" rel="nofollow">Sign up free — instant access</a><a class="ul" href="/login?next=${encodeURIComponent(path)}" rel="nofollow">Log in</a></div>`}
 ${slice.length ? `<ul class="rows">${slice.map((p) => productRow(ctx, p)).join("")}</ul>` : `<p class="empty">Nothing matches “${esc(q)}”. Try a brand name like Takis or Arizona.</p>`}
 ${pager(base, page, pages, q)}</div></section>`,
   };
@@ -229,8 +230,11 @@ export function product(ctx: Ctx, slug: string): Page | null {
     p.energy ? "This is a formulated caffeinated beverage: lines we list are traded in Australia, where energy drinks must contain no more than 320 mg/L of caffeine (FSANZ Standard 2.6.4)." : "",
   ].filter(Boolean);
   const path = `/p/${p.slug}`;
+  const dupOf = DUPLICATE_OF.get(p.slug);
+  // Same product sold in two carton sizes: name the carton in the title/H1 so the two pages differ.
+  const packTag = PACK_VARIANT.has(p.slug) ? ` (${p.bulk ? "Bulk" : `Carton of ${p.perCase}`})` : "";
   return {
-    path, title: `${p.name}${p.size ? ` ${p.size}` : ""} Wholesale Australia`, image: p.img ? `${SITE.url}/products/${p.slug}.webp` : undefined, description: `${desc[0]} ${desc[1]}`.slice(0, 160),
+    path, title: `${p.name}${p.size ? ` ${p.size}` : ""}${packTag} Wholesale Australia`, canonical: dupOf ? `/p/${dupOf}` : undefined, image: p.img ? `${SITE.url}/products/${p.slug}.webp` : undefined, description: `${desc[0]} ${desc[1]}`.slice(0, 160),
     // No Product JSON-LD: prices are trade-only (shown after ABN signup), and Product markup without
     // offers/review/aggregateRating is reported as invalid by Google. Breadcrumbs only.
     // Junk catalogue rows with no real product name (e.g. "Z", "C") are kept out of the index.
@@ -239,9 +243,9 @@ export function product(ctx: Ctx, slug: string): Page | null {
     body: `<section class="wrap pdp">
 <div class="pdp-media" data-reveal="left">${label(p, "l")}${p.img.slice(1).startsWith("f:") ? `<p class="credit">Photo: <a href="https://world.openfoodfacts.org/product/${esc(p.img.slice(3))}" rel="nofollow">Open Food Facts</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>. Packaging may differ from the photo.</p>` : ""}</div>
 <div class="pdp-info" data-reveal="right"><nav class="crumbs"><a href="/shop">Shop</a> / <a href="/c/${c.slug}">${esc(c.name)}</a>${p.brand && BRAND.has(brandSlugOf(p)) ? ` / <a href="/brand/${brandSlugOf(p)}">${esc(p.brand)}</a>` : ""}</nav>
-<p class="kicker">${esc(p.brand || c.name)}</p><h1 class="h-xl">${esc(p.name)}${p.size ? ` <span class="sz">${esc(p.size)}</span>` : ""}</h1>
+<p class="kicker">${esc(p.brand || c.name)}</p><h1 class="h-xl">${esc(p.name)}${p.size ? ` <span class="sz">${esc(p.size)}</span>` : ""}${packTag ? ` <span class="sz">${esc(packTag.trim().slice(1, -1).toLowerCase())}</span>` : ""}</h1>
 ${ctx.buyer ? `<p class="price"><span>From</span> <strong>${esc(aud(p.price))}</strong> <span>per ${p.bulk ? "bag/tub" : "carton"} · ex GST</span></p>
-<div class="pdp-buy">${stepper(p)}<a class="btn" href="/cart">Quote cart →</a></div>` : `<div class="pdp-lock"><p><b>Trade price hidden.</b> Free signup for Australian businesses with an ABN — prices unlock instantly.</p><a class="btn" href="/signup?next=${encodeURIComponent(path)}">Sign up free →</a> <a class="ul" href="/login?next=${encodeURIComponent(path)}">Log in</a></div>`}
+<div class="pdp-buy">${stepper(p)}<a class="btn" href="/cart">Quote cart →</a></div>` : `<div class="pdp-lock"><p><b>Trade price hidden.</b> Free signup for Australian businesses with an ABN — prices unlock instantly.</p><a class="btn" href="/signup?next=${encodeURIComponent(path)}" rel="nofollow">Sign up free →</a> <a class="ul" href="/login?next=${encodeURIComponent(path)}" rel="nofollow">Log in</a></div>`}
 <dl class="spec"><div><dt>Category</dt><dd><a href="/c/${c.slug}">${esc(c.name)}</a></dd></div>${p.brand ? `<div><dt>Brand</dt><dd>${esc(p.brand)}</dd></div>` : ""}${p.size ? `<div><dt>Unit size</dt><dd>${esc(p.size)}</dd></div>` : ""}
 <div><dt>Sold as</dt><dd>${esc(unitText(p))}</dd></div><div><dt>Minimum order</dt><dd>5 pallets (${MIN_CASES} mixed cartons)</dd></div><div><dt>Ships from</dt><dd>Australia — no customs or import fees</dd></div></dl>
 <div class="prose">${desc.map((d) => `<p>${esc(d)}</p>`).join("")}</div></div></section>
@@ -271,7 +275,7 @@ ${field("email", "Email", "email", true, 'autocomplete="email"')}${field("passwo
 <label class="field"><span>Business type *</span><select name="businessType" required><option value=""></option>${BUSINESS_TYPES.map((b) => `<option>${esc(b)}</option>`).join("")}</select></label>
 <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">${turnstile(ctx)}
 </div><p class="small muted">By signing up you confirm you buy for resale or business use and agree to our <a href="/terms">terms of trade</a> and <a href="/privacy">privacy policy</a>.</p>
-<p class="error" data-error role="alert" hidden></p><button class="btn" type="submit">Create account &amp; see prices →</button><p class="small">Already registered? <a href="/login?next=${encodeURIComponent(next)}">Log in</a></p></form></section>`,
+<p class="error" data-error role="alert" hidden></p><button class="btn" type="submit">Create account &amp; see prices →</button><p class="small">Already registered? <a href="/login?next=${encodeURIComponent(next)}" rel="nofollow">Log in</a></p></form></section>`,
   };
 }
 export function login(ctx: Ctx): Page {
@@ -281,7 +285,7 @@ export function login(ctx: Ctx): Page {
     body: `<section class="wrap auth auth-narrow"><form class="order card pad" data-auth="login" data-next="${esc(next)}"><h1 class="h-l">Log in</h1><div class="form-grid one">
 ${field("email", "Email", "email", true, 'autocomplete="email"')}${field("password", "Password", "password", true, 'autocomplete="current-password"')}</div>
 <p class="error" data-error role="alert" hidden></p><button class="btn" type="submit">Log in →</button>
-<p class="small">New here? <a href="/signup?next=${encodeURIComponent(next)}">Create a free trade account</a>. Forgot your password? Email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p></form></section>`,
+<p class="small">New here? <a href="/signup?next=${encodeURIComponent(next)}" rel="nofollow">Create a free trade account</a>. Forgot your password? Email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p></form></section>`,
   };
 }
 
@@ -311,7 +315,7 @@ ${b ? `<section class="wrap section cart-grid"><div><div data-cart-lines class="
 <aside class="summary"><h2>Summary</h2><dl><div><dt>Cartons</dt><dd data-total-cases>0</dd></div><div><dt>Pallets</dt><dd data-total-pallets>0</dd></div>
 <div class="big"><dt>Subtotal ex GST</dt><dd data-subtotal>—</dd></div><div><dt>GST</dt><dd>Added on invoice</dd></div><div><dt>Freight</dt><dd>Quoted to your door</dd></div></dl>
 <div class="prog"><span data-prog></span></div><p class="small" data-min-msg></p></aside></section>`
-    : `<section class="wrap section center"><p class="lead">Log in or create a free trade account to see prices and build your order.</p><p><a class="btn" href="/signup?next=/cart">Sign up free →</a> <a class="ul" href="/login?next=/cart">Log in</a></p></section>`}`,
+    : `<section class="wrap section center"><p class="lead">Log in or create a free trade account to see prices and build your order.</p><p><a class="btn" href="/signup?next=/cart" rel="nofollow">Sign up free →</a> <a class="ul" href="/login?next=/cart" rel="nofollow">Log in</a></p></section>`}`,
   };
 }
 

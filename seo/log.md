@@ -56,3 +56,8 @@ Guides already published (don't repeat these topics):
 - Fixed: http:// was served as 200 (no https redirect) and http://www took two hops; the Worker now sends one 301 to https://snacksdistributionwholesale.com. Added Strict-Transport-Security, X-Frame-Options SAMEORIGIN and CSP frame-ancestors to pages, and public/_headers for static files.
 - Not changed: "$10,000"/"$3,000" on /delivery (FAQ) and the how-to-buy guide are payment-method limits (order rules), not product prices.
 - Open (needs Beltus): turn on Cloudflare SSL/TLS → Edge Certificates → "Always Use HTTPS" so static files on http:// also redirect.
+
+## 2026-12-09 — Fix Queue SC-026 / SC-027 (Search Console crawl waste + duplicate products)
+- SC-026: every /signup?next= and /login?next= link now has rel="nofollow"; robots.txt adds `Disallow: /signup?` (plain /signup stays crawlable; /login was already disallowed). Return-to-product after signup unchanged.
+- SC-026: new footer row on every page linking 12 main city pages (/wholesale/<city>) and the top 14 brand pages + /brands; home page state section now links all 23 city pages. CONTENT_UPDATED bumped.
+- SC-027: 12 lines share name + size with another line. 2 are true duplicates (lolliland-mixed-jelly-beans-1kg-2, warheads-extreme-sour-hard-candy-56g-2): canonical to the page without "-2" and left out of the sitemap (slugs kept). The other 10 differ by carton size: title and H1 now show "(Carton of N)". Logic: DUPLICATE_OF / PACK_VARIANT in src/catalog.ts.

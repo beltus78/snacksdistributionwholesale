@@ -43,6 +43,24 @@ export const PRODUCTS: Product[] = (DATA as unknown as Row[]).map((r, i) => ({
   .sort((a, b) => CATEGORIES.findIndex((c) => c.slug === a.cat) - CATEGORIES.findIndex((c) => c.slug === b.cat) || a.name.localeCompare(b.name))
   .map((p, i) => ({ ...p, i }));
 export const BY_SLUG = new Map(PRODUCTS.map((p) => [p.slug, p]));
+/**
+ * Lines that share a name and unit size with another line (supplier sheet lists some twice, e.g. "…-2").
+ * Same carton too → true duplicate: canonical to the first line and left out of the sitemap (slug kept, so carts still work).
+ * Different carton → both pages stay, with the carton size in the title and H1 so each page is distinct.
+ */
+export const DUPLICATE_OF = new Map<string, string>();
+export const PACK_VARIANT = new Set<string>();
+{
+  const groups = new Map<string, Product[]>();
+  for (const p of PRODUCTS) { const k = `${p.name.trim().toLowerCase()}|${p.size.trim().toLowerCase()}`; groups.set(k, [...(groups.get(k) ?? []), p]); }
+  for (const g of groups.values()) {
+    if (g.length < 2) continue;
+    g.sort((a, b) => a.slug.length - b.slug.length || a.slug.localeCompare(b.slug));
+    for (const p of g.slice(1)) { const same = g.find((x) => x !== p && !DUPLICATE_OF.has(x.slug) && x.perCase === p.perCase && x.bulk === p.bulk); if (same) DUPLICATE_OF.set(p.slug, same.slug); }
+    const left = g.filter((p) => !DUPLICATE_OF.has(p.slug));
+    if (new Set(left.map((p) => `${p.perCase}|${p.bulk}`)).size > 1) for (const p of left) PACK_VARIANT.add(p.slug);
+  }
+}
 /** Catalogue rows with no real product name (e.g. "Z", "C" from the supplier sheet): page stays up but is noindex and left out of the sitemap. */
 export const isThinProduct = (p: Product) => p.name.trim().length < 3;
 export const countByCat = (slug: string) => PRODUCTS.filter((p) => p.cat === slug).length;

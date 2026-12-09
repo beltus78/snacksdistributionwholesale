@@ -1,4 +1,4 @@
-import { BRAND_REDIRECTS, BRANDS, BY_SLUG, CATEGORIES, CITIES, MAX_PAY_DAYS, MIN_CASES, PAYID_MAX, PAYPAL_MAX, PAY_NAMES, PAYMENT_METHODS, PRODUCTS, SITE, STATES, STATE_CODES, allowedPayments, isThinProduct, aud, type PaymentMethod } from "./catalog";
+import { BRAND_REDIRECTS, BRANDS, BY_SLUG, CATEGORIES, CITIES, MAX_PAY_DAYS, MIN_CASES, PAYID_MAX, PAYPAL_MAX, PAY_NAMES, PAYMENT_METHODS, PRODUCTS, SITE, STATES, STATE_CODES, allowedPayments, isThinProduct, DUPLICATE_OF, aud, type PaymentMethod } from "./catalog";
 import { checkPassword, clearCookie, createSession, currentBuyer, endSession, formatAbn, hashPassword, validAbn, type Buyer } from "./auth";
 import { esc, layout, type Ctx, type Page } from "./html";
 import * as P from "./pages";
@@ -42,7 +42,7 @@ export default {
       if (path === "/api/contact") return contactApi(req, env);
       return json({ ok: false }, 405);
     }
-    if (path === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /cart\nDisallow: /login\nSitemap: ${SITE.url}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
+    if (path === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /cart\nDisallow: /login\nDisallow: /signup?\nSitemap: ${SITE.url}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
     if (path === "/sitemap.xml") return sitemap();
     if (/\.[a-z0-9]+$/i.test(path)) return env.ASSETS.fetch(req);
 
@@ -91,16 +91,16 @@ function route(ctx: Ctx, path: string): Page | null {
 }
 
 // Bump when site-wide page content changes (lastmod must be truthful or Google ignores it).
-const CONTENT_UPDATED = "2026-11-25";
+const CONTENT_UPDATED = "2026-12-09";
 // Product pages only (/p/…): bump when product page markup or copy changes.
-const PRODUCTS_UPDATED = "2026-12-05";
+const PRODUCTS_UPDATED = "2026-12-09";
 function sitemap() {
   const today = CONTENT_UPDATED;
   const paths = ["/", "/shop", "/brands", "/delivery", "/compliance", "/about", "/how-to-order", "/contact", "/signup",
     ...CATEGORIES.map((c) => `/c/${c.slug}`), ...BRANDS.map((b) => `/brand/${b.slug}`),
     ...STATES.map((s) => `/wholesale/${s.slug}`), ...CITIES.map((c) => `/wholesale/${c.slug}`)];
   const productMod = PRODUCTS_UPDATED > today ? PRODUCTS_UPDATED : today;
-  const products = PRODUCTS.filter((p) => !isThinProduct(p)).map((p) => `/p/${p.slug}`);
+  const products = PRODUCTS.filter((p) => !isThinProduct(p) && !DUPLICATE_OF.has(p.slug)).map((p) => `/p/${p.slug}`);
   // The guides index changes whenever a guide is added or updated.
   const guidesMod = GUIDES.map((g) => g.updated ?? g.published).reduce((a, b) => (b > a ? b : a), today);
   const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${today}</lastmod></url>`).join("")}${products.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${productMod}</lastmod></url>`).join("")}<url><loc>${SITE.url}/guides</loc><lastmod>${guidesMod}</lastmod></url>${GUIDES.map((g) => `<url><loc>${SITE.url}/guides/${g.slug}</loc><lastmod>${g.updated ?? g.published}</lastmod></url>`).join("")}</urlset>`;
