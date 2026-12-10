@@ -133,14 +133,14 @@ export const allowedPayments = (subtotal: number): PaymentMethod[] =>
   PAYMENT_METHODS.filter((m) => (m === "paypal" ? subtotal <= PAYPAL_MAX : m === "payid" ? subtotal <= PAYID_MAX : true));
 
 export const STATES = [
-  { code: "NSW", slug: "nsw", name: "New South Wales", cities: ["Sydney", "Newcastle", "Wollongong", "Central Coast", "Wagga Wagga", "Albury", "Coffs Harbour", "Port Macquarie", "Tamworth", "Orange", "Dubbo", "Bathurst", "Lismore", "Nowra", "Armidale", "Broken Hill"], note: "Sydney metro, the Hunter, the Illawarra and regional NSW" },
-  { code: "VIC", slug: "victoria", name: "Victoria", cities: ["Melbourne", "Geelong", "Ballarat", "Bendigo", "Shepparton", "Mildura", "Warrnambool", "Traralgon", "Wodonga", "Horsham"], note: "Melbourne metro, Geelong and regional Victoria" },
-  { code: "QLD", slug: "queensland", name: "Queensland", cities: ["Brisbane", "Gold Coast", "Sunshine Coast", "Townsville", "Cairns", "Toowoomba", "Mackay", "Rockhampton", "Bundaberg", "Hervey Bay", "Gladstone", "Mount Isa"], note: "South East Queensland and the coastal run to Far North Queensland" },
-  { code: "WA", slug: "western-australia", name: "Western Australia", cities: ["Perth", "Bunbury", "Geraldton", "Mandurah", "Kalgoorlie", "Albany", "Broome", "Karratha", "Port Hedland"], note: "Perth metro and regional WA" },
-  { code: "SA", slug: "south-australia", name: "South Australia", cities: ["Adelaide", "Mount Gambier", "Whyalla", "Port Augusta", "Port Lincoln", "Murray Bridge"], note: "Adelaide metro and regional SA" },
-  { code: "TAS", slug: "tasmania", name: "Tasmania", cities: ["Hobart", "Launceston", "Devonport"], note: "Hobart, Launceston and the north-west coast via Bass Strait freight" },
+  { code: "NSW", slug: "nsw", name: "New South Wales", cities: ["Sydney", "Newcastle", "Wollongong", "Central Coast", "Wagga Wagga", "Albury", "Coffs Harbour", "Port Macquarie", "Tamworth", "Orange", "Dubbo", "Bathurst", "Lismore", "Nowra", "Armidale", "Broken Hill", "Western Sydney", "Parramatta", "Penrith", "Liverpool", "Campbelltown", "Goulburn", "Griffith", "Grafton", "Taree", "Bowral"], note: "Sydney metro, the Hunter, the Illawarra and regional NSW" },
+  { code: "VIC", slug: "victoria", name: "Victoria", cities: ["Melbourne", "Geelong", "Ballarat", "Bendigo", "Shepparton", "Mildura", "Warrnambool", "Traralgon", "Wodonga", "Horsham", "Dandenong", "Frankston", "Werribee", "Echuca", "Wangaratta", "Sale", "Swan Hill", "Bairnsdale"], note: "Melbourne metro, Geelong and regional Victoria" },
+  { code: "QLD", slug: "queensland", name: "Queensland", cities: ["Brisbane", "Gold Coast", "Sunshine Coast", "Townsville", "Cairns", "Toowoomba", "Mackay", "Rockhampton", "Bundaberg", "Hervey Bay", "Gladstone", "Mount Isa", "Logan", "Ipswich", "Moreton Bay", "Gympie", "Emerald", "Airlie Beach", "Warwick"], note: "South East Queensland and the coastal run to Far North Queensland" },
+  { code: "WA", slug: "western-australia", name: "Western Australia", cities: ["Perth", "Bunbury", "Geraldton", "Mandurah", "Kalgoorlie", "Albany", "Broome", "Karratha", "Port Hedland", "Joondalup", "Rockingham", "Fremantle", "Busselton", "Esperance", "Carnarvon"], note: "Perth metro and regional WA" },
+  { code: "SA", slug: "south-australia", name: "South Australia", cities: ["Adelaide", "Mount Gambier", "Whyalla", "Port Augusta", "Port Lincoln", "Murray Bridge", "Port Pirie", "Victor Harbor", "Gawler"], note: "Adelaide metro and regional SA" },
+  { code: "TAS", slug: "tasmania", name: "Tasmania", cities: ["Hobart", "Launceston", "Devonport", "Burnie"], note: "Hobart, Launceston and the north-west coast via Bass Strait freight" },
   { code: "ACT", slug: "act", name: "Australian Capital Territory", cities: ["Canberra"], note: "Canberra and Queanbeyan" },
-  { code: "NT", slug: "northern-territory", name: "Northern Territory", cities: ["Darwin", "Alice Springs", "Katherine"], note: "Darwin, Katherine and Alice Springs" },
+  { code: "NT", slug: "northern-territory", name: "Northern Territory", cities: ["Darwin", "Alice Springs", "Katherine", "Palmerston", "Tennant Creek"], note: "Darwin, Katherine and Alice Springs" },
 ] as const;
 export const STATE_CODES: string[] = STATES.map((s) => s.code);
 export const citySlug = (c: string) => c.toLowerCase().replace(/[^a-z]+/g, "-");

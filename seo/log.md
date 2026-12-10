@@ -87,3 +87,9 @@ Guides already published (don't repeat these topics):
 - City pages now link their sibling towns ("More in <state>: …"); state pages list all their towns; home page links all 60 city/town pages. Sitemap picks them up automatically (68 /wholesale/ URLs). CONTENT_UPDATED → 2026-12-10.
 **Checked:** `npm run check` OK; crawl of all 68 /wholesale/ pages + all internal links: 200, unique titles ≤65, descriptions 110–160, one h1, no prices, no "exotic". Uniqueness: highest 5-word-shingle overlap between any two articles is 13%.
 **Next ideas:** Logan, Ipswich, Penrith/Western Sydney, Gosford-style suburb hubs only if Search Console shows local demand; link town names inside the state articles; submit new URLs to IndexNow.
+
+## 2026-12-10 — Local SEO articles, batch 4: 37 more hub and town pages (Beltus: "go on")
+- Metro hubs: western-sydney, parramatta, penrith, liverpool, campbelltown, dandenong, frankston, werribee, logan, ipswich, moreton-bay, joondalup, rockingham, fremantle, palmerston — each on its own local angle (Harris Park/Cabramatta grocers, Kwinana industry + HMAS Stirling, Mornington Peninsula foreshore, Amberley, etc.) and linked to the parent city page to avoid overlap.
+- Regional: goulburn, griffith, grafton, taree, bowral (Southern Highlands), echuca, wangaratta, sale, swan-hill, bairnsdale, gympie, emerald, airlie-beach, warwick, busselton, esperance, carnarvon, port-pirie, victor-harbor, gawler, burnie, tennant-creek.
+- Files: src/locations-towns3.ts, locations-towns4.ts; names added to STATES[].cities. Now 105 /wholesale/ pages (8 states + 97 cities/towns).
+**Checked:** `npm run check` OK; crawl of all 105 pages + internal links: 200, unique titles ≤65, descriptions 110–160, one h1, no prices, no "exotic". Max 5-word-shingle overlap between any two articles 19% (Whyalla/Port Pirie, shared closing lines only).

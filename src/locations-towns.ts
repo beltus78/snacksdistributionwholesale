@@ -1,5 +1,7 @@
 import type { LocationContent } from "./locations";
 import { TOWN_CONTENT_2 } from "./locations-towns2";
+import { TOWN_CONTENT_3 } from "./locations-towns3";
+import { TOWN_CONTENT_4 } from "./locations-towns4";
 
 // Regional town articles, part 1: NSW and VIC. Part 2 (QLD, WA, SA, NT) is in locations-towns2.ts.
 // Each town must also be listed in STATES[].cities in src/catalog.ts (that creates the /wholesale/<slug> route).
@@ -579,4 +581,4 @@ Mix at least 5 pallets (250 cartons) across any lines; small Wimmera stores ofte
   },
 };
 
-export const TOWN_CONTENT: Record<string, LocationContent> = { ...TOWN_CONTENT_1, ...TOWN_CONTENT_2 };
+export const TOWN_CONTENT: Record<string, LocationContent> = { ...TOWN_CONTENT_1, ...TOWN_CONTENT_2, ...TOWN_CONTENT_3, ...TOWN_CONTENT_4 };
