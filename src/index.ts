@@ -91,7 +91,7 @@ function route(ctx: Ctx, path: string): Page | null {
 }
 
 // Bump when site-wide page content changes (lastmod must be truthful or Google ignores it).
-const CONTENT_UPDATED = "2026-12-09";
+const CONTENT_UPDATED = "2026-12-10";
 // Product pages only (/p/…): bump when product page markup or copy changes.
 const PRODUCTS_UPDATED = "2026-12-09";
 function sitemap() {

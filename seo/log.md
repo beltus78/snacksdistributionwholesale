@@ -75,3 +75,15 @@ Guides already published (don't repeat these topics):
 - Every existing city page (/wholesale/sydney … /wholesale/alice-springs) now has its own ~500–700-word article (src/locations-cities.ts + locations-cities2.ts): who buys there (CBD, students, Asian grocers, tourists, defence, FIFO, holiday towns), suburbs/towns covered, freight lane and access, climate (wet season, heat, Bass Strait), local events (Ekka, Royal Adelaide Show, Schoolies, Bendigo Easter Festival, Dark Mofo, Finke…), the state's container deposit scheme, 2 FAQs, new title/description/H1 targeting "wholesale snacks & lollies <city>".
 - Wollongong page says the business is based in Wollongong (matches the confirmed address); stock wording stays "our Australian warehouse".
 **Checked:** `npm run check` OK; crawl of all 32 /wholesale/ pages + all internal links: 200, unique titles ≤65, descriptions 110–160, no prices, no "exotic".
+
+## 2026-12-10 — Local SEO articles, batch 3: 36 new regional town pages
+- New `/wholesale/<town>` pages (added to `STATES[].cities` in src/catalog.ts, articles in src/locations-towns.ts + locations-towns2.ts), ~400–550 words each + 2 FAQs:
+  - NSW: wagga-wagga, albury, coffs-harbour, port-macquarie, tamworth, orange, dubbo, bathurst, lismore, nowra, armidale, broken-hill
+  - VIC: shepparton, mildura, warrnambool, traralgon, wodonga, horsham
+  - QLD: toowoomba, mackay, rockhampton, bundaberg, hervey-bay, gladstone, mount-isa
+  - WA: mandurah, kalgoorlie, albany, broome, karratha, port-hedland
+  - SA: whyalla, port-augusta, port-lincoln, murray-bridge · NT: katherine
+- Angles are local (defence bases, mining/FIFO, harvest workers, festivals such as Tamworth CMF / Bathurst 1000 / Carnival of Flowers / Mount Isa Rodeo, wet/cyclone season, cross-border deposit schemes at Albury–Wodonga, Mildura–Wentworth, Broken Hill on SA time but under Return and Earn). No transit times, prices or statistics invented.
+- City pages now link their sibling towns ("More in <state>: …"); state pages list all their towns; home page links all 60 city/town pages. Sitemap picks them up automatically (68 /wholesale/ URLs). CONTENT_UPDATED → 2026-12-10.
+**Checked:** `npm run check` OK; crawl of all 68 /wholesale/ pages + all internal links: 200, unique titles ≤65, descriptions 110–160, one h1, no prices, no "exotic". Uniqueness: highest 5-word-shingle overlap between any two articles is 13%.
+**Next ideas:** Logan, Ipswich, Penrith/Western Sydney, Gosford-style suburb hubs only if Search Console shows local demand; link town names inside the state articles; submit new URLs to IndexNow.
