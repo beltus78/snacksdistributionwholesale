@@ -70,3 +70,8 @@ Guides already published (don't repeat these topics):
 - All 8 state/territory pages rewritten (~700–900 words each): local retail mix, regions and freight lanes, what sells, climate/heat and seasons, the state's container deposit scheme (Return and Earn, CDS Vic, Containers for Change QLD/WA, SA CDL since 1977, Recycle Rewards TAS, ACT CDS, NT CDS since 2012 — kept general), local events, ordering steps, 3–4 FAQs. New titles/descriptions target "wholesale snacks/lollies <state>".
 - No URLs changed. No prices. Min order stated as 5 pallets / 250 cartons.
 **Checked:** `npm run check` OK; wrangler dev crawl of all 32 /wholesale/ pages + every internal link on them: all 200, 1 h1, titles ≤65 and unique, descriptions 110–160, no "exotic", no prices.
+
+## 2026-12-10 — Local SEO articles, batch 2: all 24 city pages
+- Every existing city page (/wholesale/sydney … /wholesale/alice-springs) now has its own ~500–700-word article (src/locations-cities.ts + locations-cities2.ts): who buys there (CBD, students, Asian grocers, tourists, defence, FIFO, holiday towns), suburbs/towns covered, freight lane and access, climate (wet season, heat, Bass Strait), local events (Ekka, Royal Adelaide Show, Schoolies, Bendigo Easter Festival, Dark Mofo, Finke…), the state's container deposit scheme, 2 FAQs, new title/description/H1 targeting "wholesale snacks & lollies <city>".
+- Wollongong page says the business is based in Wollongong (matches the confirmed address); stock wording stays "our Australian warehouse".
+**Checked:** `npm run check` OK; crawl of all 32 /wholesale/ pages + all internal links: 200, unique titles ≤65, descriptions 110–160, no prices, no "exotic".
