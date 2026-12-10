@@ -4,6 +4,7 @@ import {
 } from "./catalog";
 import { esc, label, productRow, productTile, shown, stepper, type Ctx, type Page } from "./html";
 import { GUIDE_BY, guidesNewestFirst, renderMd } from "./guides";
+import { LOCATION_CONTENT } from "./locations";
 
 const N = PRODUCTS.length;
 const fmtN = (n: number) => n.toLocaleString("en-AU");
@@ -415,13 +416,18 @@ export function statePage(ctx: Ctx, slug: string): Page | null {
     `Freight to ${city!.name} is quoted on your postcode and site access (forklift, dock or tailgate). Prices are in AUD ex GST for registered businesses.`,
   ];
   const path = `/wholesale/${slug}`;
+  const lc = LOCATION_CONTENT[slug];
+  const heroParas = lc ? [lc.intro] : paras;
+  const article = lc ? `<section class="wrap section prose guide loc-article">${renderMd(lc.body, (p) => p)}${lc.faq?.length ? `<h2>Common questions from ${esc(place)} buyers</h2><dl class="faq">${lc.faq.map(([q, a]) => `<div><dt>${esc(q)}</dt><dd>${esc(a)}</dd></div>`).join("")}</dl>` : ""}<p><a class="btn" href="${ctx.buyer ? "/shop" : "/signup"}">${ctx.buyer ? "Open the order sheet" : "Sign up free to see trade prices"} →</a></p></section>` : "";
   return {
-    path, title: s ? `Imported Snacks Wholesale ${s.name} (${s.code}) — Lollies, Chips, Drinks` : `Imported Snacks Wholesale ${city!.name} — American Lollies, Chips & Drinks`,
-    description: `${h1}: ${fmtN(N)} American, Asian and European lollies, chips, chocolate and drinks by the carton, dispatched from Australia. Free trade signup with ABN.`.slice(0, 160),
-    jsonLd: [{ ...org(), areaServed: { "@type": s ? "State" : "City", name: place } }, crumbs([["Home", "/"], ["Delivery", "/delivery"], [place]])],
-    body: `<section class="wrap hero-text"><div><p class="kicker">${esc(st.code)} · We deliver here</p><h1 class="h-hero" data-split>${esc(h1)}</h1>
+    path, title: lc?.title ?? (s ? `Imported Snacks Wholesale ${s.name} (${s.code}) — Lollies, Chips, Drinks` : `Imported Snacks Wholesale ${city!.name} — American Lollies, Chips & Drinks`),
+    rawTitle: !!lc?.title,
+    description: lc?.description ?? `${h1}: ${fmtN(N)} American, Asian and European lollies, chips, chocolate and drinks by the carton, dispatched from Australia. Free trade signup with ABN.`.slice(0, 160),
+    jsonLd: [{ ...org(), areaServed: { "@type": s ? "State" : "City", name: place } }, crumbs([["Home", "/"], ["Delivery", "/delivery"], ...(s ? [] : [[st.name, `/wholesale/${st.slug}`] as [string, string]]), [place]]), ...(lc?.faq?.length ? [faq(lc.faq)] : [])],
+    body: `<section class="wrap hero-text"><div><p class="kicker">${esc(st.code)} · We deliver here</p><h1 class="h-hero" data-split>${esc(lc?.h1 ?? h1)}</h1>
 <p class="links"><a class="btn" href="${ctx.buyer ? "/shop" : "/signup"}">${ctx.buyer ? "Open the order sheet" : "Sign up free to see prices"} →</a><a class="ul" href="/delivery">Delivery &amp; freight</a></p></div>
-<div class="prose" data-reveal>${paras.map((x) => `<p>${esc(x)}</p>`).join("")}${s ? `<p class="cities">Also serving ${s.cities.map((c) => `<a href="/wholesale/${c.toLowerCase().replace(/[^a-z]+/g, "-")}">${esc(c)}</a>`).join(", ")}.</p>` : `<p class="cities">More in <a href="/wholesale/${st.slug}">${esc(st.name)}</a>.</p>`}</div></section>
+<div class="prose" data-reveal>${heroParas.map((x) => `<p>${esc(x)}</p>`).join("")}${s ? `<p class="cities">Also serving ${s.cities.map((c) => `<a href="/wholesale/${c.toLowerCase().replace(/[^a-z]+/g, "-")}">${esc(c)}</a>`).join(", ")}.</p>` : `<p class="cities">More in <a href="/wholesale/${st.slug}">${esc(st.name)}</a>.</p>`}</div></section>
+${article}
 <section class="wrap sec two-col"><div><h2 class="h-xl" data-split>Nine aisles of imported snacks.</h2></div>${catIndex()}</section>
 ${shelf(ctx, `Best sellers for ${place}`, topPicks(), ["/shop", "Full order sheet"])}
 ${process()}`,

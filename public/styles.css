@@ -218,3 +218,4 @@ translate:calc(var(--p) * -34cqw) calc((var(--p) - .5) * (var(--p) - .5) * 4 * 3
 .pagehead .kicker a{color:inherit}
 .ft-more{margin-top:36px;border-top:1px solid #3A342C;padding-top:24px;display:grid;gap:10px;font-size:.88rem}.ft-more b{display:inline-block;margin-right:12px;color:var(--sun);font:700 .74rem var(--sans);letter-spacing:.16em;text-transform:uppercase}.ft-more a{display:inline-block;margin:2px 14px 2px 0}
 .city-links{margin-top:28px;max-width:80ch;line-height:1.8}.city-links a{color:inherit}
+.loc-article .faq{grid-template-columns:1fr}.loc-article{padding-top:0}
