@@ -87,7 +87,7 @@ ${pg.hideBar || !b ? "" : `<div class="bar" data-bar hidden><div class="wrap bar
 <p><b>Top brands</b>${BRANDS.slice(0, 14).map((b) => `<a href="/brand/${b.slug}">${esc(b.name)}</a>`).join("")}<a href="/brands">All brands →</a></p></div>
 <p class="small ft-copy">© ${new Date().getUTCFullYear()} ${SITE.name}. Wholesale to registered Australian businesses only. All prices AUD excluding GST. Some product photos: <a href="https://world.openfoodfacts.org" rel="nofollow">Open Food Facts</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>. Brand names and packaging belong to their owners.</p></div></footer>
 <script>window.__MIN=${MIN_CASES};window.__IN=${b ? 1 : 0};${pg.scriptData ? `window.__D=${JSON.stringify(pg.scriptData).replace(/</g, "\\u003c")};` : ""}</script>
-<script src="/app.js?v=2" defer></script><script src="/motion.js?v=1" defer></script>
+<script src="/app.js?v=3" defer></script><script src="/motion.js?v=1" defer></script>
 ${ctx.turnstile && /signup|contact|cart/.test(pg.path) ? `<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>` : ""}
 ${ctx.beacon ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(ctx.beacon)}"}'></script>` : ""}
 </body></html>`;
