@@ -315,6 +315,104 @@ If a full order is more than your shop can hold, some businesses split one with 
 
 *General information only — not legal or food-safety advice. Check current rules with FSANZ and your state's container deposit scheme.*`,
   },
+  {
+    slug: "biscoff-wholesale-australia-buying-guide",
+    title: "Biscoff Wholesale in Australia: A Buying Guide for Cafés and Retailers",
+    seoTitle: "Biscoff Wholesale Australia: Buying Guide for Cafés & Shops",
+    description: "How Australian cafés, convenience stores and lolly shops can buy Lotus Biscoff wholesale: spread, biscuits and bulk packs, labels, storage and ordering.",
+    excerpt: "Biscoff spread, biscuits and Biscoff-flavoured chocolate have a loyal following. Here is how Australian cafés and shops can stock them by the carton and make them sell.",
+    published: "2026-12-11",
+    body: `Few flavours have travelled as far, as fast, as Biscoff. The caramelised Belgian biscuit that used to come on the side of a coffee is now a spread, a cheesecake base, a milkshake flavour and a chocolate bar filling. Australian customers ask for it by name, and cafés, dessert bars, convenience stores and lolly shops are all looking for a reliable way to buy it in bulk.
+
+This guide is for Australian businesses searching for **Biscoff wholesale** stock. It covers the formats available, which ones suit a café and which suit a retail shelf, what to check on the label, how to store it through an Australian summer and how to fit Biscoff lines into a mixed wholesale order.
+
+## What "Biscoff" actually covers
+
+Biscoff is the Lotus brand name for a speculoos-style biscuit: a crisp, spiced, caramelised biscuit with cinnamon notes. When buyers search for Biscoff wholesale they usually mean one of four things:
+
+- **The biscuits** — packs for retail shelves and bulk cartons for cafés that serve a biscuit with every coffee.
+- **The spread** — smooth and crunchy jars for retail, and large catering tubs for kitchens.
+- **Toppings and sauces** — pourable formats for shakes, sundaes and desserts.
+- **Biscoff-flavoured confectionery** — chocolate bars and blocks from other makers that use Biscoff as a filling or flavour.
+
+Our [Lotus Biscoff brand page](/brand/lotus-biscoff) lists the Lotus lines on the order sheet, and our [biscuits and cookies category](/c/biscuits) sits alongside them with the other imported biscuit brands.
+
+## Café and food-service formats
+
+Cafés and dessert businesses get the most value from the larger formats, because they turn one product into several menu items.
+
+### Bulk biscuits for the coffee saucer
+
+A single biscuit served with a flat white or latte is a small touch that customers notice. A bulk carton (our bulk Biscoff line is packed 300 to the carton) means you're not breaking open retail packs behind the counter. Keep the carton sealed and dry between uses, and rotate stock by best-before date.
+
+### Catering spread
+
+The [1.6 kg Biscoff spread](/p/lotus-biscoff-spread-1-6kg) is the workhorse for kitchens. Typical uses include:
+
+- spreading on toast, crumpets, waffles and pancakes;
+- swirling through cheesecake, brownie and blondie batter;
+- filling doughnuts, croissants and crepes;
+- blending into milkshakes and frappés.
+
+### Toppings
+
+A pourable topping is faster than spread for shakes, sundaes and soft serve. Note that our topping line is an EU-market product, so read its label carefully against the checks below before it goes on your menu board, and ask us if you have questions about a line.
+
+### Menu tip
+
+Biscoff works best as a named item rather than a hidden ingredient. "Biscoff cheesecake" or a "Biscoff shake" on the board is what customers search for and photograph. If you list it by name, make sure the product you serve is the genuine branded one.
+
+## Retail formats for the shelf
+
+For convenience stores, servos, milk bars, lolly shops and gift shops, the retail packs are the easier sell:
+
+- **Spread jars** (smooth and crunchy) sit well next to other imported spreads and breakfast lines in the [pantry category](/c/pantry).
+- **Biscuit packs** and **sandwich-style lines** (cream, vanilla and milk chocolate variants) suit the biscuit shelf and the counter.
+- **Biscoff chocolate** — bars and blocks from other brands with a Biscoff filling — belong in the [chocolate category](/c/chocolate), next to Dubai-style chocolate and other trend lines.
+
+A few merchandising ideas that work for flavour-led ranges:
+
+- **Group the flavour, not just the brand.** A small "Biscoff corner" with spread, biscuits and Biscoff chocolate together turns one purchase into two or three.
+- **Pair with coffee and milk.** In a servo or convenience store, a pack of biscuits near the coffee machine is a natural add-on.
+- **Use it for gifting.** Over Christmas, a jar of spread and a pack of biscuits make an easy gift bundle. See our [Christmas and summer holiday stock guide](/guides/christmas-summer-stock-imported-snacks-australian-retailers) for timing.
+
+## What to check on the label
+
+Imported food sold in Australia must meet the Australia New Zealand Food Standards Code. For Biscoff and Biscoff-flavoured lines, the points that matter most for a retailer or café are:
+
+- **English labelling with Australian importer or supplier details.** Products made for the UK, EU or Swedish market are common in this category, so check every line before it goes on sale.
+- **Allergen declarations.** Biscuit-based products typically contain wheat (gluten), and spreads and chocolate may contain soy, milk and other allergens. Read the label of each line rather than assuming one product's allergens match another's, and pass the information to customers who ask.
+- **Country of origin.** Required information for food sold in Australia.
+
+If you're a café serving Biscoff in desserts, the allergen information also feeds into what your staff tell customers about menu items. Our [imported food compliance page](/compliance) explains what we check before a line goes on the order sheet. This is general information only — your local council or state food authority can confirm what applies to your business.
+
+## Storage in Australian conditions
+
+Biscoff products are shelf-stable, but heat still matters:
+
+- **Spread** can separate or soften in a hot storeroom. Keep it below room temperature where you can and stir before use.
+- **Biscuits** go soft if exposed to humidity. Keep cartons sealed, especially in tropical areas of Queensland, the Northern Territory and northern WA during the wet season.
+- **Chocolate lines** need the most care. Keep them out of direct sun and away from fridge exhausts, and order quantities you can sell before the hottest weeks.
+
+## Ordering Biscoff as part of a mixed order
+
+Our minimum order is five pallets, or 250 mixed cartons, and you can combine any lines across the whole range. Biscoff rarely fills an order on its own, and it doesn't need to:
+
+1. **Start small on new formats.** Take a few cartons of the lines you're confident in, such as spread jars and biscuit packs, then add confectionery once you see how it sells.
+2. **Balance weight and bulk.** Jars and catering tubs are heavy for their size; biscuits and chips are light. Mixing them makes better use of each pallet.
+3. **Share an order if needed.** A café and a nearby convenience store can split one order between them. Agree beforehand who receives the delivery.
+4. **Plan around the Christmas break.** Freight slows between Christmas and New Year, and regional areas take longer. See [delivery and freight](/delivery) for how delivery works to your area.
+
+## Who this suits
+
+Biscoff lines suit almost any business with a coffee machine or a snack shelf: cafés, bakeries, dessert bars, servos, milk bars, lolly shops, gift shops and online stores. Because the flavour is already well known, there is little customer education involved — the job is simply having it in stock when people ask.
+
+## Get started
+
+[Sign up free with your ABN](/signup) to see trade prices, then browse the full [order sheet](/shop) and add Biscoff lines to your next mixed order.
+
+*Lotus and Biscoff are trademarks of their owner. We are an independent wholesaler, not affiliated with the brand owner. General information only — not legal or food-safety advice.*`,
+  },
 ];
 
 export const GUIDE_BY = new Map(GUIDES.map((g) => [g.slug, g]));
