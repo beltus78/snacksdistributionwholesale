@@ -236,7 +236,7 @@ export function product(ctx: Ctx, slug: string): Page | null {
   // Same product sold in two carton sizes: name the carton in the title/H1 so the two pages differ.
   const packTag = PACK_VARIANT.has(p.slug) ? ` (${p.bulk ? "Bulk" : `Carton of ${p.perCase}`})` : "";
   return {
-    path, title: `${p.name}${p.size ? ` ${p.size}` : ""}${packTag} Wholesale Australia`, canonical: dupOf ? `/p/${dupOf}` : undefined, image: p.img ? `${SITE.url}/products/${p.slug}.webp` : undefined, description: `${desc[0]} ${desc[1]}`.slice(0, 160),
+    path, title: `${p.name}${p.size ? ` ${p.size}` : ""}${packTag} Wholesale Australia`, canonical: dupOf ? `/p/${dupOf}` : undefined, image: p.img ? `${SITE.url}/products/${p.slug}.webp` : undefined, description: `${desc[0]} ${desc[1]}`,
     // No Product JSON-LD: prices are trade-only (shown after ABN signup), and Product markup without
     // offers/review/aggregateRating is reported as invalid by Google. Breadcrumbs only.
     // Junk catalogue rows with no real product name (e.g. "Z", "C") are kept out of the index.
@@ -328,7 +328,7 @@ export const thanks = (n: string): Page => ({
 
 // ---------- info pages ----------
 const textPage = (path: string, h1: string, kicker: string, paras: string[], o: { noindex?: boolean; title?: string; desc?: string; jsonLd?: object[]; after?: string } = {}): Page => ({
-  path, title: o.title ?? h1, description: o.desc ?? paras.find((p) => !p.startsWith("## "))!.slice(0, 160), noindex: o.noindex, jsonLd: [org(), ...(o.jsonLd ?? [])],
+  path, title: o.title ?? h1, description: o.desc ?? paras.find((p) => !p.startsWith("## "))!, noindex: o.noindex, jsonLd: [org(), ...(o.jsonLd ?? [])],
   body: `<section class="pagehead"><div class="wrap"><p class="kicker">${esc(kicker)}</p><h1 data-split>${esc(h1)}</h1></div></section>
 <section class="wrap section prose">${paras.map((p) => (p.startsWith("## ") ? `<h2>${esc(p.slice(3))}</h2>` : `<p>${esc(p)}</p>`)).join("")}</section>${o.after ?? ""}`,
 });
@@ -422,7 +422,7 @@ export function statePage(ctx: Ctx, slug: string): Page | null {
   return {
     path, title: lc?.title ?? (s ? `Imported Snacks Wholesale ${s.name} (${s.code}) — Lollies, Chips, Drinks` : `Imported Snacks Wholesale ${city!.name} — American Lollies, Chips & Drinks`),
     rawTitle: !!lc?.title,
-    description: lc?.description ?? `${h1}: ${fmtN(N)} American, Asian and European lollies, chips, chocolate and drinks by the carton, dispatched from Australia. Free trade signup with ABN.`.slice(0, 160),
+    description: lc?.description ?? `${h1}: ${fmtN(N)} American, Asian and European lollies, chips, chocolate and drinks by the carton, dispatched from Australia. Free trade signup with ABN.`,
     jsonLd: [{ ...org(), areaServed: { "@type": s ? "State" : "City", name: place } }, crumbs([["Home", "/"], ["Delivery", "/delivery"], ...(s ? [] : [[st.name, `/wholesale/${st.slug}`] as [string, string]]), [place]]), ...(lc?.faq?.length ? [faq(lc.faq)] : [])],
     body: `<section class="wrap hero-text"><div><p class="kicker">${esc(st.code)} · We deliver here</p><h1 class="h-hero" data-split>${esc(lc?.h1 ?? h1)}</h1>
 <p class="links"><a class="btn" href="${ctx.buyer ? "/shop" : "/signup"}">${ctx.buyer ? "Open the order sheet" : "Sign up free to see prices"} →</a><a class="ul" href="/delivery">Delivery &amp; freight</a></p></div>

@@ -50,7 +50,7 @@ export function layout(ctx: Ctx, pg: Page) {
   const title = fitTitle(pg.rawTitle || pg.title.includes(SITE.name) || pg.title.length + SITE.name.length + 3 > 65 ? pg.title : `${pg.title} | ${SITE.name}`);
   const image = pg.image ?? `${SITE.url}/og-default.jpg`;
   // Meta description: max 160 chars, cut at a word boundary.
-  { let d = pg.description; if (d.length < 110) d = `${d.replace(/\s*$/, "")}${/[.!?]$/.test(d) ? "" : "."} Imported snacks and drinks wholesale for Australian businesses.`; if (d.length > 160) d = d.slice(0, 159).replace(/\s+\S*$/, "") + "…"; pg = { ...pg, description: d }; }
+  { let d = pg.description; if (d.length < 110) d = `${d.replace(/\s*$/, "")}${/[.!?]$/.test(d) ? "" : "."} Imported snacks and drinks wholesale for Australian businesses.`; if (d.length > 160) { const cut = d.slice(0, 160), end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "), /[.!?]$/.test(cut) ? cut.length - 1 : -1); d = end >= 109 ? cut.slice(0, end + 1) : d.slice(0, 159).replace(/\s+\S*$/, "").replace(/[\s,;:—–-]+$/, "") + "…"; } pg = { ...pg, description: d }; }
   const nav: [string, string][] = [["/shop", "Shop"], ["/brands", "Brands"], ["/delivery", "Delivery"], ["/compliance", "Compliance"], ["/guides", "Guides"], ["/contact", "Contact"]];
   const b = ctx.buyer;
   return `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

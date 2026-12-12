@@ -103,3 +103,7 @@ Guides already published (don't repeat these topics):
 - Next ideas: Turkish delight wholesale guide (Christmas gifting, trays/chests — 10 lines on the sheet), Chupa Chups / lollipop counter-display guide for servos, Australia Day + back-to-school stock (late Jan), Easter order timing (order by Feb), vending machine snacks guide, FSANZ labelling explainer for imported lollies.
 
 - 2026-12-11: GA4 lead events added — successful quote/order/contact/wholesale forms send generate_lead, account sign-ups send sign_up. GA tag and consent setup unchanged.
+
+## 2026-12-13 — Site check (daily)
+- Product and content-page meta descriptions were hard-cut at 160 characters mid-word (e.g. "…dispatched to every ", "…Kartong med 24 s"). src/pages.ts no longer pre-cuts them; src/html.ts now ends a long description on the last whole sentence (≥110 chars) or a word boundary with "…". Copy unchanged.
+- Checks: npm run check pass; local crawl (sitemap pages + 150 random /p/): all 200, one H1, no mid-word descriptions.
