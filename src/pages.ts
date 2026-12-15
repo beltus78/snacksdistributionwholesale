@@ -5,6 +5,7 @@ import {
 import { esc, label, productRow, productTile, shown, stepper, type Ctx, type Page } from "./html";
 import { GUIDE_BY, guidesNewestFirst, renderMd } from "./guides";
 import { LOCATION_CONTENT } from "./locations";
+import { BRAND_CONTENT, PRODUCT_EXTRA } from "./brand-content";
 
 const N = PRODUCTS.length;
 const fmtN = (n: number) => n.toLocaleString("en-AU");
@@ -136,7 +137,7 @@ function pager(base: string, page: number, pages: number, q: string) {
 }
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ");
 
-function listing(ctx: Ctx, base: string, h1: string, all: Product[], o: { intro?: string; cat?: string; title?: string; desc?: string; jsonLd?: object[]; allowSearch?: boolean } = {}): Page {
+function listing(ctx: Ctx, base: string, h1: string, all: Product[], o: { intro?: string; cat?: string; title?: string; desc?: string; jsonLd?: object[]; allowSearch?: boolean; after?: string } = {}): Page {
   const q = (ctx.url.searchParams.get("q") ?? "").trim().slice(0, 60);
   const words = o.allowSearch && q ? norm(q).split(/\s+/).filter(Boolean) : [];
   const found = words.length ? all.filter((p) => { const h = norm(`${p.name} ${p.brand} ${p.size}`); return words.every((w) => h.includes(w)); }) : all;
@@ -157,7 +158,7 @@ function listing(ctx: Ctx, base: string, h1: string, all: Product[], o: { intro?
 <div class="sheet-main"><header class="sheet-head">${o.cat && !q ? `<div class="head-collage">${collage(o.cat, 5)}</div>` : ""}<h1 class="h-xl">${esc(q ? `“${q}”` : h1)}</h1>${o.intro && !q ? `<p class="muted">${esc(o.intro)}</p>` : ""}<p class="small muted">${fmtN(items.length)} products${pages > 1 ? ` · page ${page} of ${pages}` : ""}</p></header>
 ${ctx.buyer ? "" : `<div class="unlock"><span>Prices are for trade customers.</span><a class="btn btn-s" href="/signup?next=${encodeURIComponent(path)}" rel="nofollow">Sign up free — instant access</a><a class="ul" href="/login?next=${encodeURIComponent(path)}" rel="nofollow">Log in</a></div>`}
 ${slice.length ? `<ul class="rows">${slice.map((p) => productRow(ctx, p)).join("")}</ul>` : `<p class="empty">Nothing matches “${esc(q)}”. Try a brand name like Takis or Arizona.</p>`}
-${pager(base, page, pages, q)}</div></section>`,
+${pager(base, page, pages, q)}</div></section>${o.after && !q && page === 1 ? o.after : ""}`,
   };
 }
 
@@ -200,6 +201,15 @@ export function brand(ctx: Ctx, slug: string): Page | null {
   if (!b) return null;
   const items = PRODUCTS.filter((p) => p.brand === b.name);
   const cats = [...new Set(items.map((p) => CAT.get(p.cat)!.name.toLowerCase()))].slice(0, 3).join(", ");
+  const bc = BRAND_CONTENT[slug];
+  if (bc) {
+    const pg = ctx.url.searchParams.has("page");
+    return listing(ctx, `/brand/${slug}`, `${b.name} wholesale`, items, {
+      intro: bc.intro, ...(pg ? {} : { title: bc.title, desc: bc.description }),
+      jsonLd: [crumbs([["Home", "/"], ["Brands", "/brands"], [b.name]]), faq(bc.faq)],
+      after: `<section class="wrap section prose guide loc-article">${renderMd(bc.body, (p) => p)}<h2>${esc(b.name)} wholesale: common questions</h2><dl class="faq">${bc.faq.map(([q, a]) => `<div><dt>${esc(q)}</dt><dd>${esc(a)}</dd></div>`).join("")}</dl><p><a class="btn" href="${ctx.buyer ? "/shop" : "/signup"}">${ctx.buyer ? "Open the order sheet" : "Sign up free to see trade prices"} →</a> <a class="ul" href="/shop">Browse the full order sheet</a></p></section>`,
+    });
+  }
   return listing(ctx, `/brand/${slug}`, `${b.name} wholesale`, items, {
     intro: `${b.n} ${b.name} lines (${cats}) by the carton, stocked in Australia.`,
     title: `${b.name} Wholesale Australia — ${b.n} Lines by the Carton`, desc: `Buy ${b.name} wholesale in Australia: ${b.n} lines by the carton, dispatched from our Australian warehouse to every state. Prices for ABN holders.`,
@@ -250,7 +260,7 @@ ${ctx.buyer ? `<p class="price"><span>From</span> <strong>${esc(aud(p.price))}</
 <div class="pdp-buy">${stepper(p)}<a class="btn" href="/cart">Quote cart →</a></div>` : `<div class="pdp-lock"><p><b>Trade price hidden.</b> Free signup for Australian businesses with an ABN — prices unlock instantly.</p><a class="btn" href="/signup?next=${encodeURIComponent(path)}" rel="nofollow">Sign up free →</a> <a class="ul" href="/login?next=${encodeURIComponent(path)}" rel="nofollow">Log in</a></div>`}
 <dl class="spec"><div><dt>Category</dt><dd><a href="/c/${c.slug}">${esc(c.name)}</a></dd></div>${p.brand ? `<div><dt>Brand</dt><dd>${esc(p.brand)}</dd></div>` : ""}${p.size ? `<div><dt>Unit size</dt><dd>${esc(p.size)}</dd></div>` : ""}
 <div><dt>Sold as</dt><dd>${esc(unitText(p))}</dd></div><div><dt>Minimum order</dt><dd>5 pallets (${MIN_CASES} mixed cartons)</dd></div><div><dt>Ships from</dt><dd>Australia — no customs or import fees</dd></div></dl>
-<div class="prose">${desc.map((d) => `<p>${esc(d)}</p>`).join("")}</div></div></section>
+<div class="prose">${desc.map((d) => `<p>${esc(d)}</p>`).join("")}${PRODUCT_EXTRA[p.slug] ? renderMd(PRODUCT_EXTRA[p.slug]!.md, (h) => h) : ""}</div></div></section>
 ${shelf(ctx, p.brand ? `More from ${p.brand} & ${c.short.toLowerCase()}` : `More ${c.short.toLowerCase()}`, related, [`/c/${c.slug}`, `All ${c.short.toLowerCase()}`])}`,
   };
 }
