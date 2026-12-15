@@ -9,9 +9,51 @@ export type BrandContent = {
   body: string; // markdown, rendered below the product list
   faq: [string, string][];
   updated: string; // sitemap lastmod for this brand page (YYYY-MM-DD)
+  /** Collection page (not a single brand): served at /brand/<slug>, lists every product whose name matches `match` (case-insensitive regex). */
+  collection?: { name: string; match: string };
 };
 
 export const BRAND_CONTENT: Record<string, BrandContent> = {
+  "turkish-delight": {
+    collection: { name: "Turkish delight", match: "turkish delight" },
+    title: "Turkish Delight Wholesale Australia — Bulk Trays, Chests & Boxes",
+    description: "Turkish delight wholesale for Australian businesses: rose, pistachio and mixed trays, chests and gift boxes, plus Koska, Hazer Baba and Sultan's to order.",
+    intro: "Rose, pistachio, pomegranate and mixed Turkish delight by the carton — trays, chests and counter packs from stock, plus Koska, Hazer Baba and Sultan's boxes sourced to order.",
+    updated: "2026-12-15",
+    body: `## Turkish delight wholesale for Australian shops
+
+Turkish delight (lokum) is one of the few sweets that sells to almost every kind of customer: grandparents who grew up with it, families from Turkish, Greek, Lebanese, Persian and Balkan backgrounds, and shoppers looking for a gift that is not chocolate. It peaks at Christmas, Ramadan and Eid, Mother's Day and Easter, and sells steadily all year in delis and continental grocers.
+
+This page brings every Turkish delight line on our order sheet together. Registered Australian businesses can mix them into a five-pallet (250-carton) order with the rest of the range — [sign up free with your ABN](/signup) to see trade prices.
+
+## Trays, chests and counter packs
+
+- **250 g trays** in [rose](/p/authentic-turkish-delight-rose-flavour-tray-250g), [mixed flavours](/p/authentic-turkish-delight-mix-flavours-tray-250g), [pomegranate](/p/authentic-turkish-delight-pomegranate-flavour-tray-250g) and [rose & pistachio](/p/authentic-turkish-delight-rose-and-pistachio-tray-250g), plus a [chocolate-coated rose tray 200 g](/p/authentic-turkish-delight-rose-chocolate-tray-200g) — cartons of 12, the everyday shelf format.
+- **250 g gift chests** in [assorted](/p/authentic-turkish-delight-assorted-flavour-chest-250g), [rose](/p/authentic-turkish-delight-rose-flavour-chest-250g) and [vanilla](/p/authentic-turkish-delight-vanilla-flavour-chest-250g) — for gift shops and Christmas displays.
+- **55 g counter bars** — [rose & almond](/p/authentic-turkish-delight-rose-and-almond-flavour-55g) and [chocolate-coated rose](/p/authentic-turkish-delight-choc-coated-rose-flavour-55g), cartons of 24 — an impulse line at the register.
+
+## Branded boxes, sourced to order
+
+Buyers often search for a maker by name. We source these Turkish brands to order — price on request, with availability and carton size confirmed in your quote:
+
+- [Koska mixed flavoured Turkish delight 500 g](/p/koska-mixed-flavoured-turkish-delight-500g) and [Koska Turkish delight with pistachio 500 g](/p/koska-turkish-delight-with-pistachio-500g)
+- [Hazer Baba assorted Turkish delight 125 g](/p/hazer-baba-assorted-turkish-delight-125g) — rose, lemon and mint
+- [Sultan's rose & lemon Turkish delight 325 g](/p/sultans-rose-and-lemon-turkish-delight-325g)
+
+Need another maker, a bigger box or a bulk catering pack? [Tell us what you need](/contact) and we will try to source it.
+
+## Selling tips
+
+Face trays and chests together so customers can trade up from a snack to a gift. Keep stock dry and out of direct sun: Turkish delight is dusted with sugar or starch and can sweat in humid storerooms, which matters in Queensland, the NT and northern WA. Rotate by best-before date and order Christmas stock early — see our [Christmas stock guide](/guides/christmas-summer-stock-imported-snacks-australian-retailers). For a Mediterranean sweets shelf, add nougat such as [Fiasconaro pistachio torrone](/p/fiasconaro-sicilian-pistachio-torrone-150g). Browse more in [chocolate & Turkish delight](/c/chocolate); freight is quoted to your door — see [delivery](/delivery).
+
+*Brand names belong to their owners. Snacks Distribution Wholesale is an independent supplier and is not affiliated with any of these makers.*`,
+    faq: [
+      ["Can I buy Turkish delight in bulk without an ABN?", "No. We sell to Australian businesses only. Sign up free with a valid ABN to see trade prices on the trays, chests and counter packs."],
+      ["Which Turkish delight flavours do you carry?", "Rose, mixed flavours, pomegranate, rose and pistachio, vanilla, rose and almond, and chocolate-coated rose, in 250 g trays and chests, a 200 g chocolate tray and 55 g counter packs."],
+      ["Do you stock Koska, Hazer Baba or Sultan's?", "We source them to order. Those boxes are price on request: send us a quote request with the quantity and your postcode and we confirm availability, carton size and price."],
+      ["What is the minimum order?", "Five pallets, or 250 mixed cartons, across the whole range. Turkish delight can be mixed with any other snacks and drinks to reach it."],
+    ],
+  },
   "lotus-biscoff": {
     title: "Biscoff Wholesale Australia — Lotus Biscuits, Spread & Bulk",
     description: "Lotus Biscoff wholesale for Australian businesses: the bulk carton of 300 biscuits, crunchy, smooth and 1.6 kg spread, and topping. Trade prices with an ABN.",
@@ -36,6 +78,7 @@ Trade prices are visible as soon as you [sign up free with your ABN](/signup). Y
 - **[Biscoff Spread (crunchy) 380 g](/p/lotus-biscoff-spread-crunchy-380g)** and **[Biscoff Spread (smooth) 400 g](/p/lotus-biscoff-spread-smooth-400g)**: retail jars in cartons of 6. Stock both textures side by side; customers usually have a favourite.
 - **[Biscoff Spread 1.6 kg](/p/lotus-biscoff-spread-1-6kg)**: the kitchen size for cheesecakes, slices, pancake and waffle toppings, milkshakes and doughnut fillings.
 - **[Biscoff Topping 1 L](/p/lotus-biscoff-topping-eu-1l)**: a pourable topping for drinks, sundaes and plated desserts.
+- **Sourced to order (price on request):** the [Biscoff spread 8 kg catering pail](/p/lotus-biscoff-spread-8kg) for high-volume kitchens and [Biscoff cookie crumbs 750 g](/p/lotus-biscoff-cookie-crumbs-750g) for toppings and cheesecake bases — ask us for a quote.
 
 ## Bulk Biscoff for cafés and hospitality
 
@@ -47,7 +90,7 @@ Looking for more biscuits? Browse all [imported biscuits and cookies](/c/biscuit
     faq: [
       ["Can I buy Biscoff wholesale in Australia without an ABN?", "No. We sell to Australian businesses only. Sign up free with a valid ABN and trade prices for every Biscoff line unlock straight away."],
       ["Do you sell the Biscoff bulk carton of 300 biscuits?", "Yes. Lotus Biscoff Bulk is sold as a carton of 300 biscuits, the format cafés, hotels and coffee carts use to serve one biscuit with each coffee."],
-      ["Which Biscoff spreads do you stock?", "Crunchy Biscoff spread 380 g and smooth 400 g jars in cartons of 6, the 1.6 kg spread for kitchens and a 1 L Biscoff topping for drinks and desserts."],
+      ["Which Biscoff spreads do you stock?", "Crunchy Biscoff spread 380 g and smooth 400 g jars in cartons of 6, the 1.6 kg spread for kitchens and a 1 L Biscoff topping for drinks and desserts. The 8 kg catering pail and 750 g cookie crumbs are sourced to order — price on request."],
       ["Is there a minimum order for Biscoff?", "Our minimum order is five pallets, or 250 mixed cartons, across the whole range. Biscoff lines can be mixed with any other snacks and drinks to reach it."],
       ["Are you the official Lotus Biscoff distributor?", "No. We are an independent Australian wholesaler that buys and resells the branded product. We are not affiliated with the Lotus brand owner."],
     ],
@@ -55,9 +98,20 @@ Looking for more biscuits? Browse all [imported biscuits and cookies](/c/biscuit
 };
 
 // Extra paragraph (markdown) for specific product pages, linking related lines and the brand hub.
+const TD_EXTRA = "See every Turkish delight tray, chest and counter pack on our [Turkish delight wholesale page](/brand/turkish-delight), plus [Koska pistachio 500 g](/p/koska-turkish-delight-with-pistachio-500g), [Hazer Baba](/p/hazer-baba-assorted-turkish-delight-125g) and [Sultan's](/p/sultans-rose-and-lemon-turkish-delight-325g) boxes sourced to order.";
 export const PRODUCT_EXTRA: Record<string, { md: string; updated: string }> = {
+  "authentic-turkish-delight-assorted-flavour-chest-250g": { updated: "2026-12-15", md: TD_EXTRA },
+  "authentic-turkish-delight-choc-coated-rose-flavour-55g": { updated: "2026-12-15", md: TD_EXTRA },
+  "authentic-turkish-delight-mix-flavours-tray-250g": { updated: "2026-12-15", md: TD_EXTRA },
+  "authentic-turkish-delight-pomegranate-flavour-tray-250g": { updated: "2026-12-15", md: TD_EXTRA },
+  "authentic-turkish-delight-rose-and-almond-flavour-55g": { updated: "2026-12-15", md: TD_EXTRA },
+  "authentic-turkish-delight-rose-and-pistachio-tray-250g": { updated: "2026-12-15", md: TD_EXTRA },
+  "authentic-turkish-delight-rose-chocolate-tray-200g": { updated: "2026-12-15", md: TD_EXTRA },
+  "authentic-turkish-delight-rose-flavour-chest-250g": { updated: "2026-12-15", md: TD_EXTRA },
+  "authentic-turkish-delight-rose-flavour-tray-250g": { updated: "2026-12-15", md: TD_EXTRA },
+  "authentic-turkish-delight-vanilla-flavour-chest-250g": { updated: "2026-12-15", md: TD_EXTRA },
   "lotus-biscoff-bulk": { updated: "2026-12-15", md: "The carton of 300 suits cafés, hotels, coffee carts and office kitchens that serve a Biscoff biscuit with each coffee. Pair it with the [1.6 kg Biscoff spread](/p/lotus-biscoff-spread-1-6kg) for desserts and shakes, or the retail jars — [crunchy 380 g](/p/lotus-biscoff-spread-crunchy-380g) and [smooth 400 g](/p/lotus-biscoff-spread-smooth-400g). See every line on our [Lotus Biscoff wholesale page](/brand/lotus-biscoff)." },
-  "lotus-biscoff-spread-1-6kg": { updated: "2026-12-15", md: "Serving coffee as well? The [Biscoff bulk carton of 300 biscuits](/p/lotus-biscoff-bulk) pairs with this spread, and the [Lotus Biscoff wholesale page](/brand/lotus-biscoff) lists every Biscoff biscuit, spread and topping we stock." },
+  "lotus-biscoff-spread-1-6kg": { updated: "2026-12-15", md: "Need more? The [8 kg catering pail](/p/lotus-biscoff-spread-8kg) and [Biscoff cookie crumbs 750 g](/p/lotus-biscoff-cookie-crumbs-750g) are sourced to order. Serving coffee as well? The [Biscoff bulk carton of 300 biscuits](/p/lotus-biscoff-bulk) pairs with this spread, and the [Lotus Biscoff wholesale page](/brand/lotus-biscoff) lists every Biscoff biscuit, spread and topping we stock." },
   "lotus-biscoff-spread-crunchy-380g": { updated: "2026-12-15", md: "Stock it beside the [smooth 400 g jar](/p/lotus-biscoff-spread-smooth-400g). For cafés, see the [1.6 kg spread](/p/lotus-biscoff-spread-1-6kg) and the [bulk carton of 300 biscuits](/p/lotus-biscoff-bulk), or every line on the [Lotus Biscoff wholesale page](/brand/lotus-biscoff)." },
   "lotus-biscoff-spread-smooth-400g": { updated: "2026-12-15", md: "Stock it beside the [crunchy 380 g jar](/p/lotus-biscoff-spread-crunchy-380g). For cafés, see the [1.6 kg spread](/p/lotus-biscoff-spread-1-6kg) and the [bulk carton of 300 biscuits](/p/lotus-biscoff-bulk), or every line on the [Lotus Biscoff wholesale page](/brand/lotus-biscoff)." },
 };

@@ -155,6 +155,7 @@ Stores in capital cities usually receive pallets fastest, while regional areas, 
     description: "Plan Christmas and summer holiday stock of imported lollies, chocolate, chips and drinks: heat-safe ranging, timing, freight over the break and display ideas.",
     excerpt: "An Australian Christmas is a summer Christmas. Here is how servos, milk bars, lolly shops and convenience stores can plan imported snack stock for the busiest — and hottest — stretch of the year.",
     published: "2026-11-24",
+    updated: "2026-12-15",
     body: `In much of the world, Christmas snacks mean chocolate by the fire. In Australia it means a hot shop, a long run of public holidays and the summer school holidays all landing at once. For servos, milk bars, lolly shops, convenience stores and gift shops, late November to the end of January is one long trading season — and imported snacks are one of the easiest ways to give it a lift.
 
 This guide covers how to plan your range, when to order, how to look after stock in the heat and how to keep shelves full while freight slows down over the break.
@@ -189,6 +190,10 @@ If your shop has no air conditioning, lean your range towards lollies, chips, bi
 ### Chips and biscuits
 
 Imported [chips](/c/chips) in flavours not found in Australian supermarkets sell for parties and road trips, and they cope with warm weather better than chocolate. [Biscuits](/c/biscuits) and pantry treats fill gift baskets and hampers.
+
+### Gift sweets and seasonal lines
+
+Turkish delight and nougat are classic Christmas gifts that many supermarkets range only thinly. Our [Turkish delight wholesale page](/brand/turkish-delight) lists trays, chests and counter packs, and we can source Italian nougat such as [Fiasconaro pistachio torrone](/p/fiasconaro-sicilian-pistachio-torrone-150g) and seasonal shapes like [Reese's Peanut Butter Trees](/p/reeses-peanut-butter-tree-34g) to order — those are price on request, so ask early. For Easter, lines such as [UK Cadbury Mini Eggs](/p/uk-cadbury-mini-eggs-bag-80g) are best confirmed by February.
 
 ### Drinks
 

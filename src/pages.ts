@@ -1,13 +1,15 @@
 import {
   BRAND, BRANDS, BY_SLUG, CAT, CATEGORIES, CITIES, MAX_PAY_DAYS, MIN_CASES, PAYID_MAX, PAYPAL_MAX, PRODUCTS, SITE, STATES,
-  aud, countByCat, isThinProduct, unitText, DUPLICATE_OF, PACK_VARIANT, type Product,
+  aud, countByCat, isThinProduct, unitText, DUPLICATE_OF, PACK_VARIANT, GAP_BY_SLUG, type Product,
 } from "./catalog";
+import type { GapProduct } from "./data-gap";
 import { esc, label, productRow, productTile, shown, stepper, type Ctx, type Page } from "./html";
 import { GUIDE_BY, guidesNewestFirst, renderMd } from "./guides";
 import { LOCATION_CONTENT } from "./locations";
 import { BRAND_CONTENT, PRODUCT_EXTRA } from "./brand-content";
 
-const N = PRODUCTS.length;
+// Lines with a price (stocked). Price-on-request gap lines (src/data-gap.ts) are sourced to order, so they are not counted as "in stock".
+const N = PRODUCTS.filter((p) => p.price != null).length;
 const fmtN = (n: number) => n.toLocaleString("en-AU");
 
 const org = () => ({
@@ -163,7 +165,7 @@ ${pager(base, page, pages, q)}</div></section>${o.after && !q && page === 1 ? o.
 }
 
 export const shop = (ctx: Ctx) => listing(ctx, "/shop", "Wholesale order sheet", PRODUCTS, {
-  intro: "Every line we stock, by the carton. Search by brand, flavour or size.", allowSearch: true,
+  intro: "Every line we stock, by the carton, plus a few lines sourced to order (price on request). Search by brand, flavour or size.", allowSearch: true,
   title: "Wholesale Snacks Order Sheet — All Imported Lines", desc: `Order sheet for ${fmtN(N)} imported snacks and drinks: lollies, chips, chocolate, soft drinks and more by the carton, for Australian businesses.`,
 });
 
@@ -182,8 +184,12 @@ export function category(ctx: Ctx, slug: string): Page | null {
   const c = CAT.get(slug as never);
   if (!c) return null;
   const cc = CAT_COPY[slug]!;
+  // Price-on-request gap lines and collection hubs in this category, linked from page 1 (the paginated list puts them last).
+  const gaps = PRODUCTS.filter((p) => p.cat === slug && p.price == null);
+  const colls = Object.entries(BRAND_CONTENT).filter(([, bc]) => bc.collection && PRODUCTS.some((p) => p.cat === slug && new RegExp(bc.collection!.match, "i").test(p.name)));
+  const after = gaps.length || colls.length ? `<section class="wrap section prose">${colls.length ? `<h2>Collections</h2><p>${colls.map(([k, bc]) => `<a href="/brand/${k}">${esc(bc.collection!.name)} wholesale</a>`).join(" · ")}</p>` : ""}${gaps.length ? `<h2>Sourced to order — price on request</h2><p>Lines we source on request for Australian businesses. Ask for availability and a quote.</p><ul>${gaps.map((p) => `<li><a href="/p/${p.slug}">${esc(p.name)}${p.size ? ` ${esc(p.size)}` : ""}</a></li>`).join("")}</ul>` : ""}</section>` : undefined;
   return listing(ctx, `/c/${slug}`, c.name, PRODUCTS.filter((p) => p.cat === slug), {
-    cat: slug, intro: cc.intro, title: cc.title, desc: `${cc.intro} ${countByCat(slug)} lines for Australian retailers, dispatched from Australia.`.slice(0, 300),
+    cat: slug, intro: cc.intro, title: cc.title, desc: `${cc.intro} ${countByCat(slug)} lines for Australian retailers, dispatched from Australia.`.slice(0, 300), after,
     jsonLd: [crumbs([["Home", "/"], ["Shop", "/shop"], [c.name]])],
   });
 }
@@ -193,20 +199,21 @@ export function brands(ctx: Ctx): Page {
     path: "/brands", title: "Imported Snack Brands We Wholesale in Australia", description: `${BRANDS.length} imported snack and drink brands by the carton: ${BRANDS.slice(0, 12).map((b) => b.name).join(", ")} and more.`,
     jsonLd: [org(), crumbs([["Home", "/"], ["Brands"]])],
     body: `<section class="pagehead"><div class="wrap"><p class="kicker">${BRANDS.length} brands</p><h1 data-split>Shop by brand</h1><p class="lead">The names your customers ask for, by the carton.</p></div></section>
-<section class="wrap section"><ul class="brands" data-stagger>${BRANDS.map((b) => `<li><a href="/brand/${b.slug}"><b>${esc(b.name)}</b><span>${b.n} lines</span></a></li>`).join("")}</ul></section>`,
+<section class="wrap section">${Object.entries(BRAND_CONTENT).filter(([, bc]) => bc.collection).map(([k, bc]) => `<p class="lead">Collection: <a href="/brand/${k}">${esc(bc.collection!.name)} wholesale</a></p>`).join("")}<ul class="brands" data-stagger>${BRANDS.map((b) => `<li><a href="/brand/${b.slug}"><b>${esc(b.name)}</b><span>${b.n} lines</span></a></li>`).join("")}</ul></section>`,
   };
 }
 export function brand(ctx: Ctx, slug: string): Page | null {
-  const b = BRAND.get(slug);
+  const coll = BRAND_CONTENT[slug]?.collection;
+  const b = coll ? { name: coll.name, slug, n: 0 } : BRAND.get(slug);
   if (!b) return null;
-  const items = PRODUCTS.filter((p) => p.brand === b.name);
+  const items = coll ? PRODUCTS.filter((p) => new RegExp(coll.match, "i").test(p.name)) : PRODUCTS.filter((p) => p.brand === b.name);
   const cats = [...new Set(items.map((p) => CAT.get(p.cat)!.name.toLowerCase()))].slice(0, 3).join(", ");
   const bc = BRAND_CONTENT[slug];
   if (bc) {
     const pg = ctx.url.searchParams.has("page");
     return listing(ctx, `/brand/${slug}`, `${b.name} wholesale`, items, {
       intro: bc.intro, ...(pg ? {} : { title: bc.title, desc: bc.description }),
-      jsonLd: [crumbs([["Home", "/"], ["Brands", "/brands"], [b.name]]), faq(bc.faq)],
+      jsonLd: [crumbs(coll ? [["Home", "/"], ["Shop", "/shop"], [b.name]] : [["Home", "/"], ["Brands", "/brands"], [b.name]]), faq(bc.faq)],
       after: `<section class="wrap section prose guide loc-article">${renderMd(bc.body, (p) => p)}<h2>${esc(b.name)} wholesale: common questions</h2><dl class="faq">${bc.faq.map(([q, a]) => `<div><dt>${esc(q)}</dt><dd>${esc(a)}</dd></div>`).join("")}</dl><p><a class="btn" href="${ctx.buyer ? "/shop" : "/signup"}">${ctx.buyer ? "Open the order sheet" : "Sign up free to see trade prices"} →</a> <a class="ul" href="/shop">Browse the full order sheet</a></p></section>`,
     });
   }
@@ -235,6 +242,8 @@ export function product(ctx: Ctx, slug: string): Page | null {
   const c = CAT.get(p.cat)!;
   const related = PRODUCTS.filter((x) => x.cat === p.cat && x.slug !== p.slug && (x.brand === p.brand || Math.abs(x.i - p.i) < 12)).slice(0, 12);
   const pack = p.bulk ? "a bulk bag or tub" : p.perCase > 1 ? `a carton of ${p.perCase}${p.size ? ` × ${p.size}` : ""}` : "single units";
+  const gap = GAP_BY_SLUG.get(p.slug);
+  if (gap) return gapProduct(ctx, p, gap, related);
   const desc = [
     `${p.name}${p.size ? ` (${p.size})` : ""} wholesale for Australian retailers, sold as ${pack}${p.brand ? ` from ${p.brand}` : ""}.`,
     `In stock in ${SITE.warehouse} and dispatched to every state and territory — mix it with any other lines to make up your ${MIN_CASES}-carton (5-pallet) order.`,
@@ -256,11 +265,32 @@ export function product(ctx: Ctx, slug: string): Page | null {
 <div class="pdp-media" data-reveal="left">${label(p, "l")}${p.img.slice(1).startsWith("f:") ? `<p class="credit">Photo: <a href="https://world.openfoodfacts.org/product/${esc(p.img.slice(3))}" rel="nofollow">Open Food Facts</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>. Packaging may differ from the photo.</p>` : ""}</div>
 <div class="pdp-info" data-reveal="right"><nav class="crumbs"><a href="/shop">Shop</a> / <a href="/c/${c.slug}">${esc(c.name)}</a>${p.brand && BRAND.has(brandSlugOf(p)) ? ` / <a href="/brand/${brandSlugOf(p)}">${esc(p.brand)}</a>` : ""}</nav>
 <p class="kicker">${esc(p.brand || c.name)}</p><h1 class="h-xl">${esc(p.name)}${p.size ? ` <span class="sz">${esc(p.size)}</span>` : ""}${packTag ? ` <span class="sz">${esc(packTag.trim().slice(1, -1).toLowerCase())}</span>` : ""}</h1>
-${ctx.buyer ? `<p class="price"><span>From</span> <strong>${esc(aud(p.price))}</strong> <span>per ${p.bulk ? "bag/tub" : "carton"} · ex GST</span></p>
+${ctx.buyer ? `<p class="price"><span>From</span> <strong>${esc(aud(p.price!))}</strong> <span>per ${p.bulk ? "bag/tub" : "carton"} · ex GST</span></p>
 <div class="pdp-buy">${stepper(p)}<a class="btn" href="/cart">Quote cart →</a></div>` : `<div class="pdp-lock"><p><b>Trade price hidden.</b> Free signup for Australian businesses with an ABN — prices unlock instantly.</p><a class="btn" href="/signup?next=${encodeURIComponent(path)}" rel="nofollow">Sign up free →</a> <a class="ul" href="/login?next=${encodeURIComponent(path)}" rel="nofollow">Log in</a></div>`}
 <dl class="spec"><div><dt>Category</dt><dd><a href="/c/${c.slug}">${esc(c.name)}</a></dd></div>${p.brand ? `<div><dt>Brand</dt><dd>${esc(p.brand)}</dd></div>` : ""}${p.size ? `<div><dt>Unit size</dt><dd>${esc(p.size)}</dd></div>` : ""}
 <div><dt>Sold as</dt><dd>${esc(unitText(p))}</dd></div><div><dt>Minimum order</dt><dd>5 pallets (${MIN_CASES} mixed cartons)</dd></div><div><dt>Ships from</dt><dd>Australia — no customs or import fees</dd></div></dl>
 <div class="prose">${desc.map((d) => `<p>${esc(d)}</p>`).join("")}${PRODUCT_EXTRA[p.slug] ? renderMd(PRODUCT_EXTRA[p.slug]!.md, (h) => h) : ""}</div></div></section>
+${shelf(ctx, p.brand ? `More from ${p.brand} & ${c.short.toLowerCase()}` : `More ${c.short.toLowerCase()}`, related, [`/c/${c.slug}`, `All ${c.short.toLowerCase()}`])}`,
+  };
+}
+/** Gap line (src/data-gap.ts): sourced to order, price on request — own copy, quote request instead of price/stepper, no stock claim. */
+function gapProduct(ctx: Ctx, p: Product, g: GapProduct, related: Product[]): Page {
+  const c = CAT.get(p.cat)!;
+  const path = `/p/${p.slug}`;
+  const quote = `/contact?product=${encodeURIComponent(p.slug)}`;
+  const coll = Object.entries(BRAND_CONTENT).find(([, bc]) => bc.collection && new RegExp(bc.collection.match, "i").test(p.name));
+  const brandLink = p.brand && BRAND.has(brandSlugOf(p)) ? ` / <a href="/brand/${brandSlugOf(p)}">${esc(p.brand)}</a>` : coll ? ` / <a href="/brand/${coll[0]}">${esc(coll[1].collection!.name)}</a>` : "";
+  return {
+    path, title: g.title, rawTitle: true, description: g.description,
+    jsonLd: [crumbs([["Home", "/"], [c.name, `/c/${c.slug}`], [p.name]])],
+    body: `<section class="wrap pdp">
+<div class="pdp-media" data-reveal="left">${label(p, "l")}</div>
+<div class="pdp-info" data-reveal="right"><nav class="crumbs"><a href="/shop">Shop</a> / <a href="/c/${c.slug}">${esc(c.name)}</a>${brandLink}</nav>
+<p class="kicker">${esc(p.brand || c.name)}</p><h1 class="h-xl">${esc(p.name)}${p.size ? ` <span class="sz">${esc(p.size)}</span>` : ""}</h1>
+<div class="pdp-lock"><p><b>Price on request.</b> Sourced to order for Australian businesses — ask for availability and a quote${ctx.buyer ? "" : ", or sign up free with your ABN to see trade prices on the rest of the range"}.</p><a class="btn" href="${quote}" rel="nofollow">Request a quote →</a>${ctx.buyer ? ` <a class="ul" href="/shop">Back to the order sheet</a>` : ` <a class="ul" href="/signup?next=${encodeURIComponent(path)}" rel="nofollow">Sign up free</a>`}</div>
+<dl class="spec"><div><dt>Category</dt><dd><a href="/c/${c.slug}">${esc(c.name)}</a></dd></div>${p.brand ? `<div><dt>Brand</dt><dd>${esc(p.brand)}</dd></div>` : ""}${p.size ? `<div><dt>Unit size</dt><dd>${esc(p.size)}</dd></div>` : ""}
+<div><dt>Availability</dt><dd>Sourced to order — ask for availability</dd></div><div><dt>Carton size</dt><dd>Confirmed with your quote</dd></div><div><dt>Delivery</dt><dd>Australian businesses only, every state and territory</dd></div></dl>
+<div class="prose">${renderMd(g.body, (h) => h)}</div></div></section>
 ${shelf(ctx, p.brand ? `More from ${p.brand} & ${c.short.toLowerCase()}` : `More ${c.short.toLowerCase()}`, related, [`/c/${c.slug}`, `All ${c.short.toLowerCase()}`])}`,
   };
 }
@@ -305,7 +335,7 @@ ${field("email", "Email", "email", true, 'autocomplete="email"')}${field("passwo
 export function cart(ctx: Ctx): Page {
   const b = ctx.buyer;
   const data: Record<string, [string, number, string]> = {};
-  if (b) for (const p of PRODUCTS) data[p.slug] = [p.name + (p.size ? ` ${p.size}` : ""), p.price, unitText(p)];
+  if (b) for (const p of PRODUCTS) if (p.price != null) data[p.slug] = [p.name + (p.size ? ` ${p.size}` : ""), p.price, unitText(p)];
   const pays = [["payid", "PayID / Osko", `up to ${aud(PAYID_MAX)}`], ["paypal", "PayPal", `up to ${aud(PAYPAL_MAX)}`], ["bank", "Bank transfer", "any amount"]];
   return {
     path: "/cart", title: "Quote cart", description: "Your wholesale quote cart.", noindex: true, hideBar: true, scriptData: b ? { products: data } : undefined,
@@ -378,12 +408,15 @@ export const howToOrder = () => textPage("/how-to-order", "How to order", "Order
   ...steps.flatMap(([a, b], i) => [`## ${i + 1}. ${a}`, b]),
 ], { title: "How to Order Wholesale Snacks — 5 Steps", desc: "How to order imported snacks wholesale in Australia: free ABN signup, fill five mixed pallets, send your quote, confirm freight and pay within 3 days." });
 
+// /contact?product=<slug>: quote request for a price-on-request line — message prefilled, canonical stays /contact.
+const quoteFor = (ctx: Ctx) => { const p = BY_SLUG.get(ctx.url.searchParams.get("product") ?? ""); return p && p.price == null ? p : null; };
 export const contact = (ctx: Ctx): Page => ({
   path: "/contact", title: "Contact", description: `Questions about wholesale imported snacks in Australia? Email ${SITE.email}.`, jsonLd: [org()],
   body: `<section class="pagehead"><div class="wrap"><p class="kicker">Contact</p><h1 data-split>Talk to a real person.</h1><p class="lead">Questions about a line, freight to your postcode or a large order? We reply within one business day.</p></div></section>
 <section class="wrap section two"><form class="order" data-contact><div class="form-grid">
 ${field("name", "Your name")}${field("email", "Email", "email")}${field("business", "Business name", "text", false)}${field("phone", "Phone", "tel", false)}
-<label class="field wide"><span>Message *</span><textarea name="message" required maxlength="3000" rows="6"></textarea></label>
+${quoteFor(ctx) ? `<p class="field wide"><b>Quote request:</b> <a href="/p/${quoteFor(ctx)!.slug}">${esc(quoteFor(ctx)!.name)}${quoteFor(ctx)!.size ? ` ${esc(quoteFor(ctx)!.size)}` : ""}</a> — sourced to order, price on request. Tell us the quantity, your delivery postcode and when you need it.</p>` : ""}
+<label class="field wide"><span>Message *</span><textarea name="message" required maxlength="3000" rows="6">${quoteFor(ctx) ? esc(`Quote request: ${quoteFor(ctx)!.name}${quoteFor(ctx)!.size ? ` ${quoteFor(ctx)!.size}` : ""}\nQuantity (cartons/units): \nDelivery postcode: \nNeeded by: \n`) : ""}</textarea></label>
 <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">${turnstile(ctx)}</div>
 <p class="error" data-error role="alert" hidden></p><button class="btn" type="submit">Send message →</button></form>
 <div class="card pad"><h3>${SITE.name}</h3>${[SITE.company, SITE.abn, SITE.address1, SITE.address2].map(shown).some(Boolean) ? `<p>${[SITE.company, SITE.abn, SITE.address1, SITE.address2].map(shown).filter(Boolean).map(esc).join("<br>")}</p>` : ""}<p><a href="mailto:${SITE.email}">${SITE.email}</a>${SITE.phone ? `<br><a href="tel:${SITE.phone.replace(/\s/g, "")}">${esc(SITE.phone)}</a>` : ""}</p></div></section>`,

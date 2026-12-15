@@ -28,17 +28,23 @@ export function label(p: Product, size: "s" | "m" | "l" = "s") {
 
 const priceLocked = (path: string) => `<a class="lock" href="/signup?next=${encodeURIComponent(path)}" rel="nofollow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z" fill="currentColor"/></svg>Sign up to see price</a>`;
 
-export const stepper = (p: Product) =>
+export const stepper = (p: Product) => p.price == null ? "" :
   `<div class="step" data-slug="${esc(p.slug)}" data-price="${p.price}"><button type="button" data-d="-1" aria-label="One carton less">−</button><input type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Cartons of ${esc(p.name)}"><button type="button" data-d="1" aria-label="One carton more">+</button></div>`;
 
+/** Gap lines without a price: quote request instead of a price (same for visitors and logged-in buyers). */
+export const quoteLink = (p: Product, cls = "lock") => `<a class="${cls}" href="/contact?product=${encodeURIComponent(p.slug)}" rel="nofollow">Price on request — get a quote</a>`;
+
 export function productRow(ctx: Ctx, p: Product) {
+  if (p.price == null) return `<li class="row"><a class="row-img" href="/p/${p.slug}" tabindex="-1">${label(p)}</a>
+<div class="row-main"><a href="/p/${p.slug}">${esc(p.name)}${p.size ? ` <span class="sz">${esc(p.size)}</span>` : ""}</a><span>${p.brand ? `${esc(p.brand)} · ` : ""}${esc(unitText(p))}</span></div>
+<div class="row-lock">${quoteLink(p)}</div></li>`;
   return `<li class="row"><a class="row-img" href="/p/${p.slug}" tabindex="-1">${label(p)}</a>
 <div class="row-main"><a href="/p/${p.slug}">${esc(p.name)}${p.size ? ` <span class="sz">${esc(p.size)}</span>` : ""}</a><span>${p.brand ? `${esc(p.brand)} · ` : ""}${esc(unitText(p))}</span></div>
 ${ctx.buyer ? `<div class="row-price"><b>${esc(aud(p.price))}</b><span>per carton ex GST</span></div>${stepper(p)}` : `<div class="row-lock">${priceLocked(ctx.url.pathname + ctx.url.search)}</div>`}</li>`;
 }
 
 export function productTile(ctx: Ctx, p: Product) {
-  return `<a class="tile" href="/p/${p.slug}">${label(p, "m")}<span class="tile-name">${esc(p.name)}</span><span class="tile-meta">${esc(unitText(p))}</span>${ctx.buyer ? `<span class="tile-price">${esc(aud(p.price))} <small>ex GST</small></span>` : `<span class="tile-lock">Price after free signup</span>`}</a>`;
+  return `<a class="tile" href="/p/${p.slug}">${label(p, "m")}<span class="tile-name">${esc(p.name)}</span><span class="tile-meta">${esc(unitText(p))}</span>${p.price == null ? `<span class="tile-lock">Price on request</span>` : ctx.buyer ? `<span class="tile-price">${esc(aud(p.price))} <small>ex GST</small></span>` : `<span class="tile-lock">Price after free signup</span>`}</a>`;
 }
 
 // Biggest metro and regional centres, linked from every page so their /wholesale/<city> pages get crawled.

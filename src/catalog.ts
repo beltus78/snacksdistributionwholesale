@@ -1,4 +1,5 @@
 import DATA from "./data-products.json";
+import { GAP_PRODUCTS } from "./data-gap";
 
 // ⚠️ Placeholders — replace with the real company details before launch (used on every page and in emails).
 export const SITE = {
@@ -17,7 +18,9 @@ export const SITE = {
 };
 
 export type Product = {
-  slug: string; name: string; cat: CategorySlug; size: string; perCase: number; price: number;
+  slug: string; name: string; cat: CategorySlug; size: string; perCase: number;
+  /** null = price on request (gap lines sourced to order, src/data-gap.ts): no price shown, no cart stepper, quote request only. */
+  price: number | null;
   brand: string; bulk: boolean; energy: boolean; i: number;
   /** Photo: "" none (label card). Otherwise "c" (cut-out) or "p" (square photo) + source: "o" own catalogue, "f:<barcode>" Open Food Facts (CC BY-SA, credited). */
   img: string;
@@ -39,11 +42,15 @@ export const CAT = new Map(CATEGORIES.map((c) => [c.slug, c]));
 
 type Row = [string, string, CategorySlug, string, number, number, string, number, number, string?];
 export const PRODUCTS: Product[] = (DATA as unknown as Row[]).map((r, i) => ({
-  slug: r[0], name: r[1], cat: r[2], size: r[3], perCase: r[4], price: r[5], brand: r[6], bulk: !!r[7], energy: !!r[8], i, img: r[9] ?? "",
+  slug: r[0], name: r[1], cat: r[2], size: r[3], perCase: r[4], price: r[5] as number | null, brand: r[6], bulk: !!r[7], energy: !!r[8], i, img: r[9] ?? "",
 }))
+  .concat(GAP_PRODUCTS.map((g) => ({ slug: g.slug, name: g.name, cat: g.cat, size: g.size, perCase: 0, price: null, brand: g.brand, bulk: !!g.bulk, energy: false, i: 0, img: "" })))
   .sort((a, b) => CATEGORIES.findIndex((c) => c.slug === a.cat) - CATEGORIES.findIndex((c) => c.slug === b.cat) || a.name.localeCompare(b.name))
   .map((p, i) => ({ ...p, i }));
 export const BY_SLUG = new Map(PRODUCTS.map((p) => [p.slug, p]));
+export const GAP_BY_SLUG = new Map(GAP_PRODUCTS.map((g) => [g.slug, g]));
+/** Price on request: sourced-to-order line without a confirmed price. */
+export const onRequest = (p: Product) => p.price == null;
 /**
  * Lines that share a name and unit size with another line (supplier sheet lists some twice, e.g. "…-2").
  * Same carton too → true duplicate: canonical to the first line and left out of the sitemap (slug kept, so carts still work).
@@ -64,13 +71,14 @@ export const PACK_VARIANT = new Set<string>();
 }
 /** Catalogue rows with no real product name (e.g. "Z", "C" from the supplier sheet): page stays up but is noindex and left out of the sitemap. */
 export const isThinProduct = (p: Product) => p.name.trim().length < 3;
-export const countByCat = (slug: string) => PRODUCTS.filter((p) => p.cat === slug).length;
+/** Stocked (priced) lines only — sourced-to-order gap lines are listed but not counted. */
+export const countByCat = (slug: string) => PRODUCTS.filter((p) => p.cat === slug && p.price != null).length;
 
 /** Brands with enough lines for their own page. */
 export const brandSlug = (b: string) => b.toLowerCase().replace(/&/g, " and ").replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const BRANDS = (() => {
   const m = new Map<string, { name: string; slug: string; n: number }>();
-  for (const p of PRODUCTS) if (p.brand) { const s = brandSlug(p.brand); const e = m.get(s); if (e) e.n++; else m.set(s, { name: p.brand, slug: s, n: 1 }); }
+  for (const p of PRODUCTS) if (p.brand && p.price != null) { const s = brandSlug(p.brand); const e = m.get(s); if (e) e.n++; else m.set(s, { name: p.brand, slug: s, n: 1 }); }
   return [...m.values()].filter((b) => b.n >= 6).sort((a, b) => b.n - a.n);
 })();
 export const BRAND = new Map(BRANDS.map((b) => [b.slug, b]));
@@ -147,4 +155,4 @@ export const citySlug = (c: string) => c.toLowerCase().replace(/[^a-z]+/g, "-");
 export const CITIES = STATES.flatMap((s) => s.cities.map((c) => ({ name: c, slug: citySlug(c), state: s })));
 
 export const aud = (n: number) => new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD" }).format(n);
-export const unitText = (p: Product) => (p.bulk ? "bulk bag / tub" : p.perCase > 1 ? `carton of ${p.perCase}` : "per unit");
+export const unitText = (p: Product) => (p.price == null ? "sourced to order" : p.bulk ? "bulk bag / tub" : p.perCase > 1 ? `carton of ${p.perCase}` : "per unit");

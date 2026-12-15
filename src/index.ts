@@ -1,4 +1,4 @@
-import { BRAND_REDIRECTS, BRANDS, BY_SLUG, CATEGORIES, CITIES, MAX_PAY_DAYS, MIN_CASES, PAYID_MAX, PAYPAL_MAX, PAY_NAMES, PAYMENT_METHODS, PRODUCTS, SITE, STATES, STATE_CODES, allowedPayments, isThinProduct, DUPLICATE_OF, aud, type PaymentMethod } from "./catalog";
+import { BRAND_REDIRECTS, BRANDS, BY_SLUG, CATEGORIES, CITIES, MAX_PAY_DAYS, MIN_CASES, PAYID_MAX, PAYPAL_MAX, PAY_NAMES, PAYMENT_METHODS, PRODUCTS, SITE, STATES, STATE_CODES, allowedPayments, isThinProduct, DUPLICATE_OF, GAP_BY_SLUG, brandSlug, aud, type PaymentMethod } from "./catalog";
 import { checkPassword, clearCookie, createSession, currentBuyer, endSession, formatAbn, hashPassword, validAbn, type Buyer } from "./auth";
 import { esc, layout, shown, type Ctx, type Page } from "./html";
 import * as P from "./pages";
@@ -33,7 +33,7 @@ export default {
     }
     const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : "/";
     const oldBrand = path.match(/^\/brand\/([a-z0-9-]+)$/)?.[1];
-    if (oldBrand && BRAND_REDIRECTS[oldBrand]) return Response.redirect(new URL(BRAND_REDIRECTS[oldBrand]!, url).toString(), 301);
+    if (oldBrand && BRAND_REDIRECTS[oldBrand] && !BRAND_CONTENT[oldBrand]?.collection) return Response.redirect(new URL(BRAND_REDIRECTS[oldBrand]!, url).toString(), 301);
 
     if (req.method === "POST") {
       if (path === "/api/signup") return signupApi(req, env);
@@ -96,16 +96,27 @@ const CONTENT_UPDATED = "2026-12-10";
 // Product pages only (/p/…): bump when product page markup or copy changes.
 const PRODUCTS_UPDATED = "2026-12-09";
 const newer = (a: string, b?: string) => (b && b > a ? b : a);
+// Listing pages that show a gap (price-on-request) line: lastmod = the newest date a gap line was added to them.
+const GAP_LISTED = (() => {
+  const m = new Map<string, string>();
+  const put = (k: string, d: string) => { if (!m.has(k) || d > m.get(k)!) m.set(k, d); };
+  for (const p of PRODUCTS) {
+    const g = GAP_BY_SLUG.get(p.slug); if (!g) continue;
+    put("/shop", g.added); put(`/c/${p.cat}`, g.added);
+    if (p.brand) put(`/brand/${brandSlug(p.brand)}`, g.added);
+  }
+  return m;
+})();
 function sitemap() {
   const today = CONTENT_UPDATED;
   const paths = ["/", "/shop", "/brands", "/delivery", "/compliance", "/about", "/how-to-order", "/contact", "/signup",
-    ...CATEGORIES.map((c) => `/c/${c.slug}`), ...BRANDS.map((b) => `/brand/${b.slug}`),
+    ...CATEGORIES.map((c) => `/c/${c.slug}`), ...BRANDS.map((b) => `/brand/${b.slug}`), ...Object.keys(BRAND_CONTENT).filter((k) => BRAND_CONTENT[k]!.collection).map((k) => `/brand/${k}`),
     ...STATES.map((s) => `/wholesale/${s.slug}`), ...CITIES.map((c) => `/wholesale/${c.slug}`)];
   const productMod = PRODUCTS_UPDATED > today ? PRODUCTS_UPDATED : today;
   const products = PRODUCTS.filter((p) => !isThinProduct(p) && !DUPLICATE_OF.has(p.slug)).map((p) => `/p/${p.slug}`);
   // The guides index changes whenever a guide is added or updated.
   const guidesMod = GUIDES.map((g) => g.updated ?? g.published).reduce((a, b) => (b > a ? b : a), today);
-  const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${newer(today, BRAND_CONTENT[p.replace(/^\/brand\//, "")]?.updated)}</lastmod></url>`).join("")}${products.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${newer(productMod, PRODUCT_EXTRA[p.slice(3)]?.updated)}</lastmod></url>`).join("")}<url><loc>${SITE.url}/guides</loc><lastmod>${guidesMod}</lastmod></url>${GUIDES.map((g) => `<url><loc>${SITE.url}/guides/${g.slug}</loc><lastmod>${g.updated ?? g.published}</lastmod></url>`).join("")}</urlset>`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${newer(newer(today, BRAND_CONTENT[p.replace(/^\/brand\//, "")]?.updated), GAP_LISTED.get(p))}</lastmod></url>`).join("")}${products.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${newer(productMod, PRODUCT_EXTRA[p.slice(3)]?.updated ?? GAP_BY_SLUG.get(p.slice(3))?.added)}</lastmod></url>`).join("")}<url><loc>${SITE.url}/guides</loc><lastmod>${guidesMod}</lastmod></url>${GUIDES.map((g) => `<url><loc>${SITE.url}/guides/${g.slug}</loc><lastmod>${g.updated ?? g.published}</lastmod></url>`).join("")}</urlset>`;
   return new Response(xml, { headers: { "content-type": "application/xml", "cache-control": "public, max-age=3600" } });
 }
 
@@ -201,6 +212,7 @@ function orderApi(req: Request, env: Env) {
     const items = raw.map((i) => {
       const p = BY_SLUG.get(String(i.slug)); const qty = Math.floor(Number(i.qty));
       if (!p || !(qty >= 1 && qty <= 999)) throw new UserError("Your cart contains an item we no longer stock — please remove it.");
+      if (p.price == null) throw new UserError(`${p.name} is price on request — please remove it from the cart and ask us for a quote.`);
       return { slug: p.slug, name: p.name + (p.size ? ` ${p.size}` : ""), qty, unit_price: p.price, line_total: +(p.price * qty).toFixed(2) };
     });
     const total_cases = items.reduce((s, l) => s + l.qty, 0);
