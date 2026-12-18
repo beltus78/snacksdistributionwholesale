@@ -100,6 +100,7 @@ Looking for more biscuits? Browse all [imported biscuits and cookies](/c/biscuit
 // Extra paragraph (markdown) for specific product pages, linking related lines and the brand hub.
 const TD_EXTRA = "See every Turkish delight tray, chest and counter pack on our [Turkish delight wholesale page](/brand/turkish-delight), plus [Koska pistachio 500 g](/p/koska-turkish-delight-with-pistachio-500g), [Hazer Baba](/p/hazer-baba-assorted-turkish-delight-125g) and [Sultan's](/p/sultans-rose-and-lemon-turkish-delight-325g) boxes sourced to order.";
 export const PRODUCT_EXTRA: Record<string, { md: string; updated: string }> = {
+  "hersheys-bar-milk-chocolate-42g": { updated: "2026-12-18", md: "Buying milk chocolate in bulk? See the [Hershey's king size 73 g](/p/hersheys-king-size-milk-chocolate-73g) and [giant bar 214 g](/p/hersheys-milk-chocolate-giant-bar-214g), every line on the [Hershey's wholesale page](/brand/hersheys), or our full [bulk milk chocolate wholesale range](/c/chocolate) — American, UK [Cadbury](/brand/cadbury) and [Reese's](/brand/reeses) by the carton." },
   "authentic-turkish-delight-assorted-flavour-chest-250g": { updated: "2026-12-15", md: TD_EXTRA },
   "authentic-turkish-delight-choc-coated-rose-flavour-55g": { updated: "2026-12-15", md: TD_EXTRA },
   "authentic-turkish-delight-mix-flavours-tray-250g": { updated: "2026-12-15", md: TD_EXTRA },

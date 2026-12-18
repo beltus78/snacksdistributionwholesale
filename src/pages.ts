@@ -7,6 +7,7 @@ import { esc, label, productRow, productTile, shown, stepper, type Ctx, type Pag
 import { GUIDE_BY, guidesNewestFirst, renderMd } from "./guides";
 import { LOCATION_CONTENT } from "./locations";
 import { BRAND_CONTENT, PRODUCT_EXTRA } from "./brand-content";
+import { CATEGORY_CONTENT } from "./category-content";
 
 // Lines with a price (stocked). Price-on-request gap lines (src/data-gap.ts) are sourced to order, so they are not counted as "in stock".
 const N = PRODUCTS.filter((p) => p.price != null).length;
@@ -187,10 +188,15 @@ export function category(ctx: Ctx, slug: string): Page | null {
   // Price-on-request gap lines and collection hubs in this category, linked from page 1 (the paginated list puts them last).
   const gaps = PRODUCTS.filter((p) => p.cat === slug && p.price == null);
   const colls = Object.entries(BRAND_CONTENT).filter(([, bc]) => bc.collection && PRODUCTS.some((p) => p.cat === slug && new RegExp(bc.collection!.match, "i").test(p.name)));
-  const after = gaps.length || colls.length ? `<section class="wrap section prose">${colls.length ? `<h2>Collections</h2><p>${colls.map(([k, bc]) => `<a href="/brand/${k}">${esc(bc.collection!.name)} wholesale</a>`).join(" · ")}</p>` : ""}${gaps.length ? `<h2>Sourced to order — price on request</h2><p>Lines we source on request for Australian businesses. Ask for availability and a quote.</p><ul>${gaps.map((p) => `<li><a href="/p/${p.slug}">${esc(p.name)}${p.size ? ` ${esc(p.size)}` : ""}</a></li>`).join("")}</ul>` : ""}</section>` : undefined;
+  const ccx = CATEGORY_CONTENT[slug];
+  const article = ccx ? `<section class="wrap section prose guide loc-article">${renderMd(ccx.body, (p) => p)}<h2>${esc(c.name)} wholesale: common questions</h2><dl class="faq">${ccx.faq.map(([q, a]) => `<div><dt>${esc(q)}</dt><dd>${esc(a)}</dd></div>`).join("")}</dl><p><a class="btn" href="${ctx.buyer ? "/shop" : "/signup"}">${ctx.buyer ? "Open the order sheet" : "Sign up free to see trade prices"} →</a> <a class="ul" href="/shop">Browse the full order sheet</a></p></section>` : "";
+  const extra = gaps.length || colls.length ? `<section class="wrap section prose">${colls.length ? `<h2>Collections</h2><p>${colls.map(([k, bc]) => `<a href="/brand/${k}">${esc(bc.collection!.name)} wholesale</a>`).join(" · ")}</p>` : ""}${gaps.length ? `<h2>Sourced to order — price on request</h2><p>Lines we source on request for Australian businesses. Ask for availability and a quote.</p><ul>${gaps.map((p) => `<li><a href="/p/${p.slug}">${esc(p.name)}${p.size ? ` ${esc(p.size)}` : ""}</a></li>`).join("")}</ul>` : ""}</section>` : "";
+  const after = extra + article || undefined;
+  const pg = ctx.url.searchParams.has("page");
   return listing(ctx, `/c/${slug}`, c.name, PRODUCTS.filter((p) => p.cat === slug), {
-    cat: slug, intro: cc.intro, title: cc.title, desc: `${cc.intro} ${countByCat(slug)} lines for Australian retailers, dispatched from Australia.`.slice(0, 300), after,
-    jsonLd: [crumbs([["Home", "/"], ["Shop", "/shop"], [c.name]])],
+    cat: slug, intro: ccx?.intro ?? cc.intro, after,
+    ...(ccx && !pg ? { title: ccx.title, desc: ccx.description } : { title: cc.title, desc: `${cc.intro} ${countByCat(slug)} lines for Australian retailers, dispatched from Australia.`.slice(0, 300) }),
+    jsonLd: [crumbs([["Home", "/"], ["Shop", "/shop"], [c.name]]), ...(ccx && !pg ? [faq(ccx.faq)] : [])],
   });
 }
 
