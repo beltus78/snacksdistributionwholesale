@@ -140,3 +140,10 @@ Guides already published (don't repeat these topics):
 - Product gaps seen: Cadbury variety/fun-size jumbo packs (club stores list them), Hershey's milk chocolate miniatures bulk bags, Galaxy/Milka sharing blocks 300 g+.
 **Checked:** `npm run check` OK; wrangler dev: /c/chocolate and the Hershey's page 200, one H1, title/description/canonical correct, FAQPage present on the category; all internal links on both pages 200; /c/chocolate?page=2 keeps the old title (no duplicate FAQ/title).
 **Next ideas:** SD 52 Chupa Chups supplier (brand intro + links from lolly-shop/milk-bar content), SD 54 nougat/AriZona tonic product sentences, SD 55 Canberra in /wholesale/act title/H1, CW 50 unique intros for top brand pages.
+
+## 2026-12-21 — Site check (deep)
+- Build: `npm install` + `npm run check` (tsc) OK; D1 migrations applied locally.
+- Local crawl (wrangler dev): all 282 non-/p/ sitemap URLs + 150 random /p/ pages and all 4,104 internal link/image targets they reference — all 200, no 301 hops, one H1, unique titles ≤65, descriptions 110–160, canonicals correct, og tags, JSON-LD parses (no Product markup), alt on every img, no placeholders, no "exotic", GA4 ID on every page. No product prices in HTML/JSON-LD for visitors; the only dollar amounts are the payment-method limits on /delivery (order rules). noindex only on /cart, /login, junk /p/z-style rows and 404s. GA4 `__leadEvents` + `__waTrack` blocks still at the top of public/app.js.
+- Live: home/robots/sitemap 200 in < 0.7 s; 80 random sitemap URLs + home pass the same checks; http://, www. and http://www → one 301 to https apex; HSTS, nosniff, X-Frame-Options, CSP frame-ancestors present; TLS cert valid to 2027-01-17; GA4 G-DVKX4WGFQJ in live HTML; signup/contact/cart/login/shop 200.
+- Fixed: sitemap lastmod for /brands stayed 2026-12-10 although the page gained the Turkish delight collection link on 2026-12-15 — /brands now takes the newest collection hub date (src/index.ts).
+- Still open (needs Beltus): Cloudflare SSL/TLS → Edge Certificates → "Always Use HTTPS" (static files such as /styles.css still answer 200 on http://).

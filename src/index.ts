@@ -106,6 +106,8 @@ const GAP_LISTED = (() => {
     put("/shop", g.added); put(`/c/${p.cat}`, g.added);
     if (p.brand) put(`/brand/${brandSlug(p.brand)}`, g.added);
   }
+  // /brands links every collection hub, so it changes when one is added or updated.
+  for (const bc of Object.values(BRAND_CONTENT)) if (bc.collection) put("/brands", bc.updated);
   return m;
 })();
 function sitemap() {
