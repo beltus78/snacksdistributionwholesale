@@ -96,8 +96,8 @@ function route(ctx: Ctx, path: string): Page | null {
 const CONTENT_UPDATED = "2026-12-10";
 // Product pages only (/p/…): bump when product page markup or copy changes.
 const PRODUCTS_UPDATED = "2026-12-09";
-// Single pages whose own copy changed after CONTENT_UPDATED (home: new title/H1 + wholesale chips block, 2026-12-22).
-const PAGE_UPDATED: Record<string, string> = { "/": "2026-12-22" };
+// Single pages whose own copy changed after CONTENT_UPDATED (home: new title/H1 + wholesale chips block, 2026-12-22; contact: WhatsApp number, 2026-12-22).
+const PAGE_UPDATED: Record<string, string> = { "/": "2026-12-22", "/contact": "2026-12-22" };
 const newer = (a: string, b?: string) => (b && b > a ? b : a);
 // Listing pages that show a gap (price-on-request) line: lastmod = the newest date a gap line was added to them.
 const GAP_LISTED = (() => {

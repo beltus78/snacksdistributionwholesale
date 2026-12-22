@@ -3,7 +3,7 @@ import {
   aud, countByCat, isThinProduct, unitText, DUPLICATE_OF, PACK_VARIANT, GAP_BY_SLUG, type Product,
 } from "./catalog";
 import type { GapProduct } from "./data-gap";
-import { esc, label, productRow, productTile, shown, stepper, type Ctx, type Page } from "./html";
+import { esc, label, productRow, productTile, shown, stepper, whatsappLink, type Ctx, type Page } from "./html";
 import { GUIDE_BY, guidesNewestFirst, renderMd } from "./guides";
 import { LOCATION_CONTENT } from "./locations";
 import { BRAND_CONTENT, PRODUCT_EXTRA } from "./brand-content";
@@ -433,7 +433,7 @@ ${quoteFor(ctx) ? `<p class="field wide"><b>Quote request:</b> <a href="/p/${quo
 <label class="field wide"><span>Message *</span><textarea name="message" required maxlength="3000" rows="6">${quoteFor(ctx) ? esc(`Quote request: ${quoteFor(ctx)!.name}${quoteFor(ctx)!.size ? ` ${quoteFor(ctx)!.size}` : ""}\nQuantity (cartons/units): \nDelivery postcode: \nNeeded by: \n`) : ""}</textarea></label>
 <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">${turnstile(ctx)}</div>
 <p class="error" data-error role="alert" hidden></p><button class="btn" type="submit">Send message →</button></form>
-<div class="card pad"><h3>${SITE.name}</h3>${[SITE.company, SITE.abn, SITE.address1, SITE.address2].map(shown).some(Boolean) ? `<p>${[SITE.company, SITE.abn, SITE.address1, SITE.address2].map(shown).filter(Boolean).map(esc).join("<br>")}</p>` : ""}<p><a href="mailto:${SITE.email}">${SITE.email}</a>${SITE.phone ? `<br><a href="tel:${SITE.phone.replace(/\s/g, "")}">${esc(SITE.phone)}</a>` : ""}</p></div></section>`,
+<div class="card pad"><h3>${SITE.name}</h3>${[SITE.company, SITE.abn, SITE.address1, SITE.address2].map(shown).some(Boolean) ? `<p>${[SITE.company, SITE.abn, SITE.address1, SITE.address2].map(shown).filter(Boolean).map(esc).join("<br>")}</p>` : ""}<p><a href="mailto:${SITE.email}">${SITE.email}</a>${SITE.phone ? `<br><a href="tel:${SITE.phone.replace(/\s/g, "")}">${esc(SITE.phone)}</a>` : ""}${SITE.whatsapp ? `<br>${whatsappLink()}` : ""}</p></div></section>`,
 });
 
 export const terms = () => textPage("/terms", "Terms of trade", "Legal", [

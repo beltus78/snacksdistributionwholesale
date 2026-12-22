@@ -15,7 +15,7 @@ Worker → Settings → Domains & Routes → Add → Custom domain → `snacksdi
 Resend → Domains → add the domain, add its DNS records in Cloudflare. Mailbox `sales@snacksdistributionwholesale.com`: Cloudflare Email Routing → forward to Gmail.
 
 ## Before launch — replace placeholders
-`src/catalog.ts` → `SITE`: company name, ABN, warehouse address, phone (phone links appear once filled), `warehouse` wording once the location is final. Terms: governing state in `src/pages.ts` → `terms`.
+`src/catalog.ts` → `SITE`: company name, ABN, warehouse address, phone (phone links appear once filled; `whatsapp` is a separate, confirmed WhatsApp-only number), `warehouse` wording once the location is final. Terms: governing state in `src/pages.ts` → `terms`.
 
 ## How it works
 - Prices hidden until a free trade signup with a valid ABN (checksum-validated); prices unlock instantly. Accounts: D1 `buyers` (PBKDF2 passwords), `sessions` (90-day cookie `sdw_s`).

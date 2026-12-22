@@ -13,7 +13,8 @@ export const SITE = {
   address2: "Wollongong NSW 2500, Australia",
   street: "Auburn Street", locality: "Wollongong", region: "NSW", postcode: "2500",
   email: "sales@snacksdistributionwholesale.com",
-  phone: "", // e.g. "+61 2 1234 5678" — phone/WhatsApp links appear once filled in
+  phone: "", // e.g. "+61 2 1234 5678" — phone links appear once filled in
+  whatsapp: "+64 20 4090 6454", // WhatsApp only (Beltus, 22 Dec 2026), not a call number; "" hides the links
   warehouse: "our Australian warehouse", // e.g. "our Western Sydney warehouse" once the location is final
 };
 

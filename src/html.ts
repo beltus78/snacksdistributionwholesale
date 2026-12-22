@@ -12,6 +12,7 @@ export type Page = {
   ogType?: string; /** Use title as-is (no " | site name" suffix). */ rawTitle?: boolean; /** Canonical path when it differs from path (duplicate pages). */ canonical?: string;
 };
 
+export const whatsappLink = () => `<a href="https://wa.me/${SITE.whatsapp.replace(/\D/g, "")}" target="_blank" rel="noopener">WhatsApp: ${esc(SITE.whatsapp)}</a>`;
 /** Hides "[placeholder]" company details on public pages until the real ones are filled in. */
 export const shown = (s: string) => (s.includes("[") ? "" : s);
 
@@ -84,7 +85,7 @@ ${pg.hideBar || !b ? "" : `<div class="bar" data-bar hidden><div class="wrap bar
 <footer class="ft"><svg class="ft-ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V70L90 48 160 66 270 26 360 56 500 10 580 36 700 2 810 46 900 26 1030 56 1150 16 1260 44 1340 32 1440 50V120Z" fill="#1D1A16"/></svg><div class="wrap">
 <p class="ft-big" data-split>From the docks to your shelves — imported snacks for Australian stores.</p>
 <div class="ft-grid">
-<div>${LOGO}<p class="small">${[SITE.company, SITE.abn, SITE.address1, SITE.address2].map(shown).filter(Boolean).map((x) => `${esc(x)}<br>`).join("")}<a href="mailto:${SITE.email}">${SITE.email}</a>${SITE.phone ? `<br><a href="tel:${SITE.phone.replace(/\s/g, "")}">${esc(SITE.phone)}</a>` : ""}</p></div>
+<div>${LOGO}<p class="small">${[SITE.company, SITE.abn, SITE.address1, SITE.address2].map(shown).filter(Boolean).map((x) => `${esc(x)}<br>`).join("")}<a href="mailto:${SITE.email}">${SITE.email}</a>${SITE.phone ? `<br><a href="tel:${SITE.phone.replace(/\s/g, "")}">${esc(SITE.phone)}</a>` : ""}${SITE.whatsapp ? `<br>${whatsappLink()}` : ""}</p></div>
 <div><h4>Shop</h4>${CATEGORIES.map((c) => `<a href="/c/${c.slug}">${esc(c.name)}</a>`).join("")}</div>
 <div><h4>We deliver to</h4>${STATES.map((s) => `<a href="/wholesale/${s.slug}">${esc(s.name)}</a>`).join("")}</div>
 <div><h4>Company</h4><a href="/about">About</a><a href="/delivery">Delivery &amp; freight</a><a href="/compliance">Food compliance</a><a href="/how-to-order">How to order</a><a href="/guides">Buyer guides</a><a href="/contact">Contact</a><a href="/terms">Terms of trade</a><a href="/privacy">Privacy</a></div>

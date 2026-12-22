@@ -157,3 +157,6 @@ Guides already published (don't repeat these topics):
 - Competitors (Google for "wholesale chips australia supplier"): office-supply and warehouse-club business-delivery listings (local brands, multipacks), one local distributor's small snacks category, Faire brand pages — all plain listings, none cover imported chips or how to buy/stock them. Product gaps: no large share/party-size multipacks or variety boxes of imported chips; Ruffles has only 5 lines (no brand page).
 **Checked:** `npm run check` OK; wrangler dev: guide and home 200, one H1 each, title/description/canonical correct; all 71 links on the guide and 184 on the home page 200; guide on /guides and in sitemap.xml (lastmod 2026-12-22); GA4 tag present.
 **Next ideas:** SD 169 granola/muesli bars FAQ (check catalogue first), SD 170 / CW 102 NT page strengthening (monthly slot), SD 54 nougat/AriZona tonic product sentences, SD 52 Chupa Chups brand intro, link the new chips guide from /c/chips once it gets CATEGORY_CONTENT.
+
+## 2026-12-22 — WhatsApp number added (requested by Beltus)
+- `SITE.whatsapp` in src/catalog.ts: +64 20 4090 6454 (wa.me/642040906454), shown in the footer on every page and on /contact. WhatsApp only: `SITE.phone` stays empty and no telephone in JSON-LD. Clicks are counted by the existing GA4 whatsapp_click event.
