@@ -96,6 +96,8 @@ function route(ctx: Ctx, path: string): Page | null {
 const CONTENT_UPDATED = "2026-12-10";
 // Product pages only (/p/…): bump when product page markup or copy changes.
 const PRODUCTS_UPDATED = "2026-12-09";
+// Single pages whose own copy changed after CONTENT_UPDATED (home: new title/H1 + wholesale chips block, 2026-12-22).
+const PAGE_UPDATED: Record<string, string> = { "/": "2026-12-22" };
 const newer = (a: string, b?: string) => (b && b > a ? b : a);
 // Listing pages that show a gap (price-on-request) line: lastmod = the newest date a gap line was added to them.
 const GAP_LISTED = (() => {
@@ -119,7 +121,7 @@ function sitemap() {
   const products = PRODUCTS.filter((p) => !isThinProduct(p) && !DUPLICATE_OF.has(p.slug)).map((p) => `/p/${p.slug}`);
   // The guides index changes whenever a guide is added or updated.
   const guidesMod = GUIDES.map((g) => g.updated ?? g.published).reduce((a, b) => (b > a ? b : a), today);
-  const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${newer(newer(newer(today, BRAND_CONTENT[p.replace(/^\/brand\//, "")]?.updated), GAP_LISTED.get(p)), CATEGORY_CONTENT[p.replace(/^\/c\//, "")]?.updated)}</lastmod></url>`).join("")}${products.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${newer(productMod, PRODUCT_EXTRA[p.slice(3)]?.updated ?? GAP_BY_SLUG.get(p.slice(3))?.added)}</lastmod></url>`).join("")}<url><loc>${SITE.url}/guides</loc><lastmod>${guidesMod}</lastmod></url>${GUIDES.map((g) => `<url><loc>${SITE.url}/guides/${g.slug}</loc><lastmod>${g.updated ?? g.published}</lastmod></url>`).join("")}</urlset>`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${newer(newer(newer(newer(today, PAGE_UPDATED[p]), BRAND_CONTENT[p.replace(/^\/brand\//, "")]?.updated), GAP_LISTED.get(p)), CATEGORY_CONTENT[p.replace(/^\/c\//, "")]?.updated)}</lastmod></url>`).join("")}${products.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${newer(productMod, PRODUCT_EXTRA[p.slice(3)]?.updated ?? GAP_BY_SLUG.get(p.slice(3))?.added)}</lastmod></url>`).join("")}<url><loc>${SITE.url}/guides</loc><lastmod>${guidesMod}</lastmod></url>${GUIDES.map((g) => `<url><loc>${SITE.url}/guides/${g.slug}</loc><lastmod>${g.updated ?? g.published}</lastmod></url>`).join("")}</urlset>`;
   return new Response(xml, { headers: { "content-type": "application/xml", "cache-control": "public, max-age=3600" } });
 }
 

@@ -35,7 +35,7 @@ const byBrand = (cat: string, brands: string[]) =>
   }).filter((p): p is Product => !!p);
 
 const STORY = [
-  { kicker: "Imported snacks · Australian stock", title: "The world's snacks, stocked in Australia.", text: `${fmtN(N)} lines of American, Asian and European snacks and drinks, dispatched from ${SITE.warehouse} to shops in every state and territory.`, pick: () => byBrand("lollies", ["Warheads", "Nerds", "Jolly Rancher", "Airheads"]), cta: true },
+  { kicker: "Imported snacks · Australian stock", title: "Wholesale snacks & confectionery supplier, Australia-wide.", text: `${fmtN(N)} lines of American, Asian and European snacks and drinks, dispatched from ${SITE.warehouse} to shops in every state and territory.`, pick: () => byBrand("lollies", ["Warheads", "Nerds", "Jolly Rancher", "Airheads"]), cta: true },
   { kicker: `01 — ${countByCat("lollies")} lines`, title: "Lollies that sell out at the counter.", text: "Sours, taffy, freeze-dried, 3D gummies and theatre boxes — the lines your customers film for TikTok.", pick: () => byBrand("lollies", ["Trolli", "Taffy Town", "Skittles", "Starburst"]) },
   { kicker: `02 — ${countByCat("drinks")} lines`, title: "Fridge-fillers from the States and beyond.", text: "Arizona, Faygo, Jarritos, A&W, Fanta from Japan and energy drinks — sold by the carton, priced per carton.", pick: () => byBrand("drinks", ["Arizona", "Faygo", "Jarritos", "Dr Pepper"]) },
   { kicker: `03 — ${countByCat("chips") + countByCat("chocolate")} lines`, title: "Hot chips. King-size bars.", text: "Takis, Cheetos, Pringles flavours you can't get here, plus Reese's, Hershey's and Dubai chocolate.", pick: () => [...byBrand("chips", ["Takis", "Cheetos"]), ...byBrand("chocolate", ["Reese's", "Hershey's"])] },
@@ -91,6 +91,13 @@ function process() {
 <ol class="process" data-stagger>${steps.map(([a, b], i) => `<li><span class="num">${i + 1}</span><h3>${esc(a)}</h3><p>${esc(b)}</p></li>`).join("")}</ol></section>`;
 }
 
+function chipsBlock() {
+  const brands = ["takis", "pringles", "cheetos", "herrs", "lays", "ruffles", "pik-nik", "jack-links", "kernel-popcorn"].map((s) => BRAND.get(s)).filter(Boolean) as { name: string; slug: string }[];
+  return `<section class="wrap sec"><p class="kicker">Wholesale chips</p><h2 class="h-xl" data-split>Wholesale chips &amp; savoury snacks by the carton.</h2>
+<p class="lead" data-reveal>Hot rolled corn chips, US and European crisps, tubes, curls, jerky and popcorn seasonings for servos, milk bars, lolly shops and vending — mixed into the same five-pallet order as your lollies and drinks.</p>
+<p class="city-links"><a href="/c/chips">All wholesale chips &amp; savoury snacks</a> · ${brands.map((b) => `<a href="/brand/${b.slug}">${esc(b.name)} wholesale</a>`).join(" · ")} · <a href="/guides/wholesale-chips-australia-buying-guide">Guide: buying chips wholesale</a></p></section>`;
+}
+
 function stateStrip() {
   return `<section class="wrap sec states-sec"><p class="kicker">Every state &amp; territory</p><h2 class="h-xl" data-split>Wherever your shop is, the truck gets there.</h2>
 <ul class="states" data-stagger>${STATES.map((s) => `<li><a href="/wholesale/${s.slug}"><b>${s.code}</b><span>${esc(s.name)}</span><small>${esc(s.cities.slice(0, 3).join(" · "))}</small></a></li>`).join("")}</ul>
@@ -113,13 +120,14 @@ export function home(ctx: Ctx): Page {
     ["Freight quoted to your door", "One confirmed price for metro, regional, Tasmania, WA and the NT before you pay a cent."],
   ];
   return {
-    path: "/", title: "Imported Snacks & Drinks Wholesale Australia — Lollies, Chips, Soda",
-    description: `Wholesale imported snacks for Australian shops: ${fmtN(N)} American, Asian and European lollies, chips, chocolate and drinks by the carton. Dispatched from Australia to every state. Free trade signup with ABN.`,
+    path: "/", title: "Wholesale Snacks & Confectionery Supplier Australia — Imported",
+    description: "Wholesale snacks & confectionery supplier for Australian shops: imported lollies, chips, chocolate and drinks by the carton to every state. Free ABN signup.",
     jsonLd: [org(), { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url, potentialAction: { "@type": "SearchAction", target: `${SITE.url}/shop?q={q}`, "query-input": "required name=q" } }],
     body: `${story(ctx)}
 <section class="wrap facts-row" data-stagger><div><b data-count="${N}">${fmtN(N)}</b><span>lines in stock</span></div><div><b data-count="${CATEGORIES.length}">${CATEGORIES.length}</b><span>categories</span></div><div><b data-count="5">5</b><span>pallets minimum, mixed</span></div><div><b data-count="8">8</b><span>states &amp; territories</span></div></section>
 <section class="wrap sec two-col"><div><p class="kicker">The range</p><h2 class="h-xl" data-split>Nine aisles of imported snacks.</h2><p class="lead" data-reveal>Every line sold by the carton, every price in Aussie dollars ex GST.</p></div>${catIndex()}</section>
 ${shelf(ctx, "Counter favourites", featured, ["/shop", "Full order sheet"])}
+${chipsBlock()}
 ${process()}
 <section class="dark"><div class="wrap sec"><p class="kicker">Why stores order from us</p><h2 class="h-xl" data-split>Imported range. Local stock. Straight answers.</h2><div class="why" data-stagger>${why.map(([a, b], i) => `<div><span class="num">0${i + 1}</span><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join("")}</div></div></section>
 ${stateStrip()}
