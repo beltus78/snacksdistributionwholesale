@@ -160,3 +160,10 @@ Guides already published (don't repeat these topics):
 
 ## 2026-12-22 — WhatsApp number added (requested by Beltus)
 - `SITE.whatsapp` in src/catalog.ts: +64 20 4090 6454 (wa.me/642040906454), shown in the footer on every page and on /contact. WhatsApp only: `SITE.phone` stays empty and no telephone in JSON-LD. Clicks are counted by the existing GA4 whatsapp_click event.
+
+## 2026-12-24 — Site check (deep)
+- Build: `npm install` + `npm run check` (tsc) OK; D1 migrations applied locally.
+- Local crawl (wrangler dev): all 283 non-/p/ sitemap URLs + 150 random /p/ pages and the 4,182 internal link/image/script targets they reference — all 200, one H1, unique titles ≤65, descriptions 110–160, canonicals correct, og tags, JSON-LD parses (no Product markup), alt on every img (collage images are alt="" inside aria-hidden on purpose), no placeholders/"exotic"/prices, GA4 ID on every page. noindex only on /cart, /login and 404s. `__waTrack` + `__leadEvents` blocks still at the top of public/app.js.
+- Live: home/robots/sitemap/signup/contact/shop/cart/login 200 in < 0.35 s; home + 80 random sitemap URLs pass the same checks, 150 linked targets 200; http/www → one 301 to https apex; HSTS, nosniff, X-Frame-Options, CSP frame-ancestors present; TLS cert valid to 2027-01-22; GA4 G-DVKX4WGFQJ in live HTML.
+- Fixed (Fix Queue SC-047): static files (/styles.css, /app.js, /favicon.svg, product images) still answered 200 over plain http:// because Cloudflare "Always Use HTTPS" is off and assets were served before the Worker. `wrangler.jsonc` → `assets.run_worker_first: true`, so every request reaches the Worker's existing one-301-to-https-apex check first; asset paths are then served by `env.ASSETS.fetch` as before (`_headers` security headers still applied, unknown files still 404). Trade-off: asset requests now count as Worker invocations.
+- Checked locally after the change: all assets 200 with the same content-type and headers, crawl above re-run clean, http/www asset requests with the live Host → 301.
