@@ -11,7 +11,7 @@ export interface Env {
   DB: D1Database;
   SALES_EMAIL: string;
   EMAIL_FROM: string;
-  RESEND_API_KEY?: string;
+  EMAIL: SendEmail;
   TURNSTILE_SITE_KEY?: string;
   TURNSTILE_SECRET?: string;
   CF_BEACON_TOKEN?: string;
@@ -265,13 +265,17 @@ const mail = (title: string, body: string) => `<!doctype html><html lang="en-AU"
 <p style="font-size:12px;color:#6b6358">${[SITE.company, SITE.abn, `${SITE.address1}, ${SITE.address2}`].map(shown).filter(Boolean).map(esc).join(" · ")} · ${SITE.email}</p></div></body></html>`;
 
 async function sendEmail(env: Env, to: string, subject: string, htmlBody: string, replyTo?: string) {
-  if (!env.RESEND_API_KEY) { console.warn(`Email not sent (no RESEND_API_KEY): ${subject}`); return false; }
   try {
-    const r = await fetch("https://api.resend.com/emails", {
-      method: "POST", headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
-      body: JSON.stringify({ from: env.EMAIL_FROM, to: [to], subject, html: htmlBody, ...(replyTo ? { reply_to: replyTo } : {}) }),
+    // EMAIL_FROM is "Name <address>"; the binding takes the two parts separately.
+    const [, name, email] = env.EMAIL_FROM.match(/^(.*?)\s*<(.+)>$/) ?? [];
+    await env.EMAIL.send({
+      from: name && email ? { name, email } : env.EMAIL_FROM,
+      to, subject: subject.replace(/[\r\n]+/g, " "), html: htmlBody, ...(replyTo ? { replyTo } : {}),
     });
-    if (!r.ok) console.error(`Resend ${r.status}: ${await r.text()}`);
-    return r.ok;
-  } catch (e) { console.error(e); return false; }
+    return true;
+  } catch (e) {
+    // Never fail the form over an email: the inquiry is already saved in D1.
+    console.error(`Email not sent (${(e as { code?: string }).code ?? "no code"}): ${subject}`, e);
+    return false;
+  }
 }

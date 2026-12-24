@@ -11,5 +11,7 @@
     "SALES_EMAIL": "sales@snacksdistributionwholesale.com",
     "EMAIL_FROM": "Snacks Distribution Wholesale <orders@snacksdistributionwholesale.com>"
   },
+  // Cloudflare Email Service. Free plan: only delivers to verified destination addresses (sales@).
+  "send_email": [{ "name": "EMAIL" }],
   "observability": { "enabled": true }
 }

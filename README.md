@@ -1,18 +1,18 @@
 # Snacks Distribution Wholesale — snacksdistributionwholesale.com
 
 Australia-only wholesale site for imported snacks & drinks (lollies, chips, chocolate, drinks…), 3,876 launch lines.
-Runs on Cloudflare: one Worker (server-rendered pages, en-AU) + D1 database (trade accounts, sessions, orders, contact messages) + Resend (emails).
+Runs on Cloudflare: one Worker (server-rendered pages, en-AU) + D1 database (trade accounts, sessions, orders, contact messages) + Cloudflare Email Service (emails).
 Scroll-story hero + reveal animations: `public/motion.js` (shared with tropicalsnackswholesale.eu), scene in `story()` in `src/pages.ts`.
 
 ## Automatic deploys (Cloudflare Workers Builds)
 Connect the Worker to `beltus78/snacksdistributionwholesale` in the Cloudflare dashboard (Workers & Pages → Create → Import a repository).
 Deploy command: `npx wrangler d1 migrations apply snacksdistributionwholesale --remote && npx wrangler deploy`
 D1 database `snacksdistributionwholesale` already exists (`5ee133a8-…`, Oceania region).
-Secrets (Worker → Settings → Variables and Secrets): `RESEND_API_KEY` (required for emails). Optional: `TURNSTILE_SITE_KEY` + `TURNSTILE_SECRET` (spam check on signup/contact/order), `CF_BEACON_TOKEN` (Cloudflare Web Analytics), `GOOGLE_SITE_VERIFICATION` (Search Console meta tag).
+Secrets (Worker → Settings → Variables and Secrets): all optional: `TURNSTILE_SITE_KEY` + `TURNSTILE_SECRET` (spam check on signup/contact/order), `CF_BEACON_TOKEN` (Cloudflare Web Analytics), `GOOGLE_SITE_VERIFICATION` (Search Console meta tag).
 
 ## Domain (already on Cloudflare)
 Worker → Settings → Domains & Routes → Add → Custom domain → `snacksdistributionwholesale.com`, then `www.snacksdistributionwholesale.com` (www redirects to the apex).
-Resend → Domains → add the domain, add its DNS records in Cloudflare. Mailbox `sales@snacksdistributionwholesale.com`: Cloudflare Email Routing → forward to Gmail.
+Emails: Cloudflare Email Service (`send_email` binding `EMAIL`), no API key. Needs, in the Cloudflare dashboard: the domain onboarded under Compute → Email Service → **Email Sending**, and `sales@snacksdistributionwholesale.com` verified under Email Routing → Destination addresses. Workers Free only delivers to verified destination addresses; emails to buyers (order confirmations) need Workers Paid. Do NOT onboard the domain to Email Routing: the sales@ mailbox is at Zoho and its MX records must stay.
 
 ## Before launch — replace placeholders
 `src/catalog.ts` → `SITE`: company name, ABN, warehouse address, phone (phone links appear once filled), `warehouse` wording once the location is final. Terms: governing state in `src/pages.ts` → `terms`.
