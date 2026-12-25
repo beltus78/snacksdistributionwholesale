@@ -358,52 +358,88 @@ The ACT has its own container deposit scheme. Eligible drink containers sold in 
   },
 
   "northern-territory": {
-    title: "Wholesale Snacks & Lollies Darwin & NT | Imported Snacks",
-    description: "Imported lollies, chips, chocolate and drinks wholesale for the Northern Territory: Darwin, Palmerston, Katherine, Alice Springs and remote stores. Pallet freight.",
-    h1: "Wholesale imported snacks and lollies for the Northern Territory",
-    intro: "We deliver imported lollies, chips, chocolate and drinks to Darwin, Palmerston, Katherine, Alice Springs and towns across the Territory, with mixed pallets built for long-distance freight and Top End heat.",
-    updated: "2026-12-10",
-    body: `## Supplying stores in the Territory
+    title: "Wholesale Snack & Confectionery Supplier — Northern Territory",
+    description: "Wholesale snack and confectionery supplier for NT stores in Darwin, Palmerston, Katherine and Alice Springs, plus roadhouses and remote stores. Free ABN signup.",
+    h1: "Wholesale snack and confectionery supplier for the Northern Territory",
+    intro: "Northern Territory businesses order imported lollies, chocolate, chips, drinks and pantry lines from us by the carton: stores in Darwin, Palmerston, Katherine, Tennant Creek and Alice Springs, Stuart Highway roadhouses and remote community stores. Every order is a mixed pallet load built for long-distance freight and Territory heat.",
+    updated: "2026-12-25",
+    body: `## A wholesale supplier for Territory stores
 
-The Northern Territory has a small population spread across huge distances. Stores in Darwin, Katherine, Tennant Creek and Alice Springs, roadhouses on the Stuart Highway and community stores in remote areas all rely on long freight runs. A single mixed order of at least 5 pallets (250 cartons) lets you bring in your whole imported range in one booking rather than paying for many small consignments.
+Finding wholesale suppliers in the Northern Territory is harder than in the southern capitals. There are fewer local distributors, most branded stock comes up from Adelaide or across from Queensland, and a small store often pays heavily for freight when it orders a few cartons at a time from several different wholesalers.
 
-Freight to the NT usually travels up the Stuart Highway or on the Adelaide–Darwin rail line. We quote freight to your postcode with your order confirmation, so you see the landed cost before you pay.
+We are an Australian wholesaler of imported snacks and confectionery, selling to registered businesses only. You mix lollies, chocolate, chips, drinks, gum and pantry lines from one order sheet, and the whole order travels to the Territory as one pallet consignment. The minimum is 5 pallets (250 mixed cartons), which suits a store or group that wants to bring in its imported range a few times a year rather than every week.
 
-## Where we deliver
+Prices are shown once you [sign up free with your ABN](/signup), and freight to your NT postcode is quoted with your order confirmation, so you know the landed cost before you pay.
 
-- **Darwin and Palmerston** — the CBD, the northern suburbs, Casuarina, Palmerston and the rural area. See [Darwin wholesale](/wholesale/darwin).
-- **Katherine** and the Big Rivers region.
-- **Tennant Creek** and the Barkly.
-- **Alice Springs** and Central Australia. See [Alice Springs](/wholesale/alice-springs).
-- **Remote communities and roadhouses** — quoted case by case, depending on road access.
+## Where we deliver in the NT
 
-## Heat, the wet season and stock choice
+### Darwin and Palmerston
 
-The Top End is hot all year, and the build-up and wet season (roughly November to April) bring heavy rain that can cut roads. Central Australia has very hot summers and cold desert nights.
+The Top End's main market: convenience stores and servos, the dry-season night markets, discount and variety stores, campus and hospital shops, and the rural area out to Humpty Doo and Howard Springs. Darwin buyers can read the [Darwin wholesale page](/wholesale/darwin), and Palmerston retailers the [Palmerston page](/wholesale/palmerston).
 
-- **Chocolate** — the hardest category in the NT. Order it for the dry season, store it cool and keep quantities sensible.
-- **Heat-tolerant lollies** — hard candy, sours, gummies, taffy and freeze-dried lines from [lollies](/c/lollies) handle warm conditions far better.
-- **Drinks** — the fridge is essential year-round. See [drinks](/c/drinks).
-- **Savoury snacks** — chips, jerky and noodles from [chips](/c/chips) are popular with workers, travellers and tourists.
-- **Plan for the wet** — stores whose roads may close should stock up before the wet season and keep a buffer.
+### Katherine and the Big Rivers
 
-## The NT calendar
+Katherine is where the Stuart and Victoria highways meet, so its roadhouses, supermarkets and service stations sell to travellers heading for Kununurra, Kakadu and the gorge. See [Katherine wholesale](/wholesale/katherine).
 
-- **The dry season (May to October)** — peak tourist season for Darwin, Kakadu, Katherine and the Red Centre, with grey nomads and international visitors on the road.
-- **The Royal Darwin Show (July)** and other regional shows.
-- **Alice Springs events** such as the Finke Desert Race (June) and the Henley-on-Todd Regatta (August).
+### Tennant Creek and the Barkly
 
-## NT container deposit scheme
+Tennant Creek is the main town between Katherine and Alice Springs, with stores and roadhouses serving the highway, cattle stations and mine sites. See [Tennant Creek](/wholesale/tennant-creek).
 
-The Northern Territory has run a container deposit scheme since 2012. Eligible drink containers sold in the NT need the correct refund marking, so check each drinks line before ordering. Our [compliance page](/compliance) covers food labelling basics.
+### Alice Springs and Central Australia
 
-## How to order
+Alice Springs supplies much of the Red Centre, including tourist trade to Uluru and the West MacDonnell Ranges. See [Alice Springs wholesale](/wholesale/alice-springs).
 
-[Sign up free](/signup) with your ABN, mix at least 5 pallets and send your order as a quote. Read [delivery and freight](/delivery) for how remote freight is booked.`,
+### Roadhouses and remote community stores
+
+Many Territory businesses are a long way from any town. We supply roadhouses, station stores and remote community stores wherever freight can reach, quoted case by case. Tell us how deliveries normally reach you (road freight to the store, a depot pick-up in Darwin or Alice Springs, or a barge or charter connection your store already uses) and we quote to that point.
+
+## How remote ordering works
+
+Remote stores usually order less often and in bigger loads, so the order itself needs more planning than a city top-up.
+
+1. **Sign up and browse** — create a trade account with your ABN and use the [order sheet](/shop) to see every line with its carton size.
+2. **Build a mixed order** — combine categories to reach 5 pallets. Light lines like chips fill space quickly; drinks add weight fast, so balance the two.
+3. **Tell us about access** — note in your order whether the site has a forklift, a dock or tailgate-only unloading, and any depot or barge you use. It changes how the freight is booked.
+4. **Confirm and pay** — we confirm stock, GST and freight, then you choose PayID, PayPal or bank transfer within the payment limits shown on [how to order](/how-to-order).
+5. **Receive and rotate** — check cartons against the invoice on arrival and put older best-before dates at the front.
+
+Full freight details are on the [delivery page](/delivery).
+
+## The range that works in the Territory
+
+Heat and distance shape every NT order. Stock that sits in a hot truck or a non-air-conditioned storeroom has to cope, and lines need to keep selling for months, not weeks.
+
+- **Lollies and bulk confectionery** — hard candy, sours, gummies, taffy and freeze-dried lollies handle warm conditions far better than chocolate. Counter boxes and bulk bags from [Warheads](/brand/warheads), [Chupa Chups](/brand/chupa-chups) and [Jolly Rancher](/brand/jolly-rancher) suit roadhouse and community store counters. Browse all [lollies and confectionery](/c/lollies).
+- **Cold drinks** — the biggest seller in most NT stores, all year. Iced teas such as [Arizona](/brand/arizona), sodas and energy drinks by the carton from [drinks](/c/drinks).
+- **Chips and savoury snacks** — hot rolled corn chips such as [Takis](/brand/takis), crisps, jerky and noodles from [chips](/c/chips) sell to workers, travellers and families. Our [chips buying guide](/guides/wholesale-chips-australia-buying-guide) covers formats and storage.
+- **Gum and mints** — compact, long-life counter lines that need no fridge space. See [gum and mints](/c/gum-mints).
+- **Breakfast and pantry** — American cereals, Pop-Tarts and spreads from [pantry](/c/pantry) give a remote store something different on the shelf.
+- **Chocolate** — order for the dry season, keep it in air-conditioned storage and keep quantities modest. See [chocolate](/c/chocolate).
+
+## Heat, the wet season and timing
+
+The Top End's build-up and wet season (roughly October to April) bring humidity, storms and the risk of road closures and cyclones. Central Australia has very hot summers and cold winter nights. Practical rules for NT buyers:
+
+- **Order before the wet** — stores whose roads can be cut should land a larger order before the rains and hold a buffer.
+- **Chocolate in the dry** — bring chocolate in between May and September and move it quickly.
+- **Store cool and off the floor** — keep cartons out of direct sun and away from walls that heat up during the day.
+- **Plan for the tourist season** — the dry season brings grey nomads, backpackers and international visitors to Darwin, Kakadu, Katherine and the Red Centre, so roadhouses and town stores need more stock from May.
+
+For a summer drinks plan, read our [imported drinks fridge guide](/guides/imported-drinks-wholesale-australia-summer-fridge-guide).
+
+## NT container deposit scheme and labelling
+
+The Northern Territory has run a container deposit scheme since 2012. Eligible drink containers sold in the NT need the correct refund marking, so check each drinks line before you add it and ask us about any you are unsure of. Food labelling follows the national Food Standards Code; our [compliance page](/compliance) covers the basics, and your local authority can advise on anything specific to your store.
+
+## Start an NT trade account
+
+[Sign up free](/signup) with your ABN to see trade prices, build a mixed order of at least 5 pallets on the [order sheet](/shop), and send it as a quote with your delivery details. We confirm stock and freight to your Territory postcode before you pay.`,
     faq: [
-      ["Do you deliver to remote NT communities?", "Yes, where freight can reach. Remote stores and roadhouses are quoted case by case depending on road access and the season."],
-      ["When should Top End stores order?", "Order before the wet season (roughly November to April) when roads can be cut, and order chocolate for the dry season."],
-      ["Which lines handle NT heat best?", "Hard candy, sours, gummies, taffy and freeze-dried lollies handle heat far better than chocolate. Drinks and savoury snacks are also strong."],
+      ["Are you a wholesale supplier for businesses in the Northern Territory?", "Yes. We supply registered businesses across the NT, including Darwin, Palmerston, Katherine, Tennant Creek and Alice Springs, plus roadhouses and remote stores. A free trade signup with an ABN unlocks prices."],
+      ["Do you deliver to remote NT communities?", "Yes, where freight can reach. Remote stores and roadhouses are quoted case by case depending on road access, the season and whether a depot or barge connection is used."],
+      ["What is the minimum order for NT stores?", "5 pallets, which is 250 mixed cartons. You can mix lollies, chocolate, chips, drinks, gum and pantry lines in the one order, and it travels as one consignment."],
+      ["When should Top End stores order?", "Before the wet season (roughly October to April), when roads can be cut, and order chocolate for the dry season."],
+      ["Which lines handle NT heat best?", "Hard candy, sours, gummies, taffy and freeze-dried lollies handle heat far better than chocolate. Drinks, chips and gum are also strong sellers."],
     ],
   },
 };
