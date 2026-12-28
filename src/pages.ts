@@ -324,11 +324,12 @@ export function signup(ctx: Ctx): Page {
     body: `<section class="wrap auth"><div class="auth-copy" data-reveal="left"><p class="kicker">Free trade account</p><h1 class="h-xl">See every price in under a minute.</h1>
 <ul class="ticks"><li>Prices unlock instantly — no approval wait</li><li>For Australian businesses with an ABN</li><li>${fmtN(N)} imported lines by the carton</li><li>No fees, no lock-in, no card needed</li></ul></div>
 <form class="order card pad" data-auth="signup" data-next="${esc(next)}"><div class="form-grid">
-${field("business", "Business name")}${field("abn", "ABN", "text", true, 'inputmode="numeric" placeholder="11 digits" autocomplete="off"')}
-${field("name", "Your name", "text", true, 'autocomplete="name"')}${field("phone", "Mobile / phone", "tel", true, 'autocomplete="tel"')}
+${field("business", "Business name", "text", true, 'autocomplete="organization"')}${field("abn", "ABN", "text", true, 'inputmode="numeric" placeholder="11 digits" autocomplete="off"')}
 ${field("email", "Email", "email", true, 'autocomplete="email"')}${field("password", "Password (8+ characters)", "password", true, 'minlength="8" autocomplete="new-password"')}
-<label class="field"><span>State *</span><select name="state" required><option value=""></option>${STATES.map((s) => `<option value="${s.code}">${esc(s.name)}</option>`).join("")}</select></label>
-<label class="field"><span>Business type *</span><select name="businessType" required><option value=""></option>${BUSINESS_TYPES.map((b) => `<option>${esc(b)}</option>`).join("")}</select></label>
+<p class="field wide small muted">Optional details</p>
+${field("name", "Your name", "text", false, 'autocomplete="name"')}${field("phone", "Mobile / phone", "tel", false, 'autocomplete="tel"')}
+<label class="field"><span>State</span><select name="state"><option value=""></option>${STATES.map((s) => `<option value="${s.code}">${esc(s.name)}</option>`).join("")}</select></label>
+<label class="field"><span>Business type</span><select name="businessType"><option value=""></option>${BUSINESS_TYPES.map((b) => `<option>${esc(b)}</option>`).join("")}</select></label>
 <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">${turnstile(ctx)}
 </div><p class="small muted">By signing up you confirm you buy for resale or business use and agree to our <a href="/terms">terms of trade</a> and <a href="/privacy">privacy policy</a>.</p>
 <p class="error" data-error role="alert" hidden></p><button class="btn" type="submit">Create account &amp; see prices →</button><p class="small">Already registered? <a href="/login?next=${encodeURIComponent(next)}" rel="nofollow">Log in</a></p></form></section>`,
@@ -356,10 +357,10 @@ export function cart(ctx: Ctx): Page {
     body: `<section class="pagehead"><div class="wrap"><h1 data-split>Quote cart</h1><p class="lead">Fill ${MIN_CASES} cartons (5 pallets), send the order, and we email back the confirmed price and freight to your door.</p></div></section>
 ${b ? `<section class="wrap section cart-grid"><div><div data-cart-lines class="lines"></div>
 <form class="order" data-order hidden><h2>Delivery &amp; payment</h2><div class="form-grid">
-<div class="field wide acct"><span>Ordering as</span><p><b>${esc(b.business)}</b> · ABN ${esc(b.abn)} · ${esc(b.name)} · ${esc(b.email)} · ${esc(b.phone)}</p></div>
+<div class="field wide acct"><span>Ordering as</span><p><b>${esc(b.business)}</b> · ${[`ABN ${b.abn}`, b.name, b.email, b.phone].filter(Boolean).map(esc).join(" · ")}</p></div>
 <label class="field wide"><span>Delivery street address *</span><input name="address" required maxlength="300" autocomplete="street-address"></label>
 <label class="field"><span>Suburb / town *</span><input name="suburb" required maxlength="80" autocomplete="address-level2"></label>
-<label class="field"><span>State *</span><select name="state" required>${STATES.map((s) => `<option value="${s.code}"${s.code === b.state ? " selected" : ""}>${esc(s.name)}</option>`).join("")}</select></label>
+<label class="field"><span>State *</span><select name="state" required>${b.state ? "" : `<option value=""></option>`}${STATES.map((s) => `<option value="${s.code}"${s.code === b.state ? " selected" : ""}>${esc(s.name)}</option>`).join("")}</select></label>
 <label class="field"><span>Postcode *</span><input name="postcode" required inputmode="numeric" pattern="\\d{4}" maxlength="4" autocomplete="postal-code"></label>
 <label class="field"><span>Phone for the driver *</span><input name="phone" type="tel" required maxlength="40" value="${esc(b.phone)}"></label>
 <fieldset class="field wide"><legend>Payment *</legend><div class="pay">${pays.map(([v, n, h]) => `<label data-pay="${v}"><input type="radio" name="payment" value="${v}" required> ${esc(n)} <small>${esc(h!)}</small></label>`).join("")}</div>

@@ -166,11 +166,13 @@ function signupApi(req: Request, env: Env) {
     if (!(await human(env, req, d))) return json({ ok: true });
     const abn = str(d["abn"], 20).replace(/\s/g, "");
     const b = {
-      business: str(d["business"], 160), name: str(d["name"], 120), phone: str(d["phone"], 40), email: emailOf(d["email"]),
-      state: str(d["state"], 3), business_type: str(d["businessType"], 60), password: str(d["password"], 200),
+      business: str(d["business"], 160), name: str(d["name"], 120, false), phone: str(d["phone"], 40, false), email: emailOf(d["email"]),
+      state: str(d["state"], 3, false), business_type: str(d["businessType"], 60, false), password: str(d["password"], 200),
     };
+    if (!abn) throw new UserError("Please enter your ABN (11 digits) — it's how we confirm you're a business.");
     if (!validAbn(abn)) throw new UserError("That ABN doesn't look right — please check the 11 digits (you can look it up at abr.business.gov.au).");
-    if (!STATE_CODES.includes(b.state)) throw new UserError("Please choose your state.");
+    // Only business name, ABN, email and password are required; name, phone, state and business type are optional (stored as "").
+    if (b.state && !STATE_CODES.includes(b.state)) throw new UserError("Please choose your state from the list.");
     if (b.password.length < 8) throw new UserError("Please choose a password of at least 8 characters.");
     const exists = await env.DB.prepare("SELECT id FROM buyers WHERE email = ?").bind(b.email).first();
     if (exists) throw new UserError("There's already an account with this email — please log in instead.");
@@ -178,7 +180,7 @@ function signupApi(req: Request, env: Env) {
     await env.DB.prepare("INSERT INTO buyers (id, email, password_hash, business, abn, name, phone, state, business_type) VALUES (?,?,?,?,?,?,?,?,?)")
       .bind(id, b.email, await hashPassword(b.password), b.business, formatAbn(abn), b.name, b.phone, b.state, b.business_type).run();
     const cookie = await createSession(env.DB, id);
-    await sendEmail(env, env.SALES_EMAIL, `New trade signup — ${b.business} (${b.state})`, mail("New trade account",
+    await sendEmail(env, env.SALES_EMAIL, `New trade signup — ${b.business}${b.state ? ` (${b.state})` : ""}`, mail("New trade account",
       fields([["Business", b.business], ["ABN", formatAbn(abn)], ["Name", b.name], ["Email", b.email], ["Phone", b.phone], ["State", b.state], ["Business type", b.business_type]])), b.email);
     return json({ ok: true }, 200, { "set-cookie": cookie });
   });

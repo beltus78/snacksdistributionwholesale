@@ -77,7 +77,7 @@ ${(pg.jsonLd ?? []).map((j) => `<script type="application/ld+json">${JSON.string
 <header class="hd"><div class="wrap hd-in">
 <a href="/" class="hd-logo" aria-label="${SITE.name} home">${LOGO}</a>
 <nav class="hd-nav">${nav.map(([p, n]) => `<a href="${p}"${pg.path === p || (p === "/shop" && pg.path.startsWith("/c/")) ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>
-<div class="hd-acc">${b ? `<span class="hi">G'day, ${esc(b.name.split(" ")[0])}</span><form method="post" action="/api/logout"><button class="ul" type="submit">Log out</button></form>` : `<a class="ul" href="/login">Log in</a><a class="btn btn-s" href="/signup">Sign up free</a>`}</div>
+<div class="hd-acc">${b ? `<span class="hi">G'day, ${esc(b.name.split(" ")[0] || b.business)}</span><form method="post" action="/api/logout"><button class="ul" type="submit">Log out</button></form>` : `<a class="ul" href="/login">Log in</a><a class="btn btn-s" href="/signup">Sign up free</a>`}</div>
 ${b ? `<a class="meter" href="/cart" title="Quote cart"><span class="meter-bar"><i data-meter></i></span><span><b data-cart-count>0</b>/${MIN_CASES}</span></a>` : ""}
 </div></header>
 <main>${pg.body}</main>
