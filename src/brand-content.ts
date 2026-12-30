@@ -56,7 +56,7 @@ Face trays and chests together so customers can trade up from a snack to a gift.
   },
   "chupa-chups": {
     title: "Chupa Chups Wholesale Australia — Lollipops & Gum by the Carton",
-    description: "Chupa Chups supplier for Australian shops: lollipops, Big Babol gum, Melody Pops, sour belts and tongue painters by the carton. Free ABN signup for trade prices.",
+    description: "Chupa Chups supplier for Australian shops: lollipops, Big Babol gum, Melody Pops, sour belts and tongue painters by the carton. Free ABN signup for prices.",
     intro: "Chupa Chups supplier for Australian retailers — lollipops, Melody Pops, Big Babol bubble gum, sour belts and Tongue Painters by the carton, stocked in Australia.",
     updated: "2026-12-30",
     body: `## Chupa Chups supplier for Australian shops
@@ -113,7 +113,7 @@ Give Takis their own block of facings so the flavours sit together, with the hot
   "halal-lollies": {
     collection: { name: "Halal lollies", match: "halal" },
     title: "Halal Lollies Wholesale Australia — Halal Gummies by the Carton",
-    description: "Halal lollies and gummies wholesale for Australian shops: Haribo Halal Gold Bears, Starmix, sour mixes and bulk halal gummi bears by the carton. Free ABN signup.",
+    description: "Halal lollies and gummies wholesale for Australian shops: Haribo Halal Gold Bears, Starmix, sour mixes and bulk gummi bears by the carton. Free ABN signup.",
     intro: "Lollies labelled halal by their makers — Haribo Halal Gold Bears, Starmix, Tropifrutti, sour mixes and bulk gummi bears — by the carton for Australian stores.",
     updated: "2026-12-30",
     body: `## Halal gummies and lollies wholesale
@@ -158,6 +158,108 @@ For the rest of the range see [lollies](/c/lollies), [chocolate](/c/chocolate) a
       ["Do you sell American lollies wholesale in Australia?", "Yes. We stock American candy brands in Australia and sell them by the carton to registered businesses with an ABN."],
       ["Do I have to import them myself?", "No. The stock is already in our Australian warehouse, so there is no import paperwork for you."],
       ["What is the minimum order?", "Five pallets (250 cartons) for the whole order, mixed across any lines on the order sheet."],
+    ],
+  },
+  reeses: {
+    title: "Reese's Wholesale Australia — Peanut Butter Cups by the Carton",
+    description: "Reese's wholesale for Australian shops: Peanut Butter Cups, Reese's Pieces, big cups, baking mixes and spreads by the carton. Free ABN signup.",
+    intro: "Reese's by the carton for Australian stores: Peanut Butter Cups, Reese's Pieces, king-size and seasonal cups, plus Reese's baking mixes, cereal and peanut butter.",
+    updated: "2026-12-30",
+    body: `## Reese's wholesale in Australia
+
+Reese's is the peanut butter and chocolate brand Australian shoppers know from American films and social media, and it is one of the most asked-for American lines in lolly shops, servos and convenience stores. We hold the range in our Australian warehouse, so you can add it to your order without importing it yourself.
+
+## What we carry
+
+- **Cups and bars** such as [Reese's Peanut Butter Cups 42 g](/p/reeses-peanut-butter-cups-42g) for the counter.
+- **Reese's Pieces** in [pouches](/p/reeses-pieces-pouch-bag-43g), [peg bags](/p/reeses-pieces-peg-bag-136g) and [theatre boxes](/p/reeses-pieces-theatre-box-113g).
+- **Pantry lines** like [Reese's Puffs cereal](/p/reeses-puffs-cereal-326g) and [creamy peanut butter](/p/reeses-creamy-peanut-butter-jar-510g) for an American grocery shelf.
+
+All Reese's lines are listed above. More American candy is on our [American lollies page](/brand/american-lollies) and in [chocolate](/c/chocolate).
+
+## Ordering
+
+Trade prices show after a [free ABN signup](/signup). Mix Reese's with anything else to make up the five-pallet (250-carton) minimum. In hot months, plan chocolate deliveries so the cartons go straight into a cool room.`,
+    faq: [
+      ["Can I buy Reese's wholesale in Australia?", "Yes. Registered Australian businesses can order Reese's by the carton from our Australian warehouse, delivered to every state and territory."],
+      ['What is the minimum order?', 'Five pallets (250 cartons) for the whole order, mixed across any lines on the order sheet.'],
+      ["Are you the official Reese's distributor?", 'No. We are an independent Australian wholesaler that buys and resells the branded product. We are not affiliated with the brand owner.'],
+    ],
+  },
+  hersheys: {
+    title: "Hershey's Wholesale Australia — Chocolate Bars by the Carton",
+    description: "Hershey's wholesale for Australian businesses: milk chocolate and Cookies 'n' Creme bars, king size and giant bars by the carton. Free ABN signup.",
+    intro: "Hershey's American chocolate by the carton: milk chocolate and Cookies 'n' Creme bars, king size and giant bars, stocked in our Australian warehouse.",
+    updated: "2026-12-30",
+    body: `## Hershey's wholesale in Australia
+
+Hershey's is the classic American chocolate bar. Australian customers look for it as a treat from the US, and it sits well next to Reese's and other American candy on a dedicated shelf.
+
+## What we carry
+
+- **Everyday bars** like [Hershey's milk chocolate 42 g](/p/hersheys-bar-milk-chocolate-42g) and [Cookies 'n' Creme 43 g](/p/hersheys-cookies-and-cream-bar-43g).
+- **King size and giant bars**, for example the [king size 73 g](/p/hersheys-king-size-milk-chocolate-73g) and [giant bar 214 g](/p/hersheys-milk-chocolate-giant-bar-214g), for gifts and sharing.
+
+The full list is above. See also [Reese's](/brand/reeses), our [American lollies page](/brand/american-lollies) and all [chocolate](/c/chocolate).
+
+## Ordering
+
+Sign up free with your ABN to see trade prices, then mix Hershey's with any other lines toward the five-pallet (250-carton) minimum. Keep chocolate cool on arrival in summer.`,
+    faq: [
+      ["Do you sell Hershey's wholesale in Australia?", "Yes. We sell Hershey's by the carton to registered Australian businesses, delivered to every state and territory."],
+      ['What is the minimum order?', 'Five pallets (250 cartons) for the whole order, mixed across any lines on the order sheet.'],
+      ["Are you the official Hershey's distributor?", 'No. We are an independent Australian wholesaler that buys and resells the branded product. We are not affiliated with the brand owner.'],
+    ],
+  },
+  nerds: {
+    title: "Nerds Wholesale Australia — Gummy Clusters & Ropes by the Carton",
+    description: "Nerds wholesale for Australian shops: Gummy Clusters, Nerds Rope, Big Chewy and classic Grape & Strawberry boxes by the carton. Free ABN signup.",
+    intro: "Nerds by the carton for Australian stores: Gummy Clusters peg bags and share packs, Nerds Rope, Big Chewy and the classic two-flavour boxes.",
+    updated: "2026-12-30",
+    body: `## Nerds wholesale in Australia
+
+Nerds Gummy Clusters and Nerds Rope are some of the most talked-about American lollies online, and teenagers often come into a shop asking for them by name. They work at the counter, in a lolly-shop wall and in an American candy section.
+
+## What we carry
+
+- **Gummy Clusters** in [peg bags](/p/nerds-gummy-cluster-peg-bag-85g) and [share packs](/p/nerds-gummy-cluster-share-pack-85g).
+- **Nerds Rope**, for example [Rainbow](/p/nerds-rope-rainbow-26g) and [Tropical](/p/nerds-rope-tropical-26g).
+- **Big Chewy** and the classic [Grape & Strawberry box](/p/nerds-grape-and-strawberry-46g).
+
+See every Nerds line above, and more on our [American lollies page](/brand/american-lollies) and in [lollies](/c/lollies).
+
+## Ordering
+
+Trade prices appear after a [free ABN signup](/signup). Mix Nerds with any other lines toward the five-pallet (250-carton) minimum.`,
+    faq: [
+      ['Can I buy Nerds Gummy Clusters wholesale in Australia?', 'Yes. We stock Nerds Gummy Clusters and other Nerds lines in Australia and sell them by the carton to registered businesses.'],
+      ['What is the minimum order?', 'Five pallets (250 cartons) for the whole order, mixed across any lines on the order sheet.'],
+      ['Are you the official Nerds distributor?', 'No. We are an independent Australian wholesaler that buys and resells the branded product. We are not affiliated with the brand owner.'],
+    ],
+  },
+  warheads: {
+    title: "Warheads Wholesale Australia — Sour Lollies & Soda by the Carton",
+    description: "Warheads wholesale for Australian businesses: Extreme Sour hard candy, sour chews and Warheads soda cans by the carton. Free ABN signup for prices.",
+    intro: "Warheads by the carton for Australian stores: Extreme Sour hard candy and chews for the counter, plus Warheads soda cans in several flavours for the fridge.",
+    updated: "2026-12-30",
+    body: `## Warheads wholesale in Australia
+
+Warheads are known for their extreme sour coating, and the sour challenge keeps them popular with kids and teenagers. Besides the lollies, Warheads soda cans give you a matching fridge line.
+
+## What we carry
+
+- **Sour lollies** such as [Warheads Extreme Sour Hard Candy 56 g](/p/warheads-extreme-sour-hard-candy-56g).
+- **Soda cans (355 ml)**, for example [Blue Raspberry](/p/warheads-blue-raspberry-soda-cans-355ml), [Black Cherry](/p/warheads-black-cherry-can-355ml) and [Green Apple](/p/warheads-green-apple-355ml), 12 to a carton.
+
+Every Warheads line is listed above. See also our [American lollies page](/brand/american-lollies), [lollies](/c/lollies) and [drinks](/c/drinks).
+
+## Ordering
+
+Sign up free with your ABN to see trade prices, then mix Warheads with anything else toward the five-pallet (250-carton) minimum.`,
+    faq: [
+      ['Do you sell Warheads wholesale in Australia?', 'Yes. We stock Warheads lollies and soda in Australia and sell them by the carton to registered businesses.'],
+      ['What is the minimum order?', 'Five pallets (250 cartons) for the whole order, mixed across any lines on the order sheet.'],
+      ['Are you the official Warheads distributor?', 'No. We are an independent Australian wholesaler that buys and resells the branded product. We are not affiliated with the brand owner.'],
     ],
   },
   "lotus-biscoff": {

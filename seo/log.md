@@ -197,3 +197,5 @@ Guides already published (don't repeat these topics):
 - Product extras (searched wording + links): Nuga nougat bars, cinnamon bun theatre boxes, Arizona Rx Energy Herbal Tonic, Witor's Bianco Cuore, Wrigley's 5 Gum Blueberry, Jersey Caramels (850 g + two 8 kg bulk).
 - Titles: Perth "Snack & Lolly Wholesaler Perth", Adelaide "Wholesale Distributor Adelaide", Melbourne + Victoria "Wholesale Confectionery"; WA/SA state titles no longer name Perth/Adelaide so city pages get those searches.
 - Home: "Wholesale snacks supplier Australia: how it works" FAQ (FAQPage) — who can buy, minimum, delivery, how prices are confirmed. CONTENT_UPDATED bumped.
+
+- 30 Dec (later): brand copy + FAQ for Reese's, Hershey's, Nerds and Warheads (CW50).
