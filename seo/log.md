@@ -199,3 +199,6 @@ Guides already published (don't repeat these topics):
 - Home: "Wholesale snacks supplier Australia: how it works" FAQ (FAQPage) — who can buy, minimum, delivery, how prices are confirmed. CONTENT_UPDATED bumped.
 
 - 30 Dec (later): brand copy + FAQ for Reese's, Hershey's, Nerds and Warheads (CW50).
+
+## 2026-12-30 — IndexNow from the Worker
+- src/indexnow.ts: the Worker pings IndexNow once per batch (BATCH.id) on the first live request after deploy; result in D1 table indexnow_pings. First batch = URLs changed in the 30 Dec SEO pickup. Later: set a new BATCH.id + paths and push.
