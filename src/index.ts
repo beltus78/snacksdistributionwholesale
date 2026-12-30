@@ -1,3 +1,4 @@
+import { pingIndexNowOnce } from "./indexnow";
 import { BRAND_REDIRECTS, BRANDS, BY_SLUG, CATEGORIES, CITIES, MAX_PAY_DAYS, MIN_CASES, PAYID_MAX, PAYPAL_MAX, PAY_NAMES, PAYMENT_METHODS, PRODUCTS, SITE, STATES, STATE_CODES, allowedPayments, isThinProduct, DUPLICATE_OF, GAP_BY_SLUG, brandSlug, aud, type PaymentMethod } from "./catalog";
 import { checkPassword, clearCookie, createSession, currentBuyer, endSession, formatAbn, hashPassword, validAbn, type Buyer } from "./auth";
 import { esc, layout, shown, type Ctx, type Page } from "./html";
@@ -24,7 +25,8 @@ const json = (data: unknown, status = 200, headers: Record<string, string> = {})
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...headers } });
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, exec: ExecutionContext): Promise<Response> {
+    pingIndexNowOnce(env.DB, new URL(req.url), (p) => exec.waitUntil(p));
     const url = new URL(req.url);
     // One 301 to the canonical https apex (http:// and/or www.); local dev (127.0.0.1/localhost) is left alone.
     const live = url.hostname.endsWith(new URL(SITE.url).hostname);
