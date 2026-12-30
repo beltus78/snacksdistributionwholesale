@@ -208,7 +208,7 @@ Drinks sold in Cairns fall under Queensland's **Containers for Change** scheme. 
   },
 
   perth: {
-    title: "Wholesale Snacks & Lollies Perth | Imported Snack Supplier WA",
+    title: "Snack & Lolly Wholesaler Perth | Imported Snack Supplier WA",
     description: "Imported lollies, chips, chocolate and drinks wholesale for Perth stores, from Joondalup to Rockingham and Midland. Mixed pallets from the east coast, free trade signup.",
     h1: "Wholesale imported snacks and lollies in Perth",
     intro: "Perth convenience stores, Asian grocers, lolly shops, servos and discount stores order imported lollies, chips, chocolate and drinks from us. One mixed pallet order covers your whole range, with freight across the country confirmed before you pay.",
@@ -335,7 +335,7 @@ Drinks sold in Geraldton fall under WA's **Containers for Change** scheme. Check
   },
 
   adelaide: {
-    title: "Wholesale Snacks & Lollies Adelaide | Imported Snack Supplier",
+    title: "Wholesale Distributor Adelaide | Snacks, Lollies & Drinks",
     description: "Imported lollies, chips, chocolate and drinks wholesale for Adelaide stores, from Elizabeth to Noarlunga and the Hills. Mixed pallets of 250 cartons, free trade signup.",
     h1: "Wholesale imported snacks and lollies in Adelaide",
     intro: "Adelaide delis, convenience stores, servos, lolly shops and Asian grocers order imported lollies, chips, chocolate and drinks from us, delivered on pallets anywhere in Greater Adelaide.",

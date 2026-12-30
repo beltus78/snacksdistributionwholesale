@@ -61,7 +61,7 @@ Five pallets suits a single large store, but many NSW buyers split an order with
   },
 
   victoria: {
-    title: "Wholesale Snacks & Lollies Victoria | Imported Snacks VIC",
+    title: "Wholesale Confectionery Victoria | Imported Snacks & Lollies",
     description: "Imported lollies, chips, chocolate and drinks wholesale for Victorian retailers: Melbourne, Geelong, Ballarat, Bendigo and regional VIC. Mixed pallets, free signup.",
     h1: "Wholesale imported snacks and lollies for Victoria",
     intro: "Melbourne convenience stores, Geelong servos, Ballarat lolly shops and Mildura discount stores all order from us. Mix American, Asian and European lollies, chips, chocolate and drinks into one pallet order delivered anywhere in Victoria.",
@@ -162,7 +162,7 @@ Queensland's container deposit scheme is **Containers for Change**. Eligible dri
   },
 
   "western-australia": {
-    title: "Wholesale Snacks & Lollies Perth & WA | Imported Snacks",
+    title: "Wholesale Snacks & Lollies Western Australia | Imported Snacks",
     description: "Imported lollies, chips, chocolate and drinks wholesale for Western Australia: Perth, Bunbury, Geraldton, Kalgoorlie and the north-west. Pallet freight from the east.",
     h1: "Wholesale imported snacks and lollies for Western Australia",
     intro: "WA stores pay for distance, so every pallet needs to earn its place. We help Perth and regional WA retailers build one mixed order of imported lollies, chips, chocolate and drinks, with freight to your postcode confirmed before you pay.",
@@ -214,7 +214,7 @@ WA's container deposit scheme is also called **Containers for Change**. Eligible
   },
 
   "south-australia": {
-    title: "Wholesale Snacks & Lollies Adelaide & SA | Imported Snacks",
+    title: "Wholesale Snacks & Lollies South Australia | Imported Snacks",
     description: "Imported lollies, chips, chocolate and drinks wholesale for South Australia: Adelaide, Mount Gambier, the Riverland, Spencer Gulf and Eyre Peninsula. Mixed pallets.",
     h1: "Wholesale imported snacks and lollies for South Australia",
     intro: "We supply Adelaide convenience stores, lolly shops and variety stores, and retailers across regional SA, with imported lollies, chips, chocolate and drinks by the carton, delivered by pallet freight.",

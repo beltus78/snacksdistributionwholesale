@@ -190,3 +190,10 @@ Guides already published (don't repeat these topics):
 - Verified locally (Playwright, gtag/dataLayer stubbed): the "__leadEvents" block sends sign_up after a successful /api/signup, generate_lead (contact) after /api/contact and generate_lead (order) + Ads conversion after /api/order; nothing fires on a failed submit. Rows saved in local D1; email failure never loses a lead (saved first, sendEmail never throws). GA4 G-DVKX4WGFQJ + Ads AW-18298465750 configured in <head>; all forms are real <form> elements (enhanced-measurement form_start can fire). No console/page errors.
 - Signup: required fields 8 → 4 (business name, ABN, email, password). Name, phone, state and business type are now optional under "Optional details" (still stored; blank = ""). Clear message for a missing ABN; invalid ABN message unchanged; typed data kept on error.
 - Knock-on fixes for buyers without those details: header greeting falls back to the business name; cart "Ordering as" line skips blanks; cart state select starts blank (required) when the account has no state. Order form unchanged (driver phone still required there).
+
+## 2026-12-30 — Search Demand / Competitor Watch pickup
+- New brand pages with copy + FAQ: /brand/chupa-chups ("Chupa Chups supplier Australia"), /brand/takis.
+- New collection hubs: /brand/halal-lollies (30 halal-labelled lines; halal claim is the maker's), /brand/american-lollies (Reese's, Warheads, Nerds, Jolly Rancher, Airheads, Sour Patch Kids…). Both in sitemap and linked from categories/products automatically.
+- Product extras (searched wording + links): Nuga nougat bars, cinnamon bun theatre boxes, Arizona Rx Energy Herbal Tonic, Witor's Bianco Cuore, Wrigley's 5 Gum Blueberry, Jersey Caramels (850 g + two 8 kg bulk).
+- Titles: Perth "Snack & Lolly Wholesaler Perth", Adelaide "Wholesale Distributor Adelaide", Melbourne + Victoria "Wholesale Confectionery"; WA/SA state titles no longer name Perth/Adelaide so city pages get those searches.
+- Home: "Wholesale snacks supplier Australia: how it works" FAQ (FAQPage) — who can buy, minimum, delivery, how prices are confirmed. CONTENT_UPDATED bumped.

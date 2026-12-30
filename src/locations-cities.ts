@@ -168,7 +168,7 @@ Drinks sold on the Coast fall under NSW's **Return and Earn** scheme, so check t
   },
 
   melbourne: {
-    title: "Wholesale Snacks & Lollies Melbourne | Imported Snack Supplier",
+    title: "Wholesale Confectionery & Snacks Melbourne | Imported Lollies",
     description: "Imported lollies, chips, chocolate and drinks wholesale for Melbourne stores, from the CBD to the outer suburbs. Mixed pallets of 250 cartons, free trade signup with ABN.",
     h1: "Wholesale imported snacks and lollies in Melbourne",
     intro: "Melbourne's lolly shops, convenience stores, Asian grocers, servos and discount stores order imported lollies, chips, chocolate and drinks from us by the carton, delivered on pallets anywhere in Greater Melbourne.",

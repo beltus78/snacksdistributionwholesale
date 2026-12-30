@@ -106,6 +106,12 @@ function stateStrip() {
 
 const signupBand = (ctx: Ctx) => ctx.buyer ? "" : `<section class="band"><div class="wrap band-in" data-reveal><div><p class="kicker">Trade prices</p><h2 class="h-xl">See every price in under a minute.</h2><p class="lead">Free account for Australian businesses with an ABN — servos, milk bars, convenience and discount stores, cafés, vending and party shops.</p></div><a class="btn btn-l" href="/signup">Sign up free →</a></div></section>`;
 
+const HOME_FAQ: [string, string][] = [
+  ["Who can buy from Snacks Distribution Wholesale?", "Registered Australian businesses with an ABN: convenience stores, servos, lolly shops, milk bars, grocers, cafés, vending operators and resellers. Sign up free with your ABN and trade prices unlock straight away."],
+  ["What is the minimum order?", `Five pallets, which is ${MIN_CASES} mixed cartons. Mix any lines from the order sheet; there is no minimum per product or brand.`],
+  ["Where do you deliver?", "To every state and territory, including WA, the NT and Tasmania. Stock ships from our Australian warehouse, so there are no customs or import paperwork for you."],
+  ["How are prices shown and confirmed?", "Prices are shown in AUD excluding GST after you sign up. When you send an order we confirm the final price, GST and freight to your door by email before you pay."],
+];
 export function home(ctx: Ctx): Page {
   const featured = [
     ...byBrand("lollies", ["Warheads", "Nerds", "Jolly Rancher", "Airheads", "Trolli", "Jelly Belly", "Taffy Town"]),
@@ -122,7 +128,7 @@ export function home(ctx: Ctx): Page {
   return {
     path: "/", title: "Wholesale Snacks & Confectionery Supplier Australia — Imported",
     description: "Wholesale snacks & confectionery supplier for Australian shops: imported lollies, chips, chocolate and drinks by the carton to every state. Free ABN signup.",
-    jsonLd: [org(), { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url, potentialAction: { "@type": "SearchAction", target: `${SITE.url}/shop?q={q}`, "query-input": "required name=q" } }],
+    jsonLd: [org(), { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url, potentialAction: { "@type": "SearchAction", target: `${SITE.url}/shop?q={q}`, "query-input": "required name=q" } }, faq(HOME_FAQ)],
     body: `${story(ctx)}
 <section class="wrap facts-row" data-stagger><div><b data-count="${N}">${fmtN(N)}</b><span>lines in stock</span></div><div><b data-count="${CATEGORIES.length}">${CATEGORIES.length}</b><span>categories</span></div><div><b data-count="5">5</b><span>pallets minimum, mixed</span></div><div><b data-count="8">8</b><span>states &amp; territories</span></div></section>
 <section class="wrap sec two-col"><div><p class="kicker">The range</p><h2 class="h-xl" data-split>Nine aisles of imported snacks.</h2><p class="lead" data-reveal>Every line sold by the carton, every price in Aussie dollars ex GST.</p></div>${catIndex()}</section>
@@ -131,6 +137,7 @@ ${chipsBlock()}
 ${process()}
 <section class="dark"><div class="wrap sec"><p class="kicker">Why stores order from us</p><h2 class="h-xl" data-split>Imported range. Local stock. Straight answers.</h2><div class="why" data-stagger>${why.map(([a, b], i) => `<div><span class="num">0${i + 1}</span><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join("")}</div></div></section>
 ${stateStrip()}
+<section class="wrap sec"><p class="kicker">Questions</p><h2 class="h-xl">Wholesale snacks supplier Australia: how it works</h2><dl class="faq">${HOME_FAQ.map(([q, a]) => `<div><dt>${esc(q)}</dt><dd>${esc(a)}</dd></div>`).join("")}</dl></section>
 ${signupBand(ctx)}
 ${shelf(ctx, "Brands people ask for", BRANDS.slice(0, 18).map((b) => PRODUCTS.find((p) => p.brand === b.name && p.img[0] === "c") ?? PRODUCTS.find((p) => p.brand === b.name && p.img) ?? PRODUCTS.find((p) => p.brand === b.name)!).filter(Boolean), ["/brands", "All brands"])}`,
   };

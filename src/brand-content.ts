@@ -54,6 +54,112 @@ Face trays and chests together so customers can trade up from a snack to a gift.
       ["What is the minimum order?", "Five pallets, or 250 mixed cartons, across the whole range. Turkish delight can be mixed with any other snacks and drinks to reach it."],
     ],
   },
+  "chupa-chups": {
+    title: "Chupa Chups Wholesale Australia — Lollipops & Gum by the Carton",
+    description: "Chupa Chups supplier for Australian shops: lollipops, Big Babol gum, Melody Pops, sour belts and tongue painters by the carton. Free ABN signup for trade prices.",
+    intro: "Chupa Chups supplier for Australian retailers — lollipops, Melody Pops, Big Babol bubble gum, sour belts and Tongue Painters by the carton, stocked in Australia.",
+    updated: "2026-12-30",
+    body: `## Chupa Chups supplier for Australian shops
+
+Chupa Chups is one of the few lolly brands that every age group recognises. Kids pick the lollipops and Melody Pops at the counter, teenagers go for sour belts and Tongue Painters, and adults buy Big Babol bubble gum for the nostalgia. That makes it an easy brand for convenience stores, servos, milk bars, lolly shops, newsagents and party-supply stores.
+
+We stock Chupa Chups by the carton in our Australian warehouse, so there is no import wait. Registered Australian businesses see trade prices as soon as they [sign up free with an ABN](/signup), then mix Chupa Chups cartons with the rest of the [order sheet](/shop) to reach the five-pallet (250-carton) minimum.
+
+## What we carry
+
+- **Lollipops and Melody Pops** for the counter and checkout, including [Melody Pops 15 g](/p/chupa-chups-melody-pops-15g).
+- **Big Babol bubble gum** in sticks and peg bags, such as [Big Babol Tutti Frutti](/p/chupa-chups-big-babol-tutti-frutti-stick-20g).
+- **Sour belts and novelty lines** like the [1 Meter Sour Belt](/p/chupa-chups-1-meter-sour-belt-55g) and [Tongue Painter](/p/chupa-chup-bubble-gum-tongue-painter-27g).
+
+The full list is above. For more counter lines see [lollies](/c/lollies) and [gum and mints](/c/gum-mints).
+
+## Selling tips
+
+Keep lollipops in a counter display at kids' eye level near the register, and put peg bags on hooks in the lolly aisle. Sour and novelty lines sell best next to other trending American and Asian lollies. School holidays, Halloween and Easter are the busiest weeks, so order a little earlier before them.`,
+    faq: [
+      ["Do you supply Chupa Chups to businesses in Australia?", "Yes. We sell Chupa Chups by the carton to registered Australian businesses with an ABN, delivered to every state and territory."],
+      ["What is the minimum order?", "The minimum is five pallets (250 cartons) for the whole order, and you can mix Chupa Chups with any other line on the order sheet."],
+      ["Are you the official Chupa Chups distributor?", "No. We are an independent Australian wholesaler that buys and resells the branded product. We are not affiliated with the brand owner."],
+    ],
+  },
+  takis: {
+    title: "Takis Wholesale Australia — Rolled Tortilla Chips by the Carton",
+    description: "Takis wholesale for Australian businesses: Fuego, Blue Heat, Chile Limon, Crunchy Fajitas, Kettlez and Takis Crisps by the carton. Free ABN signup for prices.",
+    intro: "Takis rolled tortilla chips by the carton for Australian stores — Fuego, Blue Heat, Chile Limon, Crunchy Fajitas, Cobra and more, plus Takis Kettlez and Crisps.",
+    updated: "2026-12-30",
+    body: `## Takis wholesale in Australia
+
+Takis are the rolled, extra-crunchy tortilla chips with strong chilli and lime flavours. They have a big following with teenagers and young adults, who often come in asking for a specific flavour they saw online. Convenience stores, servos, lolly shops and discount stores use them as a reason for that customer to visit.
+
+We hold Takis by the carton in Australia, in the 92 g snack bags for the counter and larger bags for families and share packs. Trade prices appear after you [sign up free with your ABN](/signup), and you can mix Takis with any other line toward the five-pallet (250-carton) minimum.
+
+## Flavours and formats
+
+- **Classic rolled Takis** such as [Blue Heat 92 g](/p/takis-blue-heat-92g), [Chile Limon](/p/takis-chile-limon-92g), [Crunchy Fajitas](/p/takis-crunchy-fajitas-92g) and [Cobra](/p/takis-cobra-92g).
+- **Larger bags** like [Blue Heat 280 g](/p/takis-blue-heat-280g) for family and party shoppers.
+- **Takis Kettlez and Crisps**, for example [Takis Crisps Fuego](/p/takis-crisps-fuego-156g).
+
+See all of them in the list above, and the wider [chips range](/c/chips) and our [wholesale chips buying guide](/guides/wholesale-chips-australia-buying-guide).
+
+## Merchandising
+
+Give Takis their own block of facings so the flavours sit together, with the hottest ones clearly marked. Put them near the energy drinks and sodas, because the same shoppers buy both.`,
+    faq: [
+      ["Can I buy Takis wholesale in Australia?", "Yes. Registered Australian businesses can order Takis by the carton from our Australian warehouse, delivered to every state and territory."],
+      ["Can I mix Takis flavours?", "Yes. Each carton is one flavour, but the five-pallet (250-carton) minimum covers your whole order, so you can mix as many flavours and other lines as you like."],
+      ["Are you an official Takis distributor?", "No. We are an independent Australian wholesaler of branded snacks and are not affiliated with the brand owner."],
+    ],
+  },
+  "halal-lollies": {
+    collection: { name: "Halal lollies", match: "halal" },
+    title: "Halal Lollies Wholesale Australia — Halal Gummies by the Carton",
+    description: "Halal lollies and gummies wholesale for Australian shops: Haribo Halal Gold Bears, Starmix, sour mixes and bulk halal gummi bears by the carton. Free ABN signup.",
+    intro: "Lollies labelled halal by their makers — Haribo Halal Gold Bears, Starmix, Tropifrutti, sour mixes and bulk gummi bears — by the carton for Australian stores.",
+    updated: "2026-12-30",
+    body: `## Halal gummies and lollies wholesale
+
+Many gummy lollies are made with pork gelatine, so shoppers who eat halal look for products that say halal on the pack. Halal-labelled lollies sell to Muslim families, to schools and community events, and in Middle Eastern, Turkish, South Asian and Malaysian grocers, as well as in mainstream lolly shops and convenience stores.
+
+This page lists every line on our order sheet whose product name says halal, for example [Haribo Halal Gold Bears](/p/haribo-halal-gold-bears-80g), [Haribo Halal Starmix](/p/haribo-halal-starmix-80g) and [Haribo Halal Sour Mix](/p/haribo-halal-sour-mix-70g), plus bulk [Halal Gummi Bears 1 kg](/p/gummi-bears-halal-1kg) for pick-and-mix.
+
+## Before you sell
+
+The halal status is the manufacturer's claim on the pack. We resell the product as supplied, so check the label and the certification mark on the cartons you receive if your customers need a specific certifier.
+
+## Ordering
+
+Trade prices are visible after you [sign up free with your ABN](/signup). Mix halal lines with any other [lollies](/c/lollies) and products to make up the five-pallet (250-carton) minimum. Ramadan and Eid are busy periods, so order a few weeks ahead.`,
+    faq: [
+      ["Do you sell halal gummies wholesale in Australia?", "Yes. This page lists the halal-labelled lollies on our order sheet, sold by the carton to registered Australian businesses."],
+      ["Who certifies these lollies as halal?", "The halal claim is the manufacturer's, shown on the pack. Check the certification mark on the cartons if your customers need a particular certifier."],
+      ["Can I mix halal lines with other products?", "Yes. The five-pallet (250-carton) minimum applies to the whole order, so you can combine halal lollies with anything else we stock."],
+    ],
+  },
+  "american-lollies": {
+    collection: { name: "American lollies", match: "reese|hershey|jolly rancher|warheads|airheads|nerds|sour patch|laffy taffy|twizzlers|peeps|tootsie|ring pop|sour punch|swedish fish|toxic waste|cry baby|mike and ike|pop rocks|nik-l-nip|dubble bubble" },
+    title: "American Lollies Wholesale Australia — US Candy by the Carton",
+    description: "American lollies wholesale for Australian shops: Reese's, Warheads, Nerds, Jolly Rancher, Airheads, Sour Patch Kids and more by the carton. Free ABN signup.",
+    intro: "American candy for Australian stores, stocked locally: Reese's, Hershey's, Warheads, Nerds, Jolly Rancher, Airheads, Sour Patch Kids, Peeps, Twizzlers and more.",
+    updated: "2026-12-30",
+    body: `## American lollies wholesale in Australia
+
+American lollies are some of the most requested lines in Australian lolly shops, servos and convenience stores. Customers see them on social media and in films and want to try them, and many are hard to find in supermarkets. This page brings together the American candy brands on our order sheet: [Reese's](/brand/reeses), [Hershey's](/brand/hersheys), [Warheads](/brand/warheads), [Nerds](/brand/nerds), [Jolly Rancher](/brand/jolly-rancher), [Airheads](/brand/airheads), Sour Patch Kids, Laffy Taffy, Twizzlers, Peeps, Pop Rocks, Swedish Fish and Mike and Ike.
+
+Everything is already in our Australian warehouse, so you do not need import permits or wait for a container. Registered businesses see trade prices after a [free ABN signup](/signup) and mix any of these lines into a five-pallet (250-carton) order.
+
+## How shops sell them
+
+- **Counter and checkout:** small sour candies and lollipops.
+- **A dedicated American aisle or shelf:** chocolate bars, peanut butter cups and share bags together.
+- **Seasonal:** Peeps and themed Reese's shapes for Easter, Halloween and Christmas.
+
+For the rest of the range see [lollies](/c/lollies), [chocolate](/c/chocolate) and [chips](/c/chips), and our guide to [building an imported snack range for a convenience store](/guides/imported-snack-range-australian-convenience-store).`,
+    faq: [
+      ["Do you sell American lollies wholesale in Australia?", "Yes. We stock American candy brands in Australia and sell them by the carton to registered businesses with an ABN."],
+      ["Do I have to import them myself?", "No. The stock is already in our Australian warehouse, so there is no import paperwork for you."],
+      ["What is the minimum order?", "Five pallets (250 cartons) for the whole order, mixed across any lines on the order sheet."],
+    ],
+  },
   "lotus-biscoff": {
     title: "Biscoff Wholesale Australia — Lotus Biscuits, Spread & Bulk",
     description: "Lotus Biscoff wholesale for Australian businesses: the bulk carton of 300 biscuits, crunchy, smooth and 1.6 kg spread, and topping. Trade prices with an ABN.",
@@ -100,6 +206,17 @@ Looking for more biscuits? Browse all [imported biscuits and cookies](/c/biscuit
 // Extra paragraph (markdown) for specific product pages, linking related lines and the brand hub.
 const TD_EXTRA = "See every Turkish delight tray, chest and counter pack on our [Turkish delight wholesale page](/brand/turkish-delight), plus [Koska pistachio 500 g](/p/koska-turkish-delight-with-pistachio-500g), [Hazer Baba](/p/hazer-baba-assorted-turkish-delight-125g) and [Sultan's](/p/sultans-rose-and-lemon-turkish-delight-325g) boxes sourced to order.";
 export const PRODUCT_EXTRA: Record<string, { md: string; updated: string }> = {
+  "nuga-soft-nougat-bar-almond-70g": { updated: "2026-12-30", md: "Looking for **wholesale nougat bars**? Nuga soft nougat comes in [Almond](/p/nuga-soft-nougat-bar-almond-70g), [Caramel](/p/nuga-soft-nougat-bar-caramel-70g) and [Red Fruits & Honey](/p/nuga-soft-nougat-bar-red-fruits-and-honey-70g), 15 bars to a carton, for the counter or the confectionery aisle. See more in [chocolate](/c/chocolate) and [lollies](/c/lollies)." },
+  "nuga-soft-nougat-bar-caramel-70g": { updated: "2026-12-30", md: "Looking for **wholesale nougat bars**? Nuga soft nougat comes in [Almond](/p/nuga-soft-nougat-bar-almond-70g), [Caramel](/p/nuga-soft-nougat-bar-caramel-70g) and [Red Fruits & Honey](/p/nuga-soft-nougat-bar-red-fruits-and-honey-70g), 15 bars to a carton. See more in [chocolate](/c/chocolate)." },
+  "nuga-soft-nougat-bar-red-fruits-and-honey-70g": { updated: "2026-12-30", md: "Looking for **wholesale nougat bars**? Nuga soft nougat comes in [Almond](/p/nuga-soft-nougat-bar-almond-70g), [Caramel](/p/nuga-soft-nougat-bar-caramel-70g) and [Red Fruits & Honey](/p/nuga-soft-nougat-bar-red-fruits-and-honey-70g), 15 bars to a carton. See more in [chocolate](/c/chocolate)." },
+  "cinnamon-bun-cookie-dough-theatre-box-88g": { updated: "2026-12-30", md: "**Cinnamon bun lollies wholesale:** theatre boxes like this sell at cinemas, servos and lolly shops. Also see [Cookie Dough Cinnamon Bun Bites](/p/cookie-dough-cinnamon-bun-bites-theatre-box-88g) and the rest of our [lollies](/c/lollies)." },
+  "cookie-dough-cinnamon-bun-bites-theatre-box-88g": { updated: "2026-12-30", md: "**Cinnamon bun lollies wholesale:** theatre boxes like this sell at cinemas, servos and lolly shops. Also see [Cinnamon Bun Cookie Dough](/p/cinnamon-bun-cookie-dough-theatre-box-88g) and the rest of our [lollies](/c/lollies)." },
+  "arizona-rx-energy-herbal-tonic-680ml": { updated: "2026-12-30", md: "**Arizona energy tonic wholesale:** this 680 ml can sits well in the fridge beside the other [Arizona drinks](/brand/arizona) and our [drinks range](/c/drinks). Australian businesses can buy it by the carton of 24 after a free ABN signup." },
+  "witors-bianco-cuore-milk-chocolate-with-cereals-125g": { updated: "2026-12-30", md: "**Witor's Bianco Cuore wholesale:** Italian Witor's chocolate by the carton of 12, alongside [Golden Pistachio](/p/witors-golden-pistachio-with-milk-chocolate-125g) and [Dark Chocolate Cherry & Liqueur](/p/witors-original-dark-chocolate-cherry-and-liqueur-125g). A good gift-shelf line for delis and continental grocers; see all [chocolate](/c/chocolate)." },
+  "wrigleys-5-gum-blueberry-32g": { updated: "2026-12-30", md: "**5 Gum Blueberry wholesale** for servos and convenience stores: carton of 10, a counter line next to the other [Wrigley's 5 Gum flavours](/p/wrigleys-5-gum-watermelon-32g). See all [Wrigley's](/brand/wrigleys) lines and the full [gum and mints](/c/gum-mints) range." },
+  "finetime-jersey-caramels-850g": { updated: "2026-12-30", md: "Need **bulk Jersey Caramels**? For pick-and-mix walls there are also 8 kg bulk cartons: [Sweet World Bulk Jersey Caramels](/p/sweet-world-bulk-jersey-caramels-8kg) and [Jersey Caramel Bulk](/p/jersey-caramel-bulk-8kg). See all [lollies](/c/lollies)." },
+  "sweet-world-bulk-jersey-caramels-8kg": { updated: "2026-12-30", md: "**Bulk Jersey Caramels** for pick-and-mix walls and lolly shops. Also see [Jersey Caramel Bulk 8 kg](/p/jersey-caramel-bulk-8kg) and the [Finetime Jersey Caramels 850 g](/p/finetime-jersey-caramels-850g) bag for shelves; more in [lollies](/c/lollies)." },
+  "jersey-caramel-bulk-8kg": { updated: "2026-12-30", md: "**Bulk Jersey Caramels** for pick-and-mix walls. Also see [Sweet World Bulk Jersey Caramels 8 kg](/p/sweet-world-bulk-jersey-caramels-8kg) and the [Finetime Jersey Caramels 850 g](/p/finetime-jersey-caramels-850g) bag; more in [lollies](/c/lollies)." },
   "hersheys-bar-milk-chocolate-42g": { updated: "2026-12-18", md: "Buying milk chocolate in bulk? See the [Hershey's king size 73 g](/p/hersheys-king-size-milk-chocolate-73g) and [giant bar 214 g](/p/hersheys-milk-chocolate-giant-bar-214g), every line on the [Hershey's wholesale page](/brand/hersheys), or our full [bulk milk chocolate wholesale range](/c/chocolate) — American, UK [Cadbury](/brand/cadbury) and [Reese's](/brand/reeses) by the carton." },
   "authentic-turkish-delight-assorted-flavour-chest-250g": { updated: "2026-12-15", md: TD_EXTRA },
   "authentic-turkish-delight-choc-coated-rose-flavour-55g": { updated: "2026-12-15", md: TD_EXTRA },
