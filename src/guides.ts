@@ -512,6 +512,102 @@ We deliver pallets to every state and territory — capital cities, regional tow
 
 *Brand names are trademarks of their owners. We are an independent wholesaler, not affiliated with the brand owners. General information only — not legal or food-safety advice.*`,
   },
+  {
+    slug: "pickle-in-a-pouch-wholesale-australia",
+    title: "Pickle in a Pouch Wholesale: A Stocking Guide for Australian Stores",
+    seoTitle: "Pickle in a Pouch Wholesale Australia: Stocking Guide",
+    description: "How Australian servos, milk bars and lolly shops buy pickle-in-a-pouch wholesale: jumbo, dill, sour and chamoy flavours, cartons, storage and counter display.",
+    excerpt: "Jumbo pickles sealed in a pouch of brine have gone from novelty to steady counter seller. Here is how Australian stores choose flavours, buy by the carton and display them.",
+    published: "2027-01-01",
+    body: `A whole pickle sealed in its own pouch of brine sounds like an odd thing to sell next to the lollies. Yet pickle pouches have become one of the most talked-about counter snacks in Australian servos, milk bars and imported-snack shops. Customers film themselves trying the hot and sour flavours, then come looking for them in person, and the people who like them tend to buy again.
+
+This guide explains what pouch pickles are, which flavours to start with, how buying them wholesale works, and how to store and display them so they sell rather than sit in a carton out the back.
+
+## What is a pickle in a pouch?
+
+A pouch pickle is a single large cucumber pickle packed in a sealed, brine-filled pouch. You tear the top, hold the pouch and eat the pickle straight from the pack — no jar, no fork and no fridge needed before it is opened. That makes it a true grab-and-go snack, which is why it fits the counter of a convenience store rather than the condiment aisle of a supermarket.
+
+The best-known maker is the American brand **Van Holten's**. Most of the pouches Australian customers recognise come from its range, alongside a few novelty lines such as chamoy-coated pickles from Texan candy makers.
+
+## Who buys pouch pickles wholesale?
+
+Pouch pickles suit any business that already sells imported snacks by the unit:
+
+- Servos and convenience stores, where they sit near the drinks fridge and the till
+- Milk bars, corner stores and takeaways
+- Lolly shops and American or imported-snack stores
+- Gaming venues, cinemas and kiosks
+- Vending and micro-market operators with space for taller items
+
+Because a pickle is a savoury snack, it also attracts customers who walk past the lolly wall. It is a low-sugar option in a part of the store that is usually all sweets.
+
+## Which flavours to stock first
+
+Our [wholesale pickles range](/c/pickles) covers the main Van Holten's flavours plus a few specialty lines. A sensible first order covers three groups.
+
+### Classic dill and garlic
+
+**Big Papa** (dill), the **Jumbo Dill** and **Jumbo Kosher** pickles and **Garlic Joe** are the everyday sellers. They appeal to people who simply like pickles and to first-time buyers who want the "normal" one. If you are only trialling the category, start here.
+
+### Sour and hot
+
+**Sour Sis**, the **Jumbo Sour**, **Hot Mama** and the **Jumbo Hot** pickle are the lines that get filmed. Sour fans and chilli fans are often the same customers who buy extreme-sour lollies and rolled hot corn chips, so these flavours sell well next to those sets.
+
+### Chamoy and flavour collaborations
+
+Chamoy is a Mexican-style sweet, sour and spicy sauce, and chamoy pickles are the most talked-about format online. We carry the **Van Holten's Jumbo Chamoy Pickle** and the **Alamo Candy Big Tex Dill Chamoy Pickle**. The **Jumbo Tapatío** pickle pairs the pickle with the well-known hot sauce brand, and the **Dill Pickle Rick & Morty** pouch carries licensed packaging that appeals to fans of the show. These lines cost more shelf attention to explain, so give them a small sign or shelf talker.
+
+See every pouch, pack size and the number of units per carton on the [Van Holten's wholesale page](/brand/van-holten).
+
+## Add pickle-flavoured snacks to the set
+
+Pickle flavour has spread well beyond the pouch. Pairing pouches with pickle-flavoured snacks turns a single facing into a small, memorable "pickle corner":
+
+- Van Holten's pickle puffed snacks in Big Papa, Garlic Joe and Hot Mama flavours
+- Dill pickle sunflower seeds from Bigs and David in peg bags
+- Sweet pickle gummies for the lolly wall
+- Dill pickle popcorn seasoning for cinemas and gift shops
+- Van Holten's Pickle-Ice freeze pops — a pickle-brine ice block designed to be frozen before eating, so plan freezer space if you want to sell them frozen
+
+You can find these across the chips, lollies and pickles categories by searching "pickle" on the order sheet.
+
+## How buying pouch pickles wholesale works
+
+Pouch pickles are sold by the carton, and each product page shows how many pouches are in a carton. Cartons are compact, so pickles are an easy way to add variety to a larger mixed order.
+
+Our minimum order is five pallets, which is 250 mixed cartons across the whole range. Very few stores need that many pickles, and they do not have to: pickles go into the same order as lollies, chips, chocolate and drinks. A typical approach is two or three cartons each of your chosen flavours, topped up with faster-moving lines from other categories.
+
+Trade prices are shown only after a free signup with a valid ABN. Once you are signed in, you can see prices, build the order online and receive a freight quote to your door in any state or territory before you pay.
+
+## Storage, brine and shelf life
+
+Pouch pickles are packed as shelf-stable products, so unopened pouches are stored at room temperature rather than in the fridge. Even so, a few habits protect the stock:
+
+- **Keep cartons cool and dry.** Australian summer heat in a stockroom or delivery van is hard on any food. Store pickles in the coolest part of the back room and away from direct sun.
+- **Handle with care.** Each pouch holds liquid. Stack pickle cartons on top of heavier cartons, not underneath, and check for damaged pouches when the delivery arrives.
+- **Rotate first in, first out.** Check the best-before date on each carton and put older stock at the front.
+- **Follow the pack for opened pouches.** Storage advice after opening is on the label; customers usually eat the pickle in one go.
+
+## Labels and compliance
+
+Imported foods sold in Australia must meet the Australia New Zealand Food Standards Code, including English labelling, an ingredient list, allergen declarations and country-of-origin information. Pickle brine often contains preservatives and, in chamoy or hot lines, chilli and colours, so the label matters for customers with dietary needs. Lines bought from an Australian wholesaler should already be labelled for sale here, but read more on our [imported food compliance page](/compliance). This is general information only; check with your state or territory food authority if you are unsure.
+
+## Display ideas that move pickles
+
+- **Stand them up.** Pouches look best standing upright in a shallow counter box or a clip strip, with the flavour names facing forward.
+- **Put them at eye level near the till.** Pickles are an impulse buy. Hidden on a bottom shelf, they rarely sell.
+- **Group by taste.** A dill row, a sour row and a hot and chamoy row make it easy for customers to choose.
+- **Pair with drinks.** A pickle and a cold drink is a natural combination at a servo or takeaway counter.
+- **Refresh with one new flavour per order.** A collaboration or limited flavour gives regulars a reason to check the display again.
+
+For a wider plan covering every category, see our guide to [building an imported snack range for your store](/guides/imported-snack-range-australian-convenience-store).
+
+## Ready to stock pouch pickles?
+
+[Sign up free with your ABN](/signup) to see trade prices instantly, then add pickles to a mixed order from the full [wholesale order sheet](/shop). We deliver pallets to every state and territory, with freight quoted to your door before you pay.
+
+*Brand names are trademarks of their owners. We are an independent wholesaler, not affiliated with the brand owners. General information only — not legal or food-safety advice.*`,
+  },
 ];
 
 export const GUIDE_BY = new Map(GUIDES.map((g) => [g.slug, g]));
